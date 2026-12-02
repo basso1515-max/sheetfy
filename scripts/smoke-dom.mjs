@@ -11,296 +11,6 @@ const HOST = "127.0.0.1";
 const PAGE_TIMEOUT_MS = 20_000;
 const SERVER_TIMEOUT_MS = 30_000;
 const CHROME_TIMEOUT_MS = 60_000;
-const PENDING_EDITOR_DRAFT_KEY = "dnd_sheet_pending_editor_draft_v1";
-const AI_SMOKE_2024_PROMPT = "Um elfo criado entre trilhas antigas da floresta, com magia latente despertada pela convivencia com fadas e outros seres magicos.";
-
-const AI_SMOKE_CHARACTER_5E = {
-  name: "Mira Smoke 5e",
-  classId: "patrulheiro",
-  classLabel: "Patrulheiro",
-  classValue: "Patrulheiro",
-  subclassId: "patrulheiro-cacador",
-  subclassLabel: "Cacador",
-  subclassValue: "Cacador",
-  raceId: "humano",
-  raceLabel: "Humano",
-  raceValue: "Humano",
-  subraceId: "",
-  subraceLabel: "",
-  subraceValue: "",
-  backgroundId: "heroi-do-povo",
-  backgroundLabel: "Heroi do Povo",
-  backgroundValue: "Heroi do Povo",
-  level: 3,
-  alignmentId: "Neutro Bom",
-  alignmentLabel: "Neutro Bom",
-  divinityId: "",
-  divinityLabel: "",
-  abilityScores: { for: 10, des: 15, con: 13, int: 12, sab: 14, car: 8 },
-  physicalDescription: {
-    age: 32,
-    height: "1,72 m",
-    weight: "68 kg",
-    eyes: "castanhos",
-    skin: "morena",
-    hair: "preto curto",
-  },
-  appearance: "Capa verde, botas gastas e um arco simples.",
-  personalityTraits: "Observa antes de falar.",
-  ideals: "Proteger trilhas e viajantes.",
-  bonds: "A vila que a acolheu.",
-  flaws: "Assume riscos sozinha.",
-  backstory: "Aprendeu a sobreviver guiando caravanas.",
-  allies: "Batedores da fronteira.",
-  treasure: "Um mapa dobrado.",
-  extraProficiencies: "Ferramentas de cartografo.",
-  equipmentNotes: "Arco longo, corda e capa impermeavel.",
-  selectedSkillIds: ["percepcao", "sobrevivencia"],
-  expertiseSkillIds: [],
-  reasoning: "Rascunho smoke para validar o fluxo 5e.",
-};
-
-const AI_SMOKE_CHARACTER_2024 = {
-  name: "Lyra Smoke 2024",
-  classId: "feiticeiro",
-  classLabel: "Feiticeiro",
-  classValue: "feiticeiro",
-  subclassId: "feiticeiro-magia-selvagem",
-  subclassLabel: "Feiticaria Selvagem",
-  subclassValue: "feiticeiro-magia-selvagem",
-  raceId: "elfo",
-  raceLabel: "Elfo",
-  raceValue: "elfo",
-  subraceId: "elfo-silvestre",
-  subraceLabel: "Elfo Silvestre",
-  subraceValue: "elfo-silvestre",
-  backgroundId: "guia",
-  backgroundLabel: "Guia",
-  backgroundValue: "guia",
-  level: 3,
-  alignmentId: "neutro-bom",
-  alignmentLabel: "Neutro Bom",
-  divinityId: "",
-  divinityLabel: "",
-  abilityScores: { for: 8, des: 14, con: 13, int: 12, sab: 10, car: 15 },
-  physicalDescription: {
-    age: 120,
-    height: "1,68 m",
-    weight: "54 kg",
-    eyes: "dourados",
-    skin: "clara",
-    hair: "castanho com folhas presas",
-  },
-  appearance: "Manto verde gasto e pequenas faiscas instaveis ao redor das maos.",
-  personalityTraits: "Ouve sinais da floresta antes de responder.",
-  ideals: "A magia deve proteger quem vive entre trilhas esquecidas.",
-  bonds: "As fadas que despertaram seu dom.",
-  flaws: "Confia demais em pressagios caoticos.",
-  backstory: "A magia latente surgiu depois de anos convivendo com fadas e espiritos da mata.",
-  allies: "Um circulo discreto de guardioes silvestres.",
-  treasure: "Uma folha cristalizada que vibra quando a magia falha.",
-  extraProficiencies: "Idioma Silvestre e mapas de clareiras feericas.",
-  equipmentNotes: "Cajado, foco arcano de madeira viva e manto de viagem.",
-  selectedSkillIds: ["arcanismo", "persuasao"],
-  expertiseSkillIds: [],
-  reasoning: "Rascunho smoke para validar o fluxo 2024 com especie, subespecie, classe e subclasse inferidas.",
-};
-
-function buildAiAvailableInitScript(character, expectedRequest = {}) {
-  const payload = JSON.stringify({ edition: "smoke", character });
-  const requestContract = JSON.stringify(expectedRequest);
-  const accountPayload = JSON.stringify({
-    account: {
-      id: "account_ai_smoke",
-      displayName: "Smoke IA",
-      email: "smoke-ai@example.com",
-      role: "user",
-      characterLimitPerEdition: 10,
-      characterLimitsByEdition: { "5e": 10, "5.5e-2024": 10 },
-      passwordSet: true,
-      emailVerified: true,
-      emailVerifiedAt: "2026-01-01T00:00:00.000Z",
-      authProviders: [],
-      createdAt: "2026-01-01T00:00:00.000Z",
-      characters: { "5e": [], "5.5e-2024": [] },
-      deletedCharacters: { "5e": [], "5.5e-2024": [] },
-    },
-  });
-  return `
-    (() => {
-      const originalFetch = window.fetch.bind(window);
-      const payload = ${payload};
-      const expectedRequest = ${requestContract};
-      const accountPayload = ${accountPayload};
-      const saveAiDraftCharacter = (body) => {
-        const edition = String(body?.edition || "");
-        const payload = body?.payload || {};
-        if (!accountPayload.account.characters[edition]) {
-          throw new Error("Assistente tentou salvar rascunho em edicao invalida: " + edition);
-        }
-        if (!payload.snapshot?.extra?.aiCharacterDraft || payload.snapshot.extra.aiCharacterDraft.source !== "ai-character") {
-          throw new Error("Assistente nao marcou o personagem salvo como rascunho de IA.");
-        }
-        const now = new Date().toISOString();
-        const character = {
-          id: "character_ai_smoke_" + edition.replace(/[^a-z0-9]+/gi, "_"),
-          edition,
-          name: String(payload.name || "Personagem sem nome"),
-          summary: String(payload.summary || ""),
-          snapshot: payload.snapshot || {},
-          createdAt: now,
-          updatedAt: now,
-        };
-        accountPayload.account.characters[edition] = [
-          character,
-          ...accountPayload.account.characters[edition].filter((item) => item.id !== character.id),
-        ];
-        window.__DND_AI_SMOKE_LAST_SAVED_CHARACTER__ = character;
-        return character;
-      };
-      const assertRequestContract = (body) => {
-        if (expectedRequest.edition && body.edition !== expectedRequest.edition) {
-          throw new Error("Assistente enviou edicao inesperada: " + body.edition);
-        }
-        if (expectedRequest.prompt && body.prompt !== expectedRequest.prompt) {
-          throw new Error("Assistente enviou prompt inesperado.");
-        }
-        if (expectedRequest.promptIncludes && !String(body.prompt || "").includes(expectedRequest.promptIncludes)) {
-          throw new Error("Assistente nao enviou o trecho esperado do prompt.");
-        }
-      };
-      window.fetch = (input, init = {}) => {
-        const requestUrl = new URL(typeof input === "string" ? input : input?.url || "", window.location.href);
-        const method = String(init?.method || input?.method || "GET").toUpperCase();
-        if (requestUrl.pathname === "/api/account/current") {
-          return Promise.resolve(new Response(JSON.stringify(accountPayload), {
-            status: 200,
-            headers: { "Content-Type": "application/json" },
-          }));
-        }
-        if (requestUrl.pathname === "/api/ai-character") {
-          if (method === "GET") {
-            return Promise.resolve(new Response(JSON.stringify({
-              available: true,
-              reason: "",
-              message: "Assistente de IA disponivel.",
-              checks: { openaiApiKey: true, model: true },
-              quota: { limit: 5, used: 0, remaining: 5, windowHours: 5, windowSeconds: 18000 },
-            }), {
-              status: 200,
-              headers: { "Content-Type": "application/json" },
-            }));
-          }
-          if (method === "POST") {
-            let requestBody = {};
-            try {
-              requestBody = JSON.parse(String(init?.body || "{}"));
-            } catch {
-              throw new Error("Assistente enviou corpo JSON invalido para a API de IA.");
-            }
-            assertRequestContract(requestBody);
-            window.__DND_AI_SMOKE_LAST_REQUEST__ = requestBody;
-            return Promise.resolve(new Response(JSON.stringify({
-              ...payload,
-              quota: { limit: 5, used: 1, remaining: 4, windowHours: 5, windowSeconds: 18000 },
-            }), {
-              status: 200,
-              headers: { "Content-Type": "application/json" },
-            }));
-          }
-        }
-        if (requestUrl.pathname === "/api/characters" && method === "POST") {
-          let requestBody = {};
-          try {
-            requestBody = JSON.parse(String(init?.body || "{}"));
-          } catch {
-            throw new Error("Assistente enviou corpo JSON invalido para salvar personagem.");
-          }
-          const character = saveAiDraftCharacter(requestBody);
-          return Promise.resolve(new Response(JSON.stringify({
-            account: accountPayload.account,
-            character,
-          }), {
-            status: 200,
-            headers: { "Content-Type": "application/json" },
-          }));
-        }
-        return originalFetch(input, init);
-      };
-    })();
-  `;
-}
-
-const AI_UNAVAILABLE_INIT_SCRIPT = `
-  (() => {
-    const originalFetch = window.fetch.bind(window);
-    window.fetch = (input, init = {}) => {
-      const requestUrl = new URL(typeof input === "string" ? input : input?.url || "", window.location.href);
-      if (requestUrl.pathname === "/api/account/current") {
-        return Promise.resolve(new Response(JSON.stringify({
-          account: {
-            id: "account_ai_unavailable",
-            displayName: "Smoke IA",
-            email: "smoke-ai@example.com",
-            role: "user",
-            characterLimitPerEdition: 10,
-            characterLimitsByEdition: { "5e": 10, "5.5e-2024": 10 },
-            passwordSet: true,
-            emailVerified: true,
-            emailVerifiedAt: "2026-01-01T00:00:00.000Z",
-            authProviders: [],
-            createdAt: "2026-01-01T00:00:00.000Z",
-            characters: { "5e": [], "5.5e-2024": [] },
-            deletedCharacters: { "5e": [], "5.5e-2024": [] },
-          },
-        }), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        }));
-      }
-      if (requestUrl.pathname === "/api/ai-character") {
-        return Promise.resolve(new Response(JSON.stringify({
-          available: false,
-          reason: "missing_openai_api_key",
-          message: "Assistente de IA temporariamente indisponivel. Crie manualmente enquanto a configuracao da OpenAI e revisada.",
-          checks: { openaiApiKey: false, model: true },
-        }), {
-          status: 503,
-          headers: { "Content-Type": "application/json" },
-        }));
-      }
-      return originalFetch(input, init);
-    };
-  })();
-`;
-
-const AI_LOGIN_REQUIRED_INIT_SCRIPT = `
-  (() => {
-    const originalFetch = window.fetch.bind(window);
-    window.fetch = (input, init = {}) => {
-      const requestUrl = new URL(typeof input === "string" ? input : input?.url || "", window.location.href);
-      if (requestUrl.pathname === "/api/account/current") {
-        return Promise.resolve(new Response(JSON.stringify({ account: null }), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        }));
-      }
-      if (requestUrl.pathname === "/api/ai-character") {
-        return Promise.resolve(new Response(JSON.stringify({
-          available: false,
-          reason: "login_required",
-          message: "Entre em uma conta para usar a IA.",
-          checks: { authenticated: false },
-        }), {
-          status: 401,
-          headers: { "Content-Type": "application/json" },
-        }));
-      }
-      return originalFetch(input, init);
-    };
-  })();
-`;
-
 const USER_EMPTY_ACCOUNT_INIT_SCRIPT = `
   (() => {
     const originalFetch = window.fetch.bind(window);
@@ -332,121 +42,6 @@ const USER_EMPTY_ACCOUNT_INIT_SCRIPT = `
   })();
 `;
 
-function buildAiChoiceNavigationSetup(expectedAssistantHref) {
-  return `
-    (async () => {
-      const assert = (condition, message) => {
-        if (!condition) throw new Error(message);
-      };
-      const waitForCondition = async (predicate, message, timeoutMs = 8000) => {
-        const start = Date.now();
-        while (Date.now() - start < timeoutMs) {
-          if (predicate()) return;
-          await new Promise((resolve) => setTimeout(resolve, 40));
-        }
-        throw new Error(message);
-      };
-      await waitForCondition(() => {
-        const link = document.querySelector("[data-assistant-link]");
-        return link?.getAttribute("href") === ${JSON.stringify(expectedAssistantHref)};
-      }, "Link do assistente nao ficou disponivel.");
-      assert(document.querySelector("[data-manual-link]")?.getAttribute("href"), "Link manual ausente na escolha.");
-      window.__DND_AI_SMOKE_NEXT_URL__ = document.querySelector("[data-assistant-link]").href;
-    })();
-  `;
-}
-
-function buildAiAssistantFlowSetup({ edition, expectedName, expectedReturnTo, promptText = "Uma patrulheira criada para validar o fluxo automatizado de IA." }) {
-  return `
-    (async () => {
-      const assert = (condition, message) => {
-        if (!condition) throw new Error(message);
-      };
-      const waitForCondition = async (predicate, message, timeoutMs = 8000) => {
-        const start = Date.now();
-        let lastError = null;
-        while (Date.now() - start < timeoutMs) {
-          try {
-            if (predicate()) return;
-          } catch (error) {
-            lastError = error;
-          }
-          await new Promise((resolve) => setTimeout(resolve, 40));
-        }
-        throw new Error(message + (lastError ? ": " + lastError.message : ""));
-      };
-      const pendingKey = ${JSON.stringify(PENDING_EDITOR_DRAFT_KEY)};
-      const readPendingDraft = () => sessionStorage.getItem(pendingKey) || localStorage.getItem(pendingKey);
-      sessionStorage.removeItem(pendingKey);
-      localStorage.removeItem(pendingKey);
-
-      await waitForCondition(() => !document.querySelector("#aiCharacterSubmit")?.disabled, "Botao de IA nao ficou disponivel.");
-      const prompt = document.querySelector("#aiCharacterPrompt");
-      prompt.value = ${JSON.stringify(promptText)};
-      prompt.dispatchEvent(new Event("input", { bubbles: true }));
-      assert(document.querySelector("#aiPromptInsight")?.textContent.includes("Pedido"), "Leitura do pedido ausente no assistente.");
-      document.querySelector("#aiCharacterForm").requestSubmit();
-
-      await waitForCondition(() => {
-        const preview = document.querySelector("#aiCharacterPreview");
-        const openEditor = preview?.querySelector("[data-ai-open-editor]");
-        return preview && !preview.hidden && preview.textContent.includes(${JSON.stringify(expectedName)}) && openEditor?.getAttribute("href");
-      }, "Revisao do assistente nao mostrou o personagem gerado com acao de editor.");
-
-      const lastRequest = window.__DND_AI_SMOKE_LAST_REQUEST__;
-      assert(lastRequest?.edition === ${JSON.stringify(edition)}, "Assistente enviou edicao incorreta para a API.");
-      assert(lastRequest?.prompt === ${JSON.stringify(promptText)}, "Assistente nao enviou o prompt esperado para a API.");
-      const rawDraft = readPendingDraft();
-      assert(rawDraft, "Assistente nao persistiu rascunho pendente.");
-      const draft = JSON.parse(rawDraft);
-      assert(draft.edition === ${JSON.stringify(edition)}, "Edicao incorreta no rascunho pendente: " + draft.edition);
-      assert(draft.returnTo === ${JSON.stringify(expectedReturnTo)}, "Destino incorreto no rascunho pendente: " + draft.returnTo);
-      assert(draft.payload?.name === ${JSON.stringify(expectedName)}, "Nome incorreto no rascunho pendente.");
-      assert(draft.payload?.snapshot?.fields?.length > 0, "Snapshot do rascunho pendente esta vazio.");
-      window.__DND_AI_SMOKE_NEXT_URL__ = document.querySelector("[data-ai-open-editor]").href;
-    })();
-  `;
-}
-
-function buildAiEditorVerification({ expectedPath, nameSelector, classSelector, expectedName, expectedClassValue, previewSelector, expectedFields = [] }) {
-  return `
-    (async () => {
-      const assert = (condition, message) => {
-        if (!condition) throw new Error(message);
-      };
-      const waitForCondition = async (predicate, message, timeoutMs = 10000) => {
-        const start = Date.now();
-        let lastError = null;
-        while (Date.now() - start < timeoutMs) {
-          try {
-            if (predicate()) return;
-          } catch (error) {
-            lastError = error;
-          }
-          await new Promise((resolve) => setTimeout(resolve, 40));
-        }
-        throw new Error(message + (lastError ? ": " + lastError.message : ""));
-      };
-      const pendingKey = ${JSON.stringify(PENDING_EDITOR_DRAFT_KEY)};
-      await waitForCondition(() => (
-        location.pathname.endsWith(${JSON.stringify(expectedPath)})
-        && document.querySelector(${JSON.stringify(nameSelector)})?.value === ${JSON.stringify(expectedName)}
-      ), "Editor nao recebeu o rascunho do assistente.");
-      const expectedFieldChecks = [
-        { selector: ${JSON.stringify(classSelector)}, value: ${JSON.stringify(expectedClassValue)}, label: "classe" },
-        ...${JSON.stringify(expectedFields)},
-      ];
-      await waitForCondition(() => expectedFieldChecks.every((field) => (
-        document.querySelector(field.selector)?.value === String(field.value)
-      )), "Campos principais do rascunho da IA nao foram aplicados no editor.");
-      await waitForCondition(() => (
-        (document.querySelector(${JSON.stringify(previewSelector)})?.textContent || "").includes(${JSON.stringify(expectedName)})
-      ), "Preview do editor nao refletiu o rascunho da IA.");
-      assert(!sessionStorage.getItem(pendingKey) && !localStorage.getItem(pendingKey), "Rascunho pendente nao foi limpo apos restaurar no editor.");
-    })();
-  `;
-}
-
 const smokePages = [
   {
     name: "home",
@@ -471,14 +66,11 @@ const smokePages = [
     selectors: ["#accountLoginForm", "#accountRegisterForm", "#accountCurrentPanel"],
   },
   {
-    name: "conta-assistente-return",
-    path: "/conta.html?returnTo=assistente-ia.html%3Fedition%3D5.5e-2024",
-    selectors: ["#accountLoginForm", "#accountRegisterForm", "#accountReturnPanel", "[data-account-return-action]"],
+    name: "conta-editor-return",
+    path: "/conta.html?returnTo=5.5e-2024.html",
+    selectors: ["#accountLoginForm", "#accountRegisterForm"],
     setup: `
       (async () => {
-        const assert = (condition, message) => {
-          if (!condition) throw new Error(message);
-        };
         const waitForCondition = async (predicate, message, timeoutMs = 8000) => {
           const start = Date.now();
           while (Date.now() - start < timeoutMs) {
@@ -488,23 +80,12 @@ const smokePages = [
           throw new Error(message);
         };
         await waitForCondition(() => {
-          const panel = document.querySelector("#accountReturnPanel");
-          const returnAction = document.querySelector("[data-account-return-action]");
           const backLink = document.querySelector("[data-account-back-link]");
           const googleLink = document.querySelector('[data-oauth-provider="google"]');
           const oauthUrl = new URL(googleLink?.href || "", location.href);
-          return document.body.classList.contains("account-return-assistant")
-            && document.body.classList.contains("account-edition-2024")
-            && document.querySelector("[data-account-title]")?.textContent.includes("conjurar")
-            && document.querySelector("[data-account-login-submit]")?.textContent.includes("continuar")
-            && document.querySelector("[data-account-register-submit]")?.textContent.includes("continuar")
-            && !panel?.hidden
-            && returnAction?.getAttribute("href") === "./assistente-ia.html?edition=5.5e-2024"
-            && backLink?.getAttribute("href") === "./assistente-ia.html?edition=5.5e-2024"
-            && oauthUrl.searchParams.get("returnTo") === "assistente-ia.html?edition=5.5e-2024";
-        }, "Conta nao aplicou contexto visual/CTA do retorno do assistente.");
-        const compassStyle = getComputedStyle(document.querySelector(".account-flow-compass"));
-        assert(compassStyle.display === "grid", "Trilha visual da conta deveria renderizar como grid.");
+          return backLink?.getAttribute("href") === "./5.5e-2024.html"
+            && oauthUrl.searchParams.get("returnTo") === "5.5e-2024.html";
+        }, "Conta nao preservou o retorno ao editor 5.5e.");
       })();
     `,
   },
@@ -527,15 +108,12 @@ const smokePages = [
           throw new Error(message);
         };
         await waitForCondition(() => !document.querySelector("#userPageContent")?.hidden, "Minha conta nao abriu estado logado.");
-        assert(document.querySelector('.version-toolbar-actions a[href="./criacao.html?edition=5e"]'), "CTA de criacao ausente na toolbar da conta.");
-        assert(document.querySelector('.version-toolbar-actions a[href="./assistente-ia.html?edition=5e"]'), "CTA de IA ausente na toolbar da conta.");
-        assert(document.querySelector('.user-page-quick-actions a[href="./criacao.html?edition=5e"]'), "Atalho de criacao 5e ausente na conta.");
-        assert(document.querySelector('.user-page-quick-actions a[href="./criacao.html?edition=5.5e-2024"]'), "Atalho de criacao 5.5e ausente na conta.");
-        assert(document.querySelector('.user-page-quick-actions a[href="./assistente-ia.html?edition=5e"]'), "Atalho de IA ausente na conta.");
-        assert(document.querySelector('.user-page-focus-actions a[href="./criacao.html?edition=5e"]'), "Foco vazio nao aponta para escolha de criacao.");
-        assert(document.querySelector('.user-page-edition-empty a[href="./criacao.html?edition=5e"]'), "Vazio 5e nao aponta para criacao.");
-        assert(document.querySelector('.user-page-edition-empty a[href="./assistente-ia.html?edition=5e"]'), "Vazio 5e nao aponta para IA.");
-        assert(document.querySelector("#userPageEmpty")?.textContent.includes("funil de criação"), "Texto vazio da biblioteca nao orienta o funil.");
+        assert(document.querySelector('.version-toolbar-actions a[href="./5e.html"]'), "CTA de criacao ausente na toolbar da conta.");
+        assert(document.querySelector('.user-page-quick-actions a[href="./5e.html"]'), "Atalho de criacao 5e ausente na conta.");
+        assert(document.querySelector('.user-page-quick-actions a[href="./5.5e-2024.html"]'), "Atalho de criacao 5.5e ausente na conta.");
+        assert(document.querySelector('.user-page-focus-actions a[href="./5e.html"]'), "Foco vazio nao aponta para escolha de criacao.");
+        assert(document.querySelector('.user-page-edition-empty a[href="./5e.html"]'), "Vazio 5e nao aponta para criacao.");
+        assert(document.querySelector("#userPageEmpty")?.textContent.includes("editor"), "Texto vazio da biblioteca nao orienta a criacao de fichas.");
       })();
     `,
   },
@@ -547,147 +125,13 @@ const smokePages = [
       "#adminPageContent",
       ".account-flow-brand",
       ".account-flow-compass",
-      '.version-toolbar-actions a[href="./criacao.html?edition=5e"]',
-      '.version-toolbar-actions a[href="./assistente-ia.html?edition=5e"]',
+      '.version-toolbar-actions a[href="./5e.html"]',
       "#adminAccountList",
       "#adminAccountForm",
       "#adminDeletedCharacters",
     ],
   },
-  {
-    name: "ai-choice-5e-navigation",
-    path: "/criacao.html?edition=5e",
-    selectors: ["#creationChoiceTitle", "[data-manual-link]", "[data-assistant-link]", "[data-ai-availability-status]"],
-    initScript: buildAiAvailableInitScript(AI_SMOKE_CHARACTER_5E),
-    setup: buildAiChoiceNavigationSetup("./assistente-ia.html?edition=5e"),
-    followUrlExpression: "window.__DND_AI_SMOKE_NEXT_URL__",
-    afterSetupSelectors: ["#aiCharacterForm", "#aiCharacterPrompt", "#aiCharacterSubmit"],
-  },
-  {
-    name: "ai-choice-2024-navigation",
-    path: "/criacao.html?edition=5.5e-2024",
-    selectors: ["#creationChoiceTitle", "[data-manual-link]", "[data-assistant-link]", "[data-ai-availability-status]"],
-    initScript: buildAiAvailableInitScript(AI_SMOKE_CHARACTER_2024),
-    setup: buildAiChoiceNavigationSetup("./assistente-ia.html?edition=5.5e-2024"),
-    followUrlExpression: "window.__DND_AI_SMOKE_NEXT_URL__",
-    afterSetupSelectors: ["#aiCharacterForm", "#aiCharacterPrompt", "#aiCharacterSubmit"],
-  },
-  {
-    name: "ai-assistant-login-required",
-    path: "/assistente-ia.html?edition=5e",
-    selectors: ["#aiCharacterForm", "#aiCharacterPrompt", "#aiCharacterSubmit", "#aiPromptInsight", "#aiCharacterStatus", "[data-ai-login-link]"],
-    initScript: AI_LOGIN_REQUIRED_INIT_SCRIPT,
-    setup: `
-      (async () => {
-        const assert = (condition, message) => {
-          if (!condition) throw new Error(message);
-        };
-        const waitForCondition = async (predicate, message, timeoutMs = 8000) => {
-          const start = Date.now();
-          while (Date.now() - start < timeoutMs) {
-            if (predicate()) return;
-            await new Promise((resolve) => setTimeout(resolve, 40));
-          }
-          throw new Error(message);
-        };
-        await waitForCondition(() => {
-          const submit = document.querySelector("#aiCharacterSubmit");
-          const status = document.querySelector("#aiCharacterStatus");
-          const loginLink = document.querySelector("[data-ai-login-link]");
-          return submit?.disabled
-            && submit.textContent.includes("Entrar para usar IA")
-            && !status?.hidden
-            && status.textContent.includes("Entre em uma conta")
-            && loginLink
-            && !loginLink.hidden
-            && loginLink.getAttribute("href").includes("conta.html")
-            && new URL(loginLink.href).searchParams.get("returnTo") === "assistente-ia.html?edition=5e";
-        }, "Assistente nao bloqueou IA para usuario anonimo com CTA de login.");
-        assert(document.body.classList.contains("ai-login-required"), "Classe de estado login_required ausente.");
-      })();
-    `,
-  },
-  {
-    name: "ai-assistant-unavailable",
-    path: "/assistente-ia.html?edition=5e",
-    selectors: ["#aiCharacterForm", "#aiCharacterPrompt", "#aiCharacterSubmit", "#aiPromptInsight", "#aiCharacterStatus"],
-    initScript: AI_UNAVAILABLE_INIT_SCRIPT,
-    setup: `
-      (async () => {
-        const assert = (condition, message) => {
-          if (!condition) throw new Error(message);
-        };
-        const waitForCondition = async (predicate, message, timeoutMs = 8000) => {
-          const start = Date.now();
-          while (Date.now() - start < timeoutMs) {
-            if (predicate()) return;
-            await new Promise((resolve) => setTimeout(resolve, 40));
-          }
-          throw new Error(message);
-        };
-        await waitForCondition(() => {
-          const submit = document.querySelector("#aiCharacterSubmit");
-          const status = document.querySelector("#aiCharacterStatus");
-          return submit?.disabled
-            && submit.textContent.includes("indisponivel")
-            && !status?.hidden
-            && status.textContent.includes("Assistente de IA temporariamente indisponivel");
-        }, "Assistente nao exibiu UX clara de IA indisponivel.");
-        assert(document.querySelector("[data-manual-link]")?.getAttribute("href") === "./5e.html", "Fallback manual ausente no assistente indisponivel.");
-      })();
-    `,
-  },
-  {
-    name: "ai-assistant-5e-draft-to-editor",
-    path: "/assistente-ia.html?edition=5e",
-    selectors: ["#aiCharacterForm", "#aiCharacterPrompt", "#aiCharacterSubmit", "#aiPromptInsight", "#aiCharacterPreview"],
-    initScript: buildAiAvailableInitScript(AI_SMOKE_CHARACTER_5E),
-    setup: buildAiAssistantFlowSetup({
-      edition: "5e",
-      expectedName: AI_SMOKE_CHARACTER_5E.name,
-      expectedReturnTo: "5e.html",
-    }),
-    followUrlExpression: "window.__DND_AI_SMOKE_NEXT_URL__",
-    afterSetupSelectors: ["#nome", "#classe", "#preview"],
-    afterSetup: buildAiEditorVerification({
-      expectedPath: "/5e.html",
-      nameSelector: "#nome",
-      classSelector: "#classe",
-      expectedName: AI_SMOKE_CHARACTER_5E.name,
-      expectedClassValue: AI_SMOKE_CHARACTER_5E.classValue,
-      previewSelector: "#preview",
-    }),
-  },
-  {
-    name: "ai-assistant-2024-draft-to-editor",
-    path: "/assistente-ia.html?edition=5.5e-2024",
-    selectors: ["#aiCharacterForm", "#aiCharacterPrompt", "#aiCharacterSubmit", "#aiPromptInsight", "#aiCharacterPreview"],
-    initScript: buildAiAvailableInitScript(AI_SMOKE_CHARACTER_2024, {
-      edition: "5.5e-2024",
-      prompt: AI_SMOKE_2024_PROMPT,
-    }),
-    setup: buildAiAssistantFlowSetup({
-      edition: "5.5e-2024",
-      expectedName: AI_SMOKE_CHARACTER_2024.name,
-      expectedReturnTo: "5.5e-2024.html",
-      promptText: AI_SMOKE_2024_PROMPT,
-    }),
-    followUrlExpression: "window.__DND_AI_SMOKE_NEXT_URL__",
-    afterSetupSelectors: ["#nome2024", "#classe2024", "#subclasse2024", "#raca2024", "#subraca2024", "#preview2024"],
-    afterSetup: buildAiEditorVerification({
-      expectedPath: "/5.5e-2024.html",
-      nameSelector: "#nome2024",
-      classSelector: "#classe2024",
-      expectedName: AI_SMOKE_CHARACTER_2024.name,
-      expectedClassValue: AI_SMOKE_CHARACTER_2024.classValue,
-      previewSelector: "#preview2024",
-      expectedFields: [
-        { selector: "#subclasse2024", value: AI_SMOKE_CHARACTER_2024.subclassValue, label: "subclasse" },
-        { selector: "#raca2024", value: AI_SMOKE_CHARACTER_2024.raceValue, label: "especie" },
-        { selector: "#subraca2024", value: AI_SMOKE_CHARACTER_2024.subraceValue, label: "subespecie" },
-      ],
-    }),
-  },
+
   {
     name: "5e-save-overwrite",
     path: "/5e.html",

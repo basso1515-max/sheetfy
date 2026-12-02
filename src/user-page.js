@@ -28,9 +28,6 @@ const EDITION_META = {
     description: "Personagens criados para as regras clássicas da quinta edição.",
     empty: "Nenhum personagem 5e salvo ainda.",
     newLabel: "Criar ficha 5e",
-    assistantLabel: "Gerar 5e com IA",
-    creation: "./criacao.html?edition=5e",
-    assistant: "./assistente-ia.html?edition=5e",
     editor: "./5e.html",
     hash: "userArea5e",
     slug: "5e",
@@ -41,9 +38,6 @@ const EDITION_META = {
     description: "Fichas no conjunto de regras 2024, separadas das fichas 5e.",
     empty: "Nenhum personagem 5.5e salvo ainda.",
     newLabel: "Criar ficha 5.5e",
-    assistantLabel: "Gerar 5.5e com IA",
-    creation: "./criacao.html?edition=5.5e-2024",
-    assistant: "./assistente-ia.html?edition=5.5e-2024",
     editor: "./5.5e-2024.html",
     hash: "userArea2024",
     slug: "2024",
@@ -244,7 +238,7 @@ function renderUserPage() {
     el.empty.hidden = filteredCharacters.length > 0;
     el.empty.textContent = characters.length
       ? "Nenhum personagem encontrado com esses filtros."
-      : "Nenhum personagem salvo ainda. Escolha uma edição abaixo para iniciar pelo funil de criação.";
+      : "Nenhum personagem salvo ainda. Abra o editor da edição desejada para começar.";
   }
   if (el.list) {
     el.list.innerHTML = visibleEditions
@@ -337,7 +331,7 @@ function renderLibraryStatus(totalCount, visibleCount) {
 
   const hasFilters = Boolean(libraryFilters.query.trim()) || libraryFilters.edition !== "all";
   if (!totalCount) {
-    el.libraryStatus.textContent = "A biblioteca começa no funil de criação: escolha a edição, use IA ou modo manual e salve pelo editor.";
+    el.libraryStatus.textContent = "A biblioteca começa no editor: escolha a edição, preencha a ficha e salve na sua conta.";
     return;
   }
 
@@ -381,11 +375,10 @@ function renderAccountFocus(user, characters, counts) {
 
   if (!characters.length) {
     el.focusTitle.textContent = "Crie o primeiro personagem";
-    el.focusText.textContent = "Passe por criação, escolha manual ou IA e salve no editor para montar sua biblioteca.";
+    el.focusText.textContent = "Abra o editor da edição desejada, preencha a ficha e salve para montar sua biblioteca.";
     el.focusActions.innerHTML = `
-      <a href="./criacao.html?edition=5e" class="primary">Escolher modo 5e</a>
-      <a href="./assistente-ia.html?edition=5e" class="secondary-button">Gerar com IA</a>
-      <a href="./criacao.html?edition=5.5e-2024" class="ghost-button">Criar 5.5e</a>
+      <a href="./5e.html" class="primary">Criar ficha 5e</a>
+      <a href="./5.5e-2024.html" class="secondary-button">Criar ficha 5.5e</a>
     `;
     return;
   }
@@ -395,16 +388,16 @@ function renderAccountFocus(user, characters, counts) {
     el.focusText.textContent = "Personagens 5e podem ser duplicados ou transferidos para a edição 2024 pela biblioteca.";
     el.focusActions.innerHTML = `
       <a href="#userLibrary" class="primary">Abrir biblioteca</a>
-      <a href="./criacao.html?edition=5.5e-2024" class="secondary-button">Criar 5.5e</a>
+      <a href="./5.5e-2024.html" class="secondary-button">Criar 5.5e</a>
     `;
     return;
   }
 
   el.focusTitle.textContent = "Biblioteca em dia";
-  el.focusText.textContent = "Use busca e filtros para continuar fichas salvas, ou volte ao funil para criar novos personagens.";
+  el.focusText.textContent = "Use busca e filtros para continuar fichas salvas, ou abra o editor para criar novos personagens.";
   el.focusActions.innerHTML = `
     <a href="#userLibrary" class="primary">Ver personagens</a>
-    <a href="./criacao.html?edition=5e" class="secondary-button">Criar nova ficha</a>
+    <a href="./5e.html" class="secondary-button">Criar nova ficha</a>
     <a href="./estatisticas.html" class="ghost-button">Ver estatísticas</a>
   `;
 }
@@ -574,8 +567,7 @@ function renderEditionSection(edition, characters, usage, characterLimit) {
         <strong>${escapeHtml(limitLabel)}</strong>
       </div>
       <div class="user-page-edition-actions">
-        <a class="primary" href="${escapeHtml(meta.creation)}">${escapeHtml(meta.newLabel)}</a>
-        <a class="secondary-button" href="${escapeHtml(meta.assistant)}">${escapeHtml(meta.assistantLabel)}</a>
+        <a class="primary" href="${escapeHtml(meta.editor)}">${escapeHtml(meta.newLabel)}</a>
         <span>${escapeHtml(freeLabel)}${deletedCount ? ` · ${deletedCount} na lixeira` : ""}</span>
       </div>
       <div class="user-page-edition-list">
@@ -589,10 +581,9 @@ function renderEditionEmptyState(meta) {
   return `
     <div class="user-page-edition-empty account-flow-empty">
       <strong>${escapeHtml(meta.empty)}</strong>
-      <p>Comece pela escolha de criação para decidir entre preenchimento manual ou rascunho por IA.</p>
+      <p>Abra o editor para preencher e salvar sua ficha.</p>
       <div class="account-flow-empty-actions">
-        <a class="primary" href="${escapeHtml(meta.creation)}">${escapeHtml(meta.newLabel)}</a>
-        <a class="secondary-button" href="${escapeHtml(meta.assistant)}">${escapeHtml(meta.assistantLabel)}</a>
+        <a class="primary" href="${escapeHtml(meta.editor)}">${escapeHtml(meta.newLabel)}</a>
       </div>
     </div>
   `;
@@ -605,7 +596,7 @@ function renderEditionFilteredEmptyState(meta) {
       <p>Ajuste a busca ou a edição para voltar a ver os personagens salvos.</p>
       <div class="account-flow-empty-actions">
         <button type="button" class="ghost-button" data-user-clear-library-filters>Limpar filtros</button>
-        <a class="secondary-button" href="${escapeHtml(meta.creation)}">Criar nova ficha</a>
+        <a class="secondary-button" href="${escapeHtml(meta.editor)}">Criar nova ficha</a>
       </div>
     </div>
   `;
@@ -626,9 +617,9 @@ function renderDeletedCharacters(characters) {
     : `
       <div class="user-page-deleted-empty account-flow-empty">
         <strong>Lixeira vazia</strong>
-        <p>Personagens apagados aparecerão aqui por até ${DELETED_CHARACTER_RETENTION_DAYS} dias. Novas fichas começam no funil de criação.</p>
+        <p>Personagens apagados aparecerão aqui por até ${DELETED_CHARACTER_RETENTION_DAYS} dias. Novas fichas começam no editor.</p>
         <div class="account-flow-empty-actions">
-          <a class="ghost-button" href="./criacao.html?edition=5e">Criar ficha</a>
+          <a class="ghost-button" href="./5e.html">Criar ficha</a>
         </div>
       </div>
     `;

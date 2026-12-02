@@ -4,7 +4,6 @@
 
 - Editores D&D 5e e 5.5e/2024 funcionais, com exportação para PDF preenchível nas duas edições.
 - Contas e salvamento: login/cadastro, login social (Google e Facebook), e-mails de conta, personagens salvos no servidor (Upstash Redis em produção) e migração de personagens 5e → 5.5e.
-- Assistente de IA (`criacao.html` → `assistente-ia.html` → editor): exige login, limita gerações por conta, mostra revisão da proposta antes de abrir o editor e salva rascunhos na conta.
 - Catálogos oficiais ampliados por edição: espécies/raças e variantes, antecedentes com características oficiais, magias, talentos legados da 5e e opções das expansões 2024, agrupados por compêndio e com carregamento sob demanda.
 - Editor 5e legado: seleção opcional das oito Dádivas Sombrias de *Van Richten’s Guide to Ravenloft*, disponível com o antecedente Assombrado e com hovercards de benefício e ônus; sub-raças humanas agrupadas por compêndio, Vistani e Párias identificados com sua fonte e detalhes dos povos locais exibidos junto à seleção.
 - Conteúdo de cenários expandidos adicionados.

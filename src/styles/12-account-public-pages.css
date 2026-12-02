@@ -65,23 +65,7 @@ html[data-theme="light"] body:is([data-active-screen="account"], [data-active-sc
     linear-gradient(180deg, #f8f2e6 0%, #e9f1ed 56%, #f5e8d6 100%);
 }
 
-body[data-active-screen="account"].account-edition-2024 {
-  --account-arcane-ember: #67d5c7;
-  --account-arcane-ember-soft: #8df0df;
-  --account-arcane-teal: #e7b95c;
-  --primary-bg: linear-gradient(180deg, #67d5c7, #24756b);
-  --primary-border: #8df0df;
-  --primary-text: #061015;
-}
 
-html[data-theme="light"] body[data-active-screen="account"].account-edition-2024 {
-  --account-arcane-ember: #24756b;
-  --account-arcane-ember-soft: #165f57;
-  --account-arcane-teal: #b9822e;
-  --primary-bg: linear-gradient(180deg, #2f8a7f, #165f57);
-  --primary-border: #5eb8aa;
-  --primary-text: #fffaf0;
-}
 
 body:is([data-active-screen="account"], [data-active-screen="user-page"], [data-active-screen="admin-page"]) .account-page-shell {
   position: relative;
@@ -200,19 +184,7 @@ html[data-theme="light"] body:is([data-active-screen="account"], [data-active-sc
     var(--account-arcane-panel);
 }
 
-body[data-active-screen="account"].account-edition-2024 .version-toolbar {
-  border-color: rgba(103, 213, 199, 0.22);
-  background:
-    linear-gradient(90deg, rgba(103, 213, 199, 0.08), transparent 36%),
-    linear-gradient(180deg, rgba(18, 24, 34, 0.9), rgba(6, 10, 18, 0.86));
-}
 
-html[data-theme="light"] body[data-active-screen="account"].account-edition-2024 .version-toolbar {
-  background:
-    linear-gradient(90deg, rgba(36, 117, 107, 0.08), transparent 36%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.18)),
-    var(--account-arcane-panel);
-}
 
 body:is([data-active-screen="account"], [data-active-screen="user-page"], [data-active-screen="admin-page"]) .version-toolbar-actions {
   width: auto;
@@ -318,11 +290,6 @@ body:is([data-active-screen="account"], [data-active-screen="user-page"], [data-
     0 18px 36px rgba(0, 0, 0, 0.24);
 }
 
-body[data-active-screen="account"].account-edition-2024 .account-flow-compass {
-  box-shadow:
-    inset 5px 0 0 var(--account-arcane-teal),
-    0 18px 36px rgba(0, 0, 0, 0.24);
-}
 
 html[data-theme="light"] body:is([data-active-screen="account"], [data-active-screen="user-page"], [data-active-screen="admin-page"]) .account-flow-compass {
   border-color: rgba(143, 95, 30, 0.24);
@@ -335,12 +302,6 @@ html[data-theme="light"] body:is([data-active-screen="account"], [data-active-sc
     inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
-html[data-theme="light"] body[data-active-screen="account"].account-edition-2024 .account-flow-compass {
-  box-shadow:
-    inset 5px 0 0 var(--account-arcane-teal),
-    0 18px 34px var(--account-arcane-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
-}
 
 body:is([data-active-screen="account"], [data-active-screen="user-page"], [data-active-screen="admin-page"]) .account-flow-compass span {
   display: flex;
@@ -378,7 +339,7 @@ body:is([data-active-screen="account"], [data-active-screen="user-page"], [data-
   letter-spacing: 0.08em;
 }
 
-body[data-active-screen="account"] :is(.version-kicker, .version-option-tag, .version-badge, .account-form-heading span, .account-return-copy span) {
+body[data-active-screen="account"] :is(.version-kicker, .version-option-tag, .version-badge, .account-form-heading span) {
   letter-spacing: 0;
 }
 
@@ -497,67 +458,12 @@ html[data-theme="light"] body:is([data-active-screen="account"], [data-active-sc
   box-shadow: var(--account-arcane-small-shadow);
 }
 
-body[data-active-screen="account"] .account-return-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 4px;
-  padding: 16px;
-  border: 1px solid var(--account-arcane-border);
-  border-radius: 8px;
-  background:
-    radial-gradient(ellipse at 88% 8%, color-mix(in srgb, var(--account-arcane-teal), transparent 86%), transparent 32%),
-    linear-gradient(112deg, color-mix(in srgb, var(--account-arcane-ember), transparent 90%), transparent 34%),
-    linear-gradient(180deg, var(--account-arcane-panel-raised), var(--account-arcane-panel));
-  color: var(--text);
-  box-shadow: var(--account-arcane-small-shadow);
-}
 
-body[data-active-screen="account"].account-edition-2024 .account-return-panel {
-  background:
-    radial-gradient(ellipse at 88% 8%, color-mix(in srgb, var(--account-arcane-gold-soft), transparent 86%), transparent 32%),
-    linear-gradient(112deg, color-mix(in srgb, var(--account-arcane-teal), transparent 90%), transparent 34%),
-    linear-gradient(180deg, var(--account-arcane-panel-raised), var(--account-arcane-panel));
-}
 
-body[data-active-screen="account"] .account-return-copy {
-  display: grid;
-  gap: 4px;
-  min-width: 0;
-}
 
-body[data-active-screen="account"] .account-return-copy span {
-  width: fit-content;
-  padding: 5px 10px;
-  border: 1px solid color-mix(in srgb, var(--account-arcane-teal), transparent 72%);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--account-arcane-teal), transparent 90%);
-  color: var(--account-arcane-teal);
-  font-family: var(--ui-font);
-  font-size: 12px;
-  font-weight: 900;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
 
-body[data-active-screen="account"] .account-return-copy strong {
-  color: var(--account-arcane-gold);
-  font-family: var(--heading-font);
-  font-size: 22px;
-  line-height: 1.2;
-}
 
-body[data-active-screen="account"] .account-return-copy p {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.4;
-}
 
-body[data-active-screen="account"] .account-return-panel .secondary-button {
-  flex: 0 0 auto;
-  min-height: 44px;
-}
 
 body:is([data-active-screen="account"], [data-active-screen="user-page"], [data-active-screen="admin-page"]) :is(.account-section-panel, .account-form-panel, .account-current-panel, .admin-character-section, .admin-account-form, .admin-add-character-form) {
   position: relative;
@@ -967,22 +873,9 @@ body:is([data-active-screen="account"], [data-active-screen="user-page"], [data-
     font-size: 17px;
   }
 
-  body:is([data-active-screen="account"], [data-active-screen="user-page"], [data-active-screen="admin-page"]) .account-flow-compass,
-  body[data-active-screen="account"] .account-return-panel {
-    padding: 12px;
-  }
-
   body:is([data-active-screen="account"], [data-active-screen="user-page"], [data-active-screen="admin-page"]) .account-flow-compass {
+    padding: 12px;
     grid-template-columns: 1fr;
-  }
-
-  body[data-active-screen="account"] .account-return-panel {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  body[data-active-screen="account"] .account-return-panel .secondary-button {
-    width: 100%;
   }
 
   body:is([data-active-screen="account"], [data-active-screen="user-page"], [data-active-screen="admin-page"]) :is(.account-current-panel, .account-section-panel, .account-form-panel, .account-modal, .admin-character-section, .admin-account-form, .admin-add-character-form) {

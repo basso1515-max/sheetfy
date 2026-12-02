@@ -154,7 +154,7 @@ test("OAuth callback does not auto-link an unbound provider account by e-mail", 
   });
 });
 
-test("OAuth start preserves assistant return target", async () => {
+test("OAuth start preserves editor return target", async () => {
   await withAccountStore(async () => {
     await withEnv({
       ACCOUNT_PUBLIC_BASE_URL: undefined,
@@ -162,14 +162,14 @@ test("OAuth start preserves assistant return target", async () => {
       GOOGLE_OAUTH_CLIENT_SECRET: "google-client-secret.example.test",
     }, async () => {
       const start = await callAccountApi("/api/accounts/oauth/start", {
-        route: "/api/accounts/oauth/start?provider=google&returnTo=assistente-ia.html%3Fedition%3D5.5e-2024",
+        route: "/api/accounts/oauth/start?provider=google&returnTo=5.5e-2024.html",
       });
 
       assert.equal(start.statusCode, 302);
       const oauthStateCookie = getCookieHeader(start, OAUTH_STATE_COOKIE_NAME);
       const encodedState = oauthStateCookie.split("=")[1] || "";
       const statePayload = decodeOAuthStatePayload(encodedState);
-      assert.equal(statePayload?.returnTo, "assistente-ia.html?edition=5.5e-2024");
+      assert.equal(statePayload?.returnTo, "5.5e-2024.html");
     });
   });
 });

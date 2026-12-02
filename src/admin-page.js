@@ -20,8 +20,7 @@ const ROLE_LABELS = {
   admin: "Administrador",
 };
 const FLOW_LINKS = {
-  creation5e: "./criacao.html?edition=5e",
-  assistant5e: "./assistente-ia.html?edition=5e",
+  creation5e: "./5e.html",
   account: "./conta.html",
 };
 
@@ -279,7 +278,6 @@ function renderDetail() {
           text: "Use o formulário acima para manutenção administrativa ou oriente o usuário pelo funil de criação.",
           actions: [
             { href: FLOW_LINKS.creation5e, className: "secondary-button", label: "Abrir criação" },
-            { href: FLOW_LINKS.assistant5e, className: "ghost-button", label: "Assistente IA" },
           ],
         });
   }

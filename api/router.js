@@ -2,7 +2,6 @@ import { handleAccountApi } from "../server/account-api.js";
 
 const routeHandlers = new Map();
 const routeHandlerLoaders = {
-  "ai-character": () => import("../server/ai-character-api.js"),
   "character-shares": () => import("../server/character-share-api.js"),
   "community-stats": () => import("../server/community-stats-api.js"),
 };
@@ -33,11 +32,6 @@ export default async function handler(req, res) {
   if (pathname === "/api/community-stats") {
     const handleCommunityStatsApi = await loadRouteHandler("community-stats");
     return handleCommunityStatsApi(req, res);
-  }
-
-  if (pathname === "/api/ai-character") {
-    const handleAiCharacterApi = await loadRouteHandler("ai-character");
-    return handleAiCharacterApi(req, res);
   }
 
   if (pathname === "/api/character-shares" || pathname.startsWith("/api/character-shares/")) {

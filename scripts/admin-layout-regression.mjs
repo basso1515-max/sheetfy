@@ -437,8 +437,8 @@ function adminLayoutAudit(viewport) {
     ["formulario de personagem", "#adminAddCharacterForm"],
     ["personagens ativos", "#adminActiveCharacters"],
     ["lixeira", "#adminDeletedCharacters"],
-    ["vazio ativo com CTA", '#adminActiveCharacters .account-flow-empty a[href="./criacao.html?edition=5e"]'],
-    ["vazio lixeira com CTA", '#adminDeletedCharacters .account-flow-empty a[href="./criacao.html?edition=5e"]'],
+    ["vazio ativo com CTA", '#adminActiveCharacters .account-flow-empty a[href="./5e.html"]'],
+    ["vazio lixeira com CTA", '#adminDeletedCharacters .account-flow-empty a[href="./5e.html"]'],
   ];
   const containers = [
     ["pagina", "body"],
