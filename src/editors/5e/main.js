@@ -624,6 +624,10 @@ function hydrateRaceCatalog(catalog = {}) {
     defeitosSelectSuggestions: $("defeitosSelectSuggestions"),
     defeitosSelectHoverCard: $("defeitosSelectHoverCard"),
     defeitos: $("defeitos"),
+    darkGiftField: $("darkGiftField"),
+    darkGiftInput: $("darkGiftInput"),
+    darkGiftSuggestions: $("darkGiftSuggestions"),
+    darkGiftHoverCard: $("darkGiftHoverCard"),
     darkGiftSelect: $("darkGiftSelect"),
     darkGiftDescription: $("darkGiftDescription"),
     featuresTraits: $("featuresTraits"),
@@ -1243,16 +1247,42 @@ function hydrateRaceCatalog(catalog = {}) {
     syncCustomSelectField(select.id);
   }
 
+  function describeDarkGiftOption(value) {
+    const gift = DADIVAS_SOMBRIAS_5E.find((item) => item.id === value);
+    if (!gift) return { summary: "", lines: [], body: "", search: String(value || "") };
+
+    return {
+      summary: `Benefício: ${gift.beneficio} • Ônus: ${gift.custo}`,
+      lines: [`Benefício: ${gift.beneficio}`, `Ônus: ${gift.custo}`],
+      body: "",
+      search: [gift.nome, gift.nomeEN, gift.beneficio, gift.custo].filter(Boolean).join(" "),
+    };
+  }
+
   function getSelectedDarkGift() {
     return DADIVAS_SOMBRIAS_5E.find((gift) => gift.id === el.darkGiftSelect?.value) || null;
   }
 
+  function syncDarkGiftAvailability(background = BACKGROUND_BY_NAME.get(el.antecedente?.value) || null) {
+    const isAvailable = Boolean(background?.permiteDadivaSombria);
+    if (el.darkGiftField) el.darkGiftField.hidden = !isAvailable;
+
+    if (!isAvailable && el.darkGiftSelect?.value) {
+      el.darkGiftSelect.value = "";
+      syncCustomSelectField("darkGiftSelect");
+    }
+
+    return isAvailable;
+  }
+
   function renderDarkGiftDescription() {
     if (!el.darkGiftDescription) return;
+    if (!syncDarkGiftAvailability()) return;
+
     const gift = getSelectedDarkGift();
     el.darkGiftDescription.textContent = gift
       ? `${gift.resumo} Consulte o livro para os detalhes completos das regras.`
-      : "Abra a lista e escolha uma dádiva. O resumo será registrado automaticamente em Características & Talentos.";
+      : "Passe o cursor sobre uma dádiva para ver seu benefício e ônus. A escolha será registrada em Características & Talentos.";
   }
 
   function getCompendiumLabel5e(sourceCode = "PHB") {
@@ -2603,6 +2633,21 @@ function hydrateRaceCatalog(catalog = {}) {
       onCommit: () => {
         onSubclassChanged();
         commitCharacterStateMutation("custom-select:subclass");
+      },
+    });
+
+    CUSTOM_SELECT_FIELDS.darkGiftSelect = createCustomSelectField({
+      key: "darkGiftSelect",
+      input: el.darkGiftInput,
+      select: el.darkGiftSelect,
+      suggestions: el.darkGiftSuggestions,
+      hoverCard: el.darkGiftHoverCard,
+      placeholder: "Selecione uma dádiva sombria...",
+      allowClear: true,
+      describeOption: (value) => describeDarkGiftOption(value),
+      onCommit: () => {
+        renderDarkGiftDescription();
+        commitCharacterStateMutation("custom-select:dark-gift");
       },
     });
 
@@ -5472,6 +5517,8 @@ function hydrateRaceCatalog(catalog = {}) {
 
   function onBackgroundChanged() {
     const bg = BACKGROUND_BY_NAME.get(el.antecedente.value);
+    syncDarkGiftAvailability(bg);
+    renderDarkGiftDescription();
     renderEquipmentChoices();
 
     populateBackgroundChoiceSelect(el.traitsSelect, bg?.personalidade, "Selecione um traço do antecedente");

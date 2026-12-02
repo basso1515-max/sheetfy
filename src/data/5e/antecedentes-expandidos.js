@@ -1589,6 +1589,7 @@ export const ANTECEDENTES_EXPANDIDOS = {
     id: "assombrado",
     nome: "Assombrado",
     fonte: "CoS",
+    permiteDadivaSombria: true,
     pericias: [],
     periciasEscolha: {
       picks: 2,

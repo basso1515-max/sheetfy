@@ -237,11 +237,14 @@
             </label>
           </div>
 
-          <label class="row">
-            <span for="darkGiftSelect">Dádiva Sombria de Ravenloft (opcional)</span>
-            <select id="darkGiftSelect" name="darkGiftSelect"></select>
+          <label id="darkGiftField" class="row generic-dropdown-field" hidden>
+            <span>Dádiva Sombria de Ravenloft (opcional)</span>
+            <input id="darkGiftInput" type="text" autocomplete="off" placeholder="Selecione uma dádiva sombria..." aria-describedby="darkGiftDescription" />
+            <div id="darkGiftSuggestions" class="dropdown-suggestions" hidden></div>
+            <div id="darkGiftHoverCard" class="dropdown-hover-card" role="tooltip" hidden></div>
+            <select id="darkGiftSelect" name="darkGiftSelect" class="native-select-hidden" tabindex="-1" aria-hidden="true"></select>
             <small id="darkGiftDescription" class="note subtle field-help" aria-live="polite">
-              Abra a lista e escolha uma dádiva. O resumo será registrado automaticamente em Características &amp; Talentos.
+              Passe o cursor sobre uma dádiva para ver seu benefício e ônus. A escolha será registrada em Características &amp; Talentos.
             </small>
           </label>
 
