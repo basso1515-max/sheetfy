@@ -31,8 +31,6 @@ Depois, abra `http://127.0.0.1:8000/`. Os editores também estão disponíveis e
 
 Se estiver mexendo no código, `npm run check` verifica a sintaxe e as estruturas principais.
 
-Se você veio cuidar do projeto, o deploy de produção usa o projeto Vercel `criador-ficha-dnd` (ID `prj_loq25T1SeNYEx5LkJn12UQ5EBQmo`), conectado a este repositório na branch `main`.
-
 ## Sobre o projeto
 
 Sheetfy é um projeto independente e não tem vínculo com a Wizards of the Coast. Dungeons & Dragons, D&D e os nomes relacionados pertencem aos seus respectivos detentores.
