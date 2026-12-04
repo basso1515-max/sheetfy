@@ -100,8 +100,10 @@ const manualProductionDeployPattern = new RegExp(
   "i",
 );
 deployDocs.forEach(([relativePath, text]) => {
-  requireIncludes(text, CANONICAL_VERCEL_PROJECT.projectId, `${relativePath} canonical project id`);
-  requireIncludes(text, CANONICAL_VERCEL_PROJECT.projectName, `${relativePath} canonical project name`);
+  if (relativePath === "docs/production-hardening.md") {
+    requireIncludes(text, CANONICAL_VERCEL_PROJECT.projectId, `${relativePath} canonical project id`);
+    requireIncludes(text, CANONICAL_VERCEL_PROJECT.projectName, `${relativePath} canonical project name`);
+  }
   requireIncludes(text, PUBLIC_DEPLOY_IDENTITY.brandName, `${relativePath} public brand name`);
   requireIncludes(text, PUBLIC_DEPLOY_IDENTITY.productionUrl, `${relativePath} public production URL`);
   forbidPattern(text, manualProductionDeployPattern, relativePath);

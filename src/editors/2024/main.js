@@ -13290,6 +13290,7 @@ import {
 
   function onMagicSpellPreviewClicked2024(event) {
     if (!isMagicTouchPreviewInteraction2024(event)) return;
+    if (event.target?.closest?.(".spell-check-item")) return;
     const target = findMagicSpellHoverTarget2024(event.target);
     if (!target) return;
 

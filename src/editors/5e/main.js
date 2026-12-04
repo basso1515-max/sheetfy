@@ -14704,6 +14704,7 @@ function listVisibleSpellPickerSourceKeys(sources = []) {
 
   function onMagicSpellPreviewClicked(event) {
     if (!isMagicTouchPreviewInteraction(event)) return;
+    if (event.target?.closest?.(".spell-check-item")) return;
     const target = findMagicSpellHoverTarget(event.target);
     if (!target) return;
 

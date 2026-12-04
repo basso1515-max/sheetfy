@@ -8,6 +8,7 @@
 - Editor 5e legado: seleção opcional das oito Dádivas Sombrias de *Van Richten’s Guide to Ravenloft*, disponível com o antecedente Assombrado e com hovercards de benefício e ônus; sub-raças humanas agrupadas por compêndio, Vistani e Párias identificados com sua fonte e detalhes dos povos locais exibidos junto à seleção.
 - Conteúdo de cenários expandidos adicionados.
 - Auditoria de armas e equipamentos 5e/2024 contra os catálogos de referência: pesos de armas e armaduras corrigidos, regras de lança/picareta/tridente alinhadas, conversão de moedas de compras 2024 corrigida e itens ausentes incluídos.
+- Seleção de magias nas duas edições: em tela estreita, tocar numa magia disponível marca o checkbox sem abrir a prévia.
 - Identidade visual Sheetfy: home com tema arcano (claro e escuro), fluxo público, conta e admin alinhados, favicon novo e páginas de conta/magias estabilizadas no mobile.
 - Qualidade: validação estrutural dos catálogos de recursos de classe, guardrail de Analytics em todos os HTMLs, testes de Bruxo e Artífice 2024 e auditorias de classe dos níveis 1 a 20 em `docs/`.
 
