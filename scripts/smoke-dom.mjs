@@ -399,31 +399,34 @@ const smokePages = [
           const scrollKey = checklist.getAttribute("data-scroll-key");
           checklist.scrollTop = Math.min(96, checklist.scrollHeight - checklist.clientHeight);
           const expectedScrollTop = checklist.scrollTop;
-          const expectedWindowScrollY = window.scrollY;
           assert(expectedScrollTop > 0, "Lista de magias 5e não aceitou rolagem antes da seleção por toque.");
           const inputKey = (input) => ({
             sourceKey: input.getAttribute("data-source-key"),
             kind: input.getAttribute("data-kind"),
             value: input.value,
+            sourceLabel: input.closest(".spell-check-item")?.getAttribute("data-source-label") || "",
           });
           const findInputByKey = (key) => Array.from(document.querySelectorAll(listSelector + ' input[type="checkbox"][data-source-key][data-kind]'))
             .find((input) => input.value === key.value
               && input.getAttribute("data-source-key") === key.sourceKey
               && input.getAttribute("data-kind") === key.kind);
           const tapSpell = (item, x = 180, y = 220) => {
-            item.dispatchEvent(new PointerEvent("pointerdown", {
+            const clickTarget = item.matches(".spell-check-item") ? item : item.querySelector("span") || item;
+            clickTarget.dispatchEvent(new PointerEvent("pointerdown", {
               bubbles: true,
               pointerType: "touch",
               clientX: x,
               clientY: y,
             }));
-            item.dispatchEvent(new MouseEvent("click", {
+            const click = new MouseEvent("click", {
               bubbles: true,
               cancelable: true,
               detail: 1,
               clientX: x,
               clientY: y,
-            }));
+            });
+            clickTarget.dispatchEvent(click);
+            return click;
           };
           const assertHoverShows = async (name, message) => {
             await waitForCondition(() => {
@@ -449,51 +452,57 @@ const smokePages = [
           const currentChecklist = () => Array.from(document.querySelectorAll(listSelector + " .spell-checklist[data-scroll-key]"))
             .find((node) => node.getAttribute("data-scroll-key") === scrollKey);
           const currentItem = (key) => findInputByKey(key)?.closest(".spell-check-item");
-
-          tapSpell(currentItem(firstKey));
-          await assertHoverShows(firstName, "Primeiro toque 5e não abriu o card da magia.");
-          assert(!findInputByKey(firstKey)?.checked, "Primeiro toque 5e selecionou a magia antes da confirmação.");
-          assert(Math.abs(currentChecklist()?.scrollTop - expectedScrollTop) <= 4, "Primeiro toque 5e alterou a rolagem da lista antes da seleção.");
-
-          tapSpell(currentItem(secondKey), 200, 240);
-          await assertHoverShows(secondName, "Toque em outra magia 5e não trocou o card ativo.");
-          assert(!findInputByKey(secondKey)?.checked, "Toque em outra magia 5e deveria apenas trocar o card ativo.");
-          assert(Math.abs(currentChecklist()?.scrollTop - expectedScrollTop) <= 4, "Troca de card 5e alterou a rolagem da lista antes da seleção.");
-
-          tapSpell(currentItem(secondKey), 200, 240);
-          await waitForCondition(() => {
-            const selectedInput = findInputByKey(secondKey);
-            const restoredChecklist = Array.from(document.querySelectorAll(listSelector + " .spell-checklist[data-scroll-key]"))
-              .find((node) => node.getAttribute("data-scroll-key") === scrollKey);
-            const stable = selectedInput?.checked
-              && restoredChecklist
-              && Math.abs(restoredChecklist.scrollTop - expectedScrollTop) <= 4
-              && Math.abs(window.scrollY - expectedWindowScrollY) <= 4;
-            if (stable) return true;
-            throw new Error(JSON.stringify({
-              checked: selectedInput?.checked,
-              expectedScrollTop,
-              actualScrollTop: restoredChecklist?.scrollTop,
-              scrollKey,
-              firstName,
-              secondName,
-              expectedWindowScrollY,
-              actualWindowScrollY: window.scrollY,
-            }));
-          }, "Segundo toque 5e não selecionou a magia preservando a rolagem da lista.");
-
-          const freshFirstInput = findInputByKey(firstKey);
-          const freshFirstItem = freshFirstInput?.closest(".spell-check-item");
-          assert(freshFirstItem, "Magia 5e inicial sumiu após selecionar outra magia.");
-          tapSpell(freshFirstItem, 180, 220);
-          await assertHoverShows(firstName, "Toque 5e após seleção não reabriu o card.");
-          document.body.dispatchEvent(new MouseEvent("click", {
+          const selectedEntrySelector = "#selectedSpellBook .magic-level-spell[data-spell-id]";
+          const selectedEntryCount = () => document.querySelectorAll(selectedEntrySelector).length;
+          const selectedEntryFor = (key) => Array.from(document.querySelectorAll(selectedEntrySelector))
+            .find((entry) => entry.getAttribute("data-spell-id") === key.value
+              && entry.getAttribute("data-source-label") === key.sourceLabel);
+          const assertHoverHidden = (message) => waitForCondition(
+            () => document.querySelector(hoverSelector)?.hidden === true,
+            message,
+          );
+          const tapOutside = () => document.body.dispatchEvent(new MouseEvent("click", {
             bubbles: true,
             cancelable: true,
             detail: 1,
             clientX: 4,
             clientY: 4,
           }));
+          const initialSelectedCount = selectedEntryCount();
+
+          tapOutside();
+          await assertHoverHidden("Prévia 5e anterior não foi fechada antes do teste de seleção.");
+
+          const firstClick = tapSpell(currentItem(firstKey));
+          assert(!firstClick.defaultPrevented, "Clique na linha da magia 5e foi cancelado pela prévia.");
+          await waitForCondition(() => findInputByKey(firstKey)?.checked,
+            "Clique da linha 5e não ativou a caixa da magia.");
+          await waitForCondition(() => selectedEntryCount() === initialSelectedCount + 1,
+            "Primeiro toque 5e não atualizou o contador.");
+          assert(Math.abs(currentChecklist()?.scrollTop - expectedScrollTop) <= 4,
+            "Primeiro toque 5e alterou a rolagem da lista (" + expectedScrollTop + " → " + currentChecklist()?.scrollTop + ").");
+          await assertHoverHidden("Primeiro toque 5e abriu a prévia em vez de manter a seleção direta.");
+
+          const secondClick = tapSpell(currentItem(secondKey), 200, 240);
+          assert(!secondClick.defaultPrevented, "Clique na segunda linha 5e foi cancelado pela prévia.");
+          await waitForCondition(() => findInputByKey(secondKey)?.checked
+            && selectedEntryCount() === initialSelectedCount + 2
+            && Math.abs(currentChecklist()?.scrollTop - expectedScrollTop) <= 4,
+          "Toque 5e em outra magia não marcou a seleção preservando a rolagem.");
+          await assertHoverHidden("Toque 5e em outra magia abriu a prévia.");
+
+          const deselectClick = tapSpell(currentItem(firstKey), 180, 220);
+          assert(!deselectClick.defaultPrevented, "Clique para desmarcar magia 5e foi cancelado pela prévia.");
+          await waitForCondition(() => !findInputByKey(firstKey)?.checked
+            && selectedEntryCount() === initialSelectedCount + 1
+            && Math.abs(currentChecklist()?.scrollTop - expectedScrollTop) <= 4,
+          "Toque 5e na magia marcada não alternou a seleção preservando a rolagem.");
+
+          const selectedPreviewItem = selectedEntryFor(secondKey);
+          assert(selectedPreviewItem, "Magia 5e selecionada não apareceu no grimório.");
+          tapSpell(selectedPreviewItem, 180, 220);
+          await assertHoverShows(secondName, "Toque na magia selecionada 5e não abriu a prévia.");
+          tapOutside();
           await waitForCondition(() => document.querySelector(hoverSelector)?.hidden, "Toque fora 5e não fechou o card da magia.");
         };
         const fightingStyleSelects = () => Array.from(document.querySelectorAll("#fightingStyleContainer select[data-style-slot-key]"));
@@ -1280,31 +1289,34 @@ const smokePages = [
           const scrollKey = checklist.getAttribute("data-scroll-key");
           checklist.scrollTop = Math.min(96, checklist.scrollHeight - checklist.clientHeight);
           const expectedScrollTop = checklist.scrollTop;
-          const expectedWindowScrollY = window.scrollY;
           assert(expectedScrollTop > 0, "Lista de magias 2024 não aceitou rolagem antes da seleção por toque.");
           const inputKey = (input) => ({
             sourceKey: input.getAttribute("data-source-key"),
             kind: input.getAttribute("data-kind"),
             value: input.value,
+            sourceLabel: input.closest(".spell-check-item")?.getAttribute("data-source-label") || "",
           });
           const findInputByKey = (key) => Array.from(document.querySelectorAll(listSelector + ' input[type="checkbox"][data-source-key][data-kind]'))
             .find((input) => input.value === key.value
               && input.getAttribute("data-source-key") === key.sourceKey
               && input.getAttribute("data-kind") === key.kind);
           const tapSpell = (item, x = 180, y = 220) => {
-            item.dispatchEvent(new PointerEvent("pointerdown", {
+            const clickTarget = item.matches(".spell-check-item") ? item : item.querySelector("span") || item;
+            clickTarget.dispatchEvent(new PointerEvent("pointerdown", {
               bubbles: true,
               pointerType: "touch",
               clientX: x,
               clientY: y,
             }));
-            item.dispatchEvent(new MouseEvent("click", {
+            const click = new MouseEvent("click", {
               bubbles: true,
               cancelable: true,
               detail: 1,
               clientX: x,
               clientY: y,
-            }));
+            });
+            clickTarget.dispatchEvent(click);
+            return click;
           };
           const assertHoverShows = async (name, message) => {
             await waitForCondition(() => {
@@ -1330,40 +1342,57 @@ const smokePages = [
           const currentChecklist = () => Array.from(document.querySelectorAll(listSelector + " .spell-checklist[data-scroll-key]"))
             .find((node) => node.getAttribute("data-scroll-key") === scrollKey);
           const currentItem = (key) => findInputByKey(key)?.closest(".spell-check-item");
-
-          tapSpell(currentItem(firstKey));
-          await assertHoverShows(firstName, "Primeiro toque 2024 não abriu o card da magia.");
-          assert(!findInputByKey(firstKey)?.checked, "Primeiro toque 2024 selecionou a magia antes da confirmação.");
-          assert(Math.abs(currentChecklist()?.scrollTop - expectedScrollTop) <= 4, "Primeiro toque 2024 alterou a rolagem da lista antes da seleção.");
-
-          tapSpell(currentItem(secondKey), 200, 240);
-          await assertHoverShows(secondName, "Toque em outra magia 2024 não trocou o card ativo.");
-          assert(!findInputByKey(secondKey)?.checked, "Toque em outra magia 2024 deveria apenas trocar o card ativo.");
-          assert(Math.abs(currentChecklist()?.scrollTop - expectedScrollTop) <= 4, "Troca de card 2024 alterou a rolagem da lista antes da seleção.");
-
-          tapSpell(currentItem(secondKey), 200, 240);
-          await waitForCondition(() => {
-            const selectedInput = findInputByKey(secondKey);
-            const restoredChecklist = Array.from(document.querySelectorAll(listSelector + " .spell-checklist[data-scroll-key]"))
-              .find((node) => node.getAttribute("data-scroll-key") === scrollKey);
-            return selectedInput?.checked
-              && restoredChecklist
-              && Math.abs(restoredChecklist.scrollTop - expectedScrollTop) <= 4
-              && Math.abs(window.scrollY - expectedWindowScrollY) <= 4;
-          }, "Segundo toque 2024 não selecionou a magia preservando a rolagem da lista.");
-
-          const freshFirstInput = findInputByKey(firstKey);
-          const freshFirstItem = freshFirstInput?.closest(".spell-check-item");
-          assert(freshFirstItem, "Magia 2024 inicial sumiu após selecionar outra magia.");
-          tapSpell(freshFirstItem, 180, 220);
-          await assertHoverShows(firstName, "Toque 2024 após seleção não reabriu o card.");
-          document.body.dispatchEvent(new MouseEvent("click", {
+          const selectedEntrySelector = "#selectedSpellBook2024 .spellbook-entry[data-spell-id]";
+          const selectedEntryCount = () => document.querySelectorAll(selectedEntrySelector).length;
+          const selectedEntryFor = (key) => Array.from(document.querySelectorAll(selectedEntrySelector))
+            .find((entry) => entry.getAttribute("data-spell-id") === key.value
+              && entry.getAttribute("data-source-label") === key.sourceLabel);
+          const assertHoverHidden = (message) => waitForCondition(
+            () => document.querySelector(hoverSelector)?.hidden === true,
+            message,
+          );
+          const tapOutside = () => document.body.dispatchEvent(new MouseEvent("click", {
             bubbles: true,
             cancelable: true,
             detail: 1,
             clientX: 4,
             clientY: 4,
           }));
+          const initialSelectedCount = selectedEntryCount();
+
+          tapOutside();
+          await assertHoverHidden("Prévia 2024 anterior não foi fechada antes do teste de seleção.");
+
+          const firstClick = tapSpell(currentItem(firstKey));
+          assert(!firstClick.defaultPrevented, "Clique na linha da magia 2024 foi cancelado pela prévia.");
+          await waitForCondition(() => findInputByKey(firstKey)?.checked,
+            "Clique da linha 2024 não ativou a caixa da magia.");
+          await waitForCondition(() => selectedEntryCount() === initialSelectedCount + 1,
+            "Primeiro toque 2024 não atualizou o contador.");
+          assert(Math.abs(currentChecklist()?.scrollTop - expectedScrollTop) <= 4,
+            "Primeiro toque 2024 alterou a rolagem da lista (" + expectedScrollTop + " → " + currentChecklist()?.scrollTop + ").");
+          await assertHoverHidden("Primeiro toque 2024 abriu a prévia em vez de manter a seleção direta.");
+
+          const secondClick = tapSpell(currentItem(secondKey), 200, 240);
+          assert(!secondClick.defaultPrevented, "Clique na segunda linha 2024 foi cancelado pela prévia.");
+          await waitForCondition(() => findInputByKey(secondKey)?.checked
+            && selectedEntryCount() === initialSelectedCount + 2
+            && Math.abs(currentChecklist()?.scrollTop - expectedScrollTop) <= 4,
+          "Toque 2024 em outra magia não marcou a seleção preservando a rolagem.");
+          await assertHoverHidden("Toque 2024 em outra magia abriu a prévia.");
+
+          const deselectClick = tapSpell(currentItem(firstKey), 180, 220);
+          assert(!deselectClick.defaultPrevented, "Clique para desmarcar magia 2024 foi cancelado pela prévia.");
+          await waitForCondition(() => !findInputByKey(firstKey)?.checked
+            && selectedEntryCount() === initialSelectedCount + 1
+            && Math.abs(currentChecklist()?.scrollTop - expectedScrollTop) <= 4,
+          "Toque 2024 na magia marcada não alternou a seleção preservando a rolagem.");
+
+          const selectedPreviewItem = selectedEntryFor(secondKey);
+          assert(selectedPreviewItem, "Magia 2024 selecionada não apareceu no grimório.");
+          tapSpell(selectedPreviewItem, 180, 220);
+          await assertHoverShows(secondName, "Toque na magia selecionada 2024 não abriu a prévia.");
+          tapOutside();
           await waitForCondition(() => document.querySelector(hoverSelector)?.hidden, "Toque fora 2024 não fechou o card da magia.");
         };
         const featureSelects = () => Array.from(document.querySelectorAll("#featureChoicesContainer2024 select[data-feature-choice-slot-key]"));

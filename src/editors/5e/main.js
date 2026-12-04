@@ -713,6 +713,7 @@ function hydrateRaceCatalog(catalog = {}) {
   let magicTouchPreviewController = null;
   let magicTouchPreviewPromise = null;
   let pendingMagicListViewState = null;
+  let pendingMagicChecklistScrollSnapshot = null;
   let lastAttributeRolls = [];
   let lastValidPointBuyValues = Object.fromEntries(ABILITIES.map((ability) => [ability.key, 8]));
   let selectedPortraitImage = null;
@@ -14446,9 +14447,15 @@ function listVisibleSpellPickerSourceKeys(sources = []) {
 
   function captureMagicChecklistScrollPositions() {
     if (!el.magicSourcesList) return;
+    const snapshot = pendingMagicChecklistScrollSnapshot?.expiresAt > Date.now()
+      ? pendingMagicChecklistScrollSnapshot.positions
+      : null;
     el.magicSourcesList.querySelectorAll(".spell-checklist[data-scroll-key]").forEach((node) => {
-      magicChecklistScrollState.set(node.getAttribute("data-scroll-key"), node.scrollTop);
+      const key = node.getAttribute("data-scroll-key");
+      if (!key) return;
+      magicChecklistScrollState.set(key, snapshot?.has(key) ? snapshot.get(key) : node.scrollTop);
     });
+    pendingMagicChecklistScrollSnapshot = null;
   }
 
   function restoreMagicChecklistScrollPositions() {
@@ -14700,6 +14707,17 @@ function listVisibleSpellPickerSourceKeys(sources = []) {
 
   function onMagicSpellPointerDown(event) {
     lastMagicPointerWasTouch = Boolean(event.pointerType && event.pointerType !== "mouse");
+    if (!event.target?.closest?.(".spell-check-item") || !el.magicSourcesList) return;
+
+    const positions = new Map();
+    el.magicSourcesList.querySelectorAll(".spell-checklist[data-scroll-key]").forEach((node) => {
+      positions.set(node.getAttribute("data-scroll-key"), node.scrollTop);
+    });
+    const snapshot = { positions, expiresAt: Date.now() + 1000 };
+    pendingMagicChecklistScrollSnapshot = snapshot;
+    window.setTimeout(() => {
+      if (pendingMagicChecklistScrollSnapshot === snapshot) pendingMagicChecklistScrollSnapshot = null;
+    }, 1000);
   }
 
   function onMagicSpellPreviewClicked(event) {

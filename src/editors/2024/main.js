@@ -622,6 +622,7 @@ import {
   let magicTouchPreviewController2024 = null;
   let magicTouchPreviewPromise2024 = null;
   let pendingMagicListViewState2024 = null;
+  let pendingMagicChecklistScrollSnapshot2024 = null;
   const magicChecklistScrollState2024 = new Map();
   let hitPointRollControlsSignature2024 = "";
   let editorA11y2024 = null;
@@ -13042,9 +13043,15 @@ import {
 
   function captureMagicChecklistScrollPositions2024() {
     if (!el.magicSourcesList) return;
+    const snapshot = pendingMagicChecklistScrollSnapshot2024?.expiresAt > Date.now()
+      ? pendingMagicChecklistScrollSnapshot2024.positions
+      : null;
     el.magicSourcesList.querySelectorAll(".spell-checklist[data-scroll-key]").forEach((node) => {
-      magicChecklistScrollState2024.set(node.getAttribute("data-scroll-key"), node.scrollTop);
+      const key = node.getAttribute("data-scroll-key");
+      if (!key) return;
+      magicChecklistScrollState2024.set(key, snapshot?.has(key) ? snapshot.get(key) : node.scrollTop);
     });
+    pendingMagicChecklistScrollSnapshot2024 = null;
   }
 
   function restoreMagicChecklistScrollPositions2024() {
@@ -13286,6 +13293,17 @@ import {
 
   function onMagicSpellPointerDown2024(event) {
     lastMagicPointerWasTouch2024 = Boolean(event.pointerType && event.pointerType !== "mouse");
+    if (!event.target?.closest?.(".spell-check-item") || !el.magicSourcesList) return;
+
+    const positions = new Map();
+    el.magicSourcesList.querySelectorAll(".spell-checklist[data-scroll-key]").forEach((node) => {
+      positions.set(node.getAttribute("data-scroll-key"), node.scrollTop);
+    });
+    const snapshot = { positions, expiresAt: Date.now() + 1000 };
+    pendingMagicChecklistScrollSnapshot2024 = snapshot;
+    window.setTimeout(() => {
+      if (pendingMagicChecklistScrollSnapshot2024 === snapshot) pendingMagicChecklistScrollSnapshot2024 = null;
+    }, 1000);
   }
 
   function onMagicSpellPreviewClicked2024(event) {
