@@ -217,7 +217,9 @@ test("seletores de nivel 1 ficam estruturados fora de checagens soltas", () => {
   assert.ok(!FEAT_LEVELS_2024.includes(LEVEL_1));
   Object.values(CLASS_FEATS_2024).forEach((levels) => assert.ok(!levels.includes(LEVEL_1)));
 
-  assert.equal(CLASSES_5E.guerreiro.escolhas.estilosLuta.length, 5);
+  const fighterStyles = CLASSES_5E.guerreiro.escolhas.estilosLuta;
+  assert.equal(fighterStyles.length, 11);
+  assert.ok(fighterStyles.every((styleId) => FIGHTING_STYLE_DEFINITIONS[styleId]));
   assert.ok(FIGHTING_STYLE_DEFINITIONS.arquearia);
   assert.equal(getDefinition(FEATURE_CHOICE_DEFINITIONS_5E.classes.patrulheiro, "favored-enemy").picksByLevel[LEVEL_1], 1);
   assert.equal(getDefinition(FEATURE_CHOICE_DEFINITIONS_5E.classes.patrulheiro, "natural-explorer").picksByLevel[LEVEL_1], 1);
