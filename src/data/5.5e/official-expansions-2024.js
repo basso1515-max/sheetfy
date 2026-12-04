@@ -156,7 +156,7 @@ export const ADDITIONAL_FEATS_2024 = [
     "name_pt": "Guerreiro Arcano",
     "categoria": "estilo-de-luta",
     "prerequisites": [
-      "Característica Estilo de Luta"
+      "Característica de Estilo de Luta"
     ],
     "description_pt": "Aprende dois truques de mago, ampliando as opções mágicas de um combatente.",
     "tags": [

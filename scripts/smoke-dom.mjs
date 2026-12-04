@@ -911,6 +911,9 @@ const smokePages = [
         assert(hunterPreviewText.includes("Presa do Caçador") && hunterPreviewText.includes("Táticas Defensivas"), "Resumo/PDF automático 5e não recebeu escolhas do Caçador.");
 
         setClassLevel("Guerreiro", 15);
+        const fighterStyleIds = new Set(Array.from(fightingStyleSelects()[0]?.options || []).map((option) => option.value).filter(Boolean));
+        const expectedFighterStyleIds = ["arcane-warrior", "arquearia", "luta-as-cegas", "defesa", "duelismo", "armas-grandes", "interceptacao", "protecao", "armas-arremesso", "duas-armas", "combate-desarmado"];
+        assert(expectedFighterStyleIds.every((styleId) => fighterStyleIds.has(styleId)) && fighterStyleIds.size === 11, "Guerreiro 5e não exibiu as 11 opções de Estilo de Luta.");
         setValue("#arquetipo", "guerreiro-mestre-de-batalha", ["change"]);
         assert(selectsForFeatureKind("subclass", "battle-master-maneuvers").length === 9, "Mestre de Batalha 5e não abriu 9 manobras no nível 15.");
         chooseFeatureKind("subclass", "battle-master-maneuvers", "precision-attack", 0);
@@ -1862,6 +1865,10 @@ const smokePages = [
         assert(selectsForFeature("favored-enemy").length === 0, "Guardião 2024 abriu seletor legacy de Inimigo Favorito indevidamente.");
 
         setClassLevel("guerreiro", 15);
+        const fighterStyleFeatSlot = document.querySelector('#featChoices2024 article[data-feat-slot-type="style"] select[data-feat-choice-id]');
+        const fighterStyleFeatIds = new Set(Array.from(fighterStyleFeatSlot?.options || []).map((option) => option.value).filter(Boolean));
+        const expectedFighterStyleFeatIds = ["arcane-warrior", "arquearia", "luta-as-cegas", "defesa", "duelismo", "armas-grandes", "interceptacao", "protetivo", "armas-arremesso", "duas-armas", "combate-desarmado"];
+        assert(expectedFighterStyleFeatIds.every((styleId) => fighterStyleFeatIds.has(styleId)) && fighterStyleFeatIds.size === 11, "Guerreiro 2024 não exibiu os 11 talentos de Estilo de Luta.");
         setValue("#subclasse2024", "guerreiro-mestre-de-batalha", ["change"]);
         assert(selectsForFeatureKind("subclass", "battle-master-maneuvers").length === 9, "Mestre da Batalha 2024 não abriu 9 manobras no nível 15.");
         const braceManeuver2024 = Array.from(selectsForFeatureKind("subclass", "battle-master-maneuvers")[0].options)

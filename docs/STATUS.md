@@ -5,6 +5,7 @@
 - Editores D&D 5e e 5.5e/2024 funcionais, com exportação para PDF preenchível nas duas edições.
 - Contas e salvamento: login/cadastro, login social (Google e Facebook), e-mails de conta, personagens salvos no servidor (Upstash Redis em produção) e migração de personagens 5e → 5.5e.
 - Catálogos oficiais ampliados por edição: espécies/raças e variantes, antecedentes com características oficiais, magias, talentos legados da 5e e opções das expansões 2024, agrupados por compêndio e com carregamento sob demanda.
+- Guerreiro: catálogo de Estilos de Luta alinhado às 11 opções informadas, incluindo Guerreiro Arcano (AU).
 - Editor 5e legado: seleção opcional das oito Dádivas Sombrias de *Van Richten’s Guide to Ravenloft*, disponível com o antecedente Assombrado e com hovercards de benefício e ônus; sub-raças humanas agrupadas por compêndio, Vistani e Párias identificados com sua fonte e detalhes dos povos locais exibidos junto à seleção.
 - Conteúdo de cenários expandidos adicionados.
 - Auditoria de armas e equipamentos 5e/2024 contra os catálogos de referência: pesos de armas e armaduras corrigidos, regras de lança/picareta/tridente alinhadas, conversão de moedas de compras 2024 corrigida e itens ausentes incluídos.

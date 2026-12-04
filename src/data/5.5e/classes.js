@@ -26,6 +26,7 @@ export const META_CLASSES = {
 const feature = (nome, descricao, detalhes = []) => ({ nome, descricao, detalhes });
 
 const FIGHTING_STYLE_CHOICES = [
+  "arcane-warrior",
   "arquearia",
   "armas-arremesso",
   "armas-grandes",

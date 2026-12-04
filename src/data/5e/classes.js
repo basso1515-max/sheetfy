@@ -635,7 +635,7 @@ export const CLASSES = {
       { grupo: "D", descr: "(a) pacote do explorador OU (b) pacote do masmorrista", armas: [] }
     ],
     escolhas: {
-      estilosLuta: ["arquearia","defesa","duelismo","armas-grandes","protecao"],
+      estilosLuta: ["arcane-warrior","arquearia","luta-as-cegas","defesa","duelismo","armas-grandes","interceptacao","protecao","armas-arremesso","duas-armas","combate-desarmado"],
       talentosSugestao: ["agarrador"]
     },
     features: {
