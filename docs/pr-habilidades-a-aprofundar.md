@@ -1,6 +1,6 @@
 # Habilidades A Aprofundar Com Base Nos PRs
 
-Analise feita em 2026-06-05 sobre os PRs `#1`, `#2`, `#3`, `#4` e `#5` do repositorio `basso1515-max/criador-ficha-dnd`.
+Analise feita em 2026-06-05 sobre os PRs `#1`, `#2`, `#3`, `#4` e `#5` do repositorio `basso1515-max/sheetfy`.
 
 ## Atualizacao De Execucao
 

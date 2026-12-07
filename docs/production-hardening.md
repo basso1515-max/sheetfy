@@ -6,7 +6,7 @@ Este projeto pode rodar localmente sem muita cerimônia, mas publicação públi
 
 - A marca pública é `Sheetfy`; use esse nome em UI, títulos HTML, remetentes/assuntos de e-mail e apps OAuth.
 - O domínio público canônico é `https://sheetfy.vercel.app`; use-o em `ACCOUNT_PUBLIC_BASE_URL`, links de e-mail e callbacks OAuth.
-- O projeto Vercel canônico é `criador-ficha-dnd`; use esse slug somente para metadata de infraestrutura, `.vercel/project.json`, guardrails e referências ao repositório/deploy.
+- O projeto Vercel canônico continua sendo `criador-ficha-dnd`; use esse slug somente para metadata de infraestrutura, `.vercel/project.json`, guardrails e referências ao deploy. O repositório GitHub é `basso1515-max/sheetfy`.
 - Não use `criador-ficha-dnd` como marca pública nem `https://criador-ficha-dnd.vercel.app` como URL pública de e-mail/OAuth. Esse domínio, se existir, deve redirecionar para `https://sheetfy.vercel.app`.
 
 ## Ambiente
@@ -71,7 +71,7 @@ Este projeto pode rodar localmente sem muita cerimônia, mas publicação públi
 
 - O projeto Vercel canônico para produção é `criador-ficha-dnd` (`prj_loq25T1SeNYEx5LkJn12UQ5EBQmo`).
 - O domínio público principal é `https://sheetfy.vercel.app`; `https://criador-ficha-dnd.vercel.app` deve redirecionar para ele e não deve aparecer como URL pública de conta/OAuth.
-- Mantenha a Git Integration do Vercel conectada somente nesse projeto, no repositório `basso1515-max/criador-ficha-dnd`, branch de produção `main`.
+- Mantenha a Git Integration do Vercel conectada somente nesse projeto, no repositório `basso1515-max/sheetfy`, branch de produção `main`.
 - Não conecte o mesmo repositório/branch a outro projeto Vercel, pois cada projeto conectado dispara um deploy de produção separado para o mesmo push.
 - Publique produção com `git push origin main` e deixe a Git Integration do projeto canônico criar o deploy.
 - O arquivo `.vercel/project.json` fica versionado de propósito para travar a metadata local no projeto canônico.
