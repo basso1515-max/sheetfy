@@ -1644,17 +1644,15 @@ import {
     bardo(level) {
       const bardicDie = BARD_BARDIC_DIE_BY_LEVEL_2024[level] || 6;
       const cantrips = getSpellcastingRuleCount2024("bardo", "cantripsByLevel", level);
-      const prepared = getSpellcastingRuleCount2024("bardo", "preparedByLevel", level);
       const recharge = level >= 5 ? "descanso curto ou longo" : "descanso longo";
       const magicalSecrets = level >= 10 ? " Segredos Mágicos: listas de bardo, clérigo, druida e mago." : "";
-      return `Inspiração de Bardo: d${bardicDie} (usos = mod. CAR, mínimo 1; recarga em ${recharge}). Truques: ${cantrips}. Magias preparadas: ${prepared}.${magicalSecrets}`;
+      return `Inspiração de Bardo: d${bardicDie} (usos = mod. CAR, mínimo 1; recarga em ${recharge}). Truques: ${cantrips}. Magias preparadas: nível + mod. CAR (mín. 1).${magicalSecrets}`;
     },
     clerigo(level) {
       const channelDivinity = CLERIC_CHANNEL_DIVINITY_BY_LEVEL_2024[level] || 0;
       const cantrips = getSpellcastingRuleCount2024("clerigo", "cantripsByLevel", level);
-      const prepared = getSpellcastingRuleCount2024("clerigo", "preparedByLevel", level);
       const channelText = channelDivinity ? String(channelDivinity) : "—";
-      return `Canalizar Divindade: ${channelText}. Truques: ${cantrips}. Magias preparadas: ${prepared}.`;
+      return `Canalizar Divindade: ${channelText}. Truques: ${cantrips}. Magias preparadas: nível + mod. SAB (mín. 1).`;
     },
     bruxo(level) {
       const warlockRule = SPELLCASTING_RULES_2024.bruxo || {};
@@ -1669,7 +1667,6 @@ import {
     },
     druida(level) {
       const cantrips = getSpellcastingRuleCount2024("druida", "cantripsByLevel", level);
-      const prepared = getSpellcastingRuleCount2024("druida", "preparedByLevel", level);
       const wildShapeUses = DRUID_WILD_SHAPE_USES_BY_LEVEL_2024[level] || 0;
       const beastShapes = level >= 8
         ? "8 formas conhecidas, ND máx. 1, voo permitido"
@@ -1678,7 +1675,7 @@ import {
           : level >= 2
             ? "4 formas conhecidas, ND máx. 1/4, sem voo"
             : "liberada no nível 2";
-      return `Forma Selvagem: ${wildShapeUses ? `${wildShapeUses} uso(s)` : "—"}; ${beastShapes}. Truques: ${cantrips}. Magias preparadas: ${prepared}. Falar com Animais sempre preparada.`;
+      return `Forma Selvagem: ${wildShapeUses ? `${wildShapeUses} uso(s)` : "—"}; ${beastShapes}. Truques: ${cantrips}. Magias preparadas: nível + mod. SAB (mín. 1). Falar com Animais sempre preparada.`;
     },
     feiticeiro(level) {
       const cantrips = getSpellcastingRuleCount2024("feiticeiro", "cantripsByLevel", level);
@@ -1692,21 +1689,19 @@ import {
     },
     mago(level) {
       const cantrips = getSpellcastingRuleCount2024("mago", "cantripsByLevel", level);
-      const prepared = getSpellcastingRuleCount2024("mago", "preparedByLevel", level);
       const spellbookSpells = 6 + Math.max(0, level - 1) * 2;
       const arcaneRecovery = Math.ceil(level / 2);
       const mastery = level >= 18 ? " Maestria de Magias: 1 magia de 1º e 1 de 2º círculo sem espaço no círculo mínimo." : "";
       const signature = level >= 20 ? " Magias Assinatura: 2 magias de 3º círculo, 1 uso gratuito cada por descanso curto ou longo." : "";
-      return `Grimório: pelo menos ${spellbookSpells} magia(s). Recuperação Arcana: até ${arcaneRecovery} círculo(s) de espaços, sem recuperar 6º+. Truques: ${cantrips}. Magias preparadas: ${prepared}.${mastery}${signature}`;
+      return `Grimório: pelo menos ${spellbookSpells} magia(s). Recuperação Arcana: até ${arcaneRecovery} círculo(s) de espaços, sem recuperar 6º+. Truques: ${cantrips}. Magias preparadas: nível + mod. INT (mín. 1).${mastery}${signature}`;
     },
     paladino(level) {
-      const prepared = getSpellcastingRuleCount2024("paladino", "preparedByLevel", level);
       const channelDivinity = PALADIN_CHANNEL_DIVINITY_BY_LEVEL_2024[level] || 0;
       const layOnHandsPool = level * 5;
       const aura = level >= 18 ? "Aura: 9 m" : level >= 6 ? "Aura: 3 m" : "Aura: —";
       const radiantStrikes = level >= 11 ? " Golpes Radiantes: +1d8 radiante em ataques corpo a corpo." : "";
       const oathCapstone = level >= 20 ? " Recurso final do juramento: vem da subclasse escolhida." : "";
-      return `Mãos Consagradas: ${layOnHandsPool} PV. Canalizar Divindade: ${channelDivinity ? `${channelDivinity} uso(s)` : "—"}. Maestrias de arma: 2. Magias preparadas: ${prepared}. ${aura}.${radiantStrikes}${oathCapstone}`;
+      return `Mãos Consagradas: ${layOnHandsPool} PV. Canalizar Divindade: ${channelDivinity ? `${channelDivinity} uso(s)` : "—"}. Maestrias de arma: 2. Magias preparadas: metade do nível (arredondada para cima) + mod. CAR (mín. 1). ${aura}.${radiantStrikes}${oathCapstone}`;
     },
     ladino(level) {
       const sneakAttackDice = ROGUE_SNEAK_ATTACK_DICE_BY_LEVEL_2024[level] || 0;
@@ -1719,12 +1714,11 @@ import {
       return `Ataque Furtivo: ${sneakAttackDice}d6 uma vez por turno. Maestrias de arma: 2.${cunningStrike}${improvedCunningStrike}${deviousStrikes}${slipperyMind}`;
     },
     guardiao(level) {
-      const prepared = getSpellcastingRuleCount2024("guardiao", "preparedByLevel", level);
       const favoredEnemy = RANGER_FAVORED_ENEMY_BY_LEVEL_2024[level] || 0;
       const roving = level >= 6 ? " Errante: +3 m, escalada e natação sem armadura pesada." : "";
       const tireless = level >= 10 ? " Incansável: 1d8 + SAB PV temporários; usos = mod. SAB, mínimo 1." : "";
       const foeSlayer = level >= 20 ? " Marca do Predador causa d10." : "";
-      return `Inimigo Favorito: ${favoredEnemy} uso(s) gratuitos de Marca do Predador. Maestrias de arma: 2. Magias preparadas: ${prepared}.${roving}${tireless}${foeSlayer}`;
+      return `Inimigo Favorito: ${favoredEnemy} uso(s) gratuitos de Marca do Predador. Maestrias de arma: 2. Magias preparadas: metade do nível (arredondada para cima) + mod. SAB (mín. 1).${roving}${tireless}${foeSlayer}`;
     },
     guerreiro(level) {
       const secondWind = FIGHTER_PROGRESSION_2024.secondWind[level] || 0;

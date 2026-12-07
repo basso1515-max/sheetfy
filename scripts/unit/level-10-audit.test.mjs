@@ -315,13 +315,13 @@ test("matriz 5e: contas de magia e recursos selecionaveis batem no nivel 10", ()
 
 test("matriz 2024: contas de magia e recursos batem no nivel 10", () => {
   [
-    ["bardo", { cantrips: 4, prepared: 15, slots: FULL_SLOTS_LEVEL_10 }],
-    ["clerigo", { cantrips: 5, prepared: 15, slots: FULL_SLOTS_LEVEL_10 }],
-    ["druida", { cantrips: 4, prepared: 15, slots: FULL_SLOTS_LEVEL_10 }],
+    ["bardo", { cantrips: 4, preparedWithMod5: 15, slots: FULL_SLOTS_LEVEL_10 }],
+    ["clerigo", { cantrips: 5, preparedWithMod5: 15, slots: FULL_SLOTS_LEVEL_10 }],
+    ["druida", { cantrips: 4, preparedWithMod5: 15, slots: FULL_SLOTS_LEVEL_10 }],
     ["feiticeiro", { cantrips: 6, prepared: 15, slots: FULL_SLOTS_LEVEL_10 }],
-    ["mago", { cantrips: 5, prepared: 15, slots: FULL_SLOTS_LEVEL_10 }],
-    ["paladino", { cantrips: 0, prepared: 9, slots: HALF_SLOTS_LEVEL_10 }],
-    ["guardiao", { cantrips: 0, prepared: 9, slots: HALF_SLOTS_LEVEL_10 }],
+    ["mago", { cantrips: 5, preparedWithMod5: 15, slots: FULL_SLOTS_LEVEL_10 }],
+    ["paladino", { cantrips: 0, preparedWithMod5: 10, slots: HALF_SLOTS_LEVEL_10 }],
+    ["guardiao", { cantrips: 0, preparedWithMod5: 10, slots: HALF_SLOTS_LEVEL_10 }],
     ["bruxo", { cantrips: 4, prepared: 10, pactSlots: 2, pactSlotLevel: 5 }],
   ].forEach(([classId, expected]) => assertSpellRuleAtLevel(SPELLCASTING_RULES_2024, classId, expected));
 

@@ -2500,8 +2500,27 @@ function hydrateRaceCatalog(catalog = {}) {
     renderExpertiseChoices(skillContext);
   }
 
-  function onSkillSelectionChanged() {
+  function onSkillSelectionChanged(event) {
+    const checkbox = event?.target?.closest?.("input[type=checkbox][data-skill]");
     updateSkillSelectionFeedback();
+    // Marcar além do limite continua permitido: só avisa com um popup e deixa
+    // o usuário decidir se mantém a perícia extra ou desfaz a marcação.
+    if (checkbox?.checked) {
+      const skillContext = collectSkillRuleContext();
+      const selected = getSelectedSkillKeys();
+      const extraSelected = Array.from(selected).filter((skillKey) => !skillContext.fixedSkills.has(skillKey));
+      const totalChoiceSlots = skillContext.choiceSources.reduce((total, source) => total + source.picks, 0);
+      if (totalChoiceSlots > 0 && extraSelected.length > totalChoiceSlots) {
+        const skillLabel = skillKeyToLabel(checkbox.getAttribute("data-skill"));
+        const keepExtraSkill = window.confirm(
+          `Você já atingiu o limite de ${totalChoiceSlots} perícia(s) escolhida(s) para a combinação atual. Deseja marcar ${skillLabel} mesmo assim?`
+        );
+        if (!keepExtraSkill) {
+          checkbox.checked = false;
+          updateSkillSelectionFeedback();
+        }
+      }
+    }
     commitCharacterStateMutation("skills");
   }
 

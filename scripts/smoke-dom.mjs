@@ -1721,17 +1721,17 @@ const smokePages = [
 
         const level20SummaryExpectations2024 = [
           { classId: "barbaro", expected: ["Campeão Primal", "Fúrias: 6", "Dano de Fúria: +4", "Maestrias de arma: 4"] },
-          { classId: "bardo", expected: ["Palavras de Criação", "Inspiração de Bardo: d12", "Magias preparadas: 22"] },
+          { classId: "bardo", expected: ["Palavras de Criação", "Inspiração de Bardo: d12", "Magias preparadas: nível + mod. CAR (mín. 1)"] },
           { classId: "bruxo", expected: ["Mestre Místico", "Invocações: 10", "Espaços de pacto: 4 de 5º círculo", "Astúcia Mágica recupera 4"] },
-          { classId: "clerigo", expected: ["Intervenção Divina Maior", "Canalizar Divindade: 4", "Magias preparadas: 22"] },
-          { classId: "druida", expected: ["Arquidruida", "Forma Selvagem: 4 uso(s)", "Magias preparadas: 22"] },
+          { classId: "clerigo", expected: ["Intervenção Divina Maior", "Canalizar Divindade: 4", "Magias preparadas: nível + mod. SAB (mín. 1)"] },
+          { classId: "druida", expected: ["Arquidruida", "Forma Selvagem: 4 uso(s)", "Magias preparadas: nível + mod. SAB (mín. 1)"] },
           { classId: "feiticeiro", expected: ["Apoteose Arcana", "Pontos de Feitiçaria: 20", "Metamagias conhecidas: 6", "Magias preparadas: 22"] },
           { classId: "guerreiro", expected: ["Três Ataques Extras", "Recuperar Fôlego: 4", "Maestrias de arma: 6", "Ataques por ação Atacar: 4", "Surto de Ação: 2", "Indomável: 3"] },
           { classId: "ladino", expected: ["Golpe de Sorte", "Ataque Furtivo: 10d6", "Maestrias de arma: 2"] },
-          { classId: "mago", expected: ["Magias Assinatura", "Grimório: pelo menos 44", "Magias preparadas: 25"] },
+          { classId: "mago", expected: ["Magias Assinatura", "Grimório: pelo menos 44", "Magias preparadas: nível + mod. INT (mín. 1)"] },
           { classId: "monge", expected: ["Corpo e Mente", "Artes Marciais: d12", "Foco: 20", "Movimento sem Armadura"] },
           { classId: "paladino", subclassId: "paladino-devocao", expected: ["Recurso final do juramento", "Mãos Consagradas: 100", "Canalizar Divindade: 3", "Nimbo Sagrado"] },
-          { classId: "guardiao", expected: ["Matador de Inimigos Favoritos", "Inimigo Favorito: 6", "Magias preparadas: 15", "Marca do Predador causa d10"] },
+          { classId: "guardiao", expected: ["Matador de Inimigos Favoritos", "Inimigo Favorito: 6", "Magias preparadas: metade do nível (arredondada para cima) + mod. SAB (mín. 1)", "Marca do Predador causa d10"] },
         ];
         const level19EpicFeatClasses2024 = [
           "barbaro",

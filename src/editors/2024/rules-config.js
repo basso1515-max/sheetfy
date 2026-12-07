@@ -222,7 +222,7 @@ export const SPELLCASTING_RULES_2024 = {
     multiclassProgression: "half-up",
     slotTable: SLOT_TABLES_2024.half,
     cantripsByLevel: [0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4],
-    preparedByLevel: PREPARED_ARTIFICER_SPELLS_2024,
+    preparedCount: ({ level, mod }) => Math.max(1, Math.ceil(level / 2) + mod),
     selectionLabel: "Magias preparadas",
   },
   bardo: {
@@ -232,7 +232,7 @@ export const SPELLCASTING_RULES_2024 = {
     multiclassProgression: "full",
     slotTable: SLOT_TABLES_2024.full,
     cantripsByLevel: [0, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-    preparedByLevel: PREPARED_FULL_SPELLS_2024,
+    preparedCount: ({ level, mod }) => Math.max(1, level + mod),
     selectionLabel: "Magias preparadas",
   },
   bruxo: {
@@ -253,7 +253,7 @@ export const SPELLCASTING_RULES_2024 = {
     multiclassProgression: "full",
     slotTable: SLOT_TABLES_2024.full,
     cantripsByLevel: [0, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
-    preparedByLevel: PREPARED_FULL_SPELLS_2024,
+    preparedCount: ({ level, mod }) => Math.max(1, level + mod),
     selectionLabel: "Magias preparadas",
   },
   druida: {
@@ -263,7 +263,7 @@ export const SPELLCASTING_RULES_2024 = {
     multiclassProgression: "full",
     slotTable: SLOT_TABLES_2024.full,
     cantripsByLevel: [0, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
-    preparedByLevel: PREPARED_FULL_SPELLS_2024,
+    preparedCount: ({ level, mod }) => Math.max(1, level + mod),
     selectionLabel: "Magias preparadas",
   },
   feiticeiro: {
@@ -283,7 +283,7 @@ export const SPELLCASTING_RULES_2024 = {
     multiclassProgression: "full",
     slotTable: SLOT_TABLES_2024.full,
     cantripsByLevel: [0, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
-    preparedByLevel: PREPARED_WIZARD_SPELLS_2024,
+    preparedCount: ({ level, mod }) => Math.max(1, level + mod),
     selectionLabel: "Magias preparadas",
   },
   paladino: {
@@ -293,7 +293,7 @@ export const SPELLCASTING_RULES_2024 = {
     multiclassProgression: "half-up",
     slotTable: SLOT_TABLES_2024.half,
     cantripsByLevel: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    preparedByLevel: PREPARED_HALF_SPELLS_2024,
+    preparedCount: ({ level, mod }) => Math.max(1, Math.ceil(level / 2) + mod),
     selectionLabel: "Magias preparadas",
   },
   guardiao: {
@@ -303,7 +303,7 @@ export const SPELLCASTING_RULES_2024 = {
     multiclassProgression: "half-up",
     slotTable: SLOT_TABLES_2024.half,
     cantripsByLevel: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    preparedByLevel: PREPARED_HALF_SPELLS_2024,
+    preparedCount: ({ level, mod }) => Math.max(1, Math.ceil(level / 2) + mod),
     selectionLabel: "Magias preparadas",
   },
 };

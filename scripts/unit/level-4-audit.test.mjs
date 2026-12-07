@@ -243,13 +243,13 @@ test("contas de magia e automacoes 5e batem no nivel 4", () => {
 
 test("contas de magia e automacoes 2024 batem no nivel 4", () => {
   [
-    ["bardo", { cantrips: 3, prepared: 7, slots: FULL_SLOTS_LEVEL_4 }],
-    ["clerigo", { cantrips: 4, prepared: 7, slots: FULL_SLOTS_LEVEL_4 }],
-    ["druida", { cantrips: 3, prepared: 7, slots: FULL_SLOTS_LEVEL_4 }],
+    ["bardo", { cantrips: 3, preparedWithMod5: 9, slots: FULL_SLOTS_LEVEL_4 }],
+    ["clerigo", { cantrips: 4, preparedWithMod5: 9, slots: FULL_SLOTS_LEVEL_4 }],
+    ["druida", { cantrips: 3, preparedWithMod5: 9, slots: FULL_SLOTS_LEVEL_4 }],
     ["feiticeiro", { cantrips: 5, prepared: 7, slots: FULL_SLOTS_LEVEL_4 }],
-    ["mago", { cantrips: 4, prepared: 7, slots: FULL_SLOTS_LEVEL_4 }],
-    ["paladino", { cantrips: 0, prepared: 5, slots: HALF_SLOTS_LEVEL_4 }],
-    ["guardiao", { cantrips: 0, prepared: 5, slots: HALF_SLOTS_LEVEL_4 }],
+    ["mago", { cantrips: 4, preparedWithMod5: 9, slots: FULL_SLOTS_LEVEL_4 }],
+    ["paladino", { cantrips: 0, preparedWithMod5: 7, slots: HALF_SLOTS_LEVEL_4 }],
+    ["guardiao", { cantrips: 0, preparedWithMod5: 7, slots: HALF_SLOTS_LEVEL_4 }],
     ["bruxo", { cantrips: 3, prepared: 5, pactSlots: 2, pactSlotLevel: 2 }],
   ].forEach(([classId, expected]) => assertSpellRuleAtLevel(SPELLCASTING_RULES_2024, classId, expected));
 
