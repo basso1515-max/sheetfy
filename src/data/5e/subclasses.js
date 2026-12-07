@@ -128,7 +128,7 @@ export const SUBCLASSES = {
     descricao: "Canaliza a fúria bestial, transformando o corpo em arma.",
     features: {
       3: [
-        { nome: "Forma da Fera", descricao: "Ganha ataques naturais ao entrar em fúria." }
+        { nome: "Forma da Fera", descricao: "Ao entrar em Fúria, manifesta uma arma natural até o fim da Fúria (conta como arma simples corpo a corpo; soma FOR no ataque e no dano). Escolha a forma a cada Fúria." }
       ],
       6: [
         { nome: "Alma Bestial", descricao: "Ataques tornam-se mágicos e ganha adaptação física." }
@@ -172,7 +172,7 @@ export const SUBCLASSES = {
     descricao: "Canaliza o poder das tempestades e elementos.",
     features: {
       3: [
-        { nome: "Aura da Tempestade", descricao: "Causa dano elemental ao redor durante fúria." }
+        { nome: "Aura da Tempestade", descricao: "Enquanto em Fúria, emana uma aura de 3 m (não atravessa cobertura total). O efeito ativa ao entrar em Fúria e pode ativar de novo a cada turno com ação bônus. CD das salvaguardas: 8 + bônus de proficiência + mod. CON. Pode trocar o ambiente ao ganhar um nível na classe." }
       ],
       6: [
         { nome: "Alma da Tempestade", descricao: "Ganha resistência elemental." }
@@ -222,7 +222,7 @@ export const SUBCLASSES = {
         { nome: "Fúria Irracional", descricao: "Durante a Fúria, não pode ficar Enfeitiçado ou Amedrontado; entrar em Fúria suspende essas condições." }
       ],
       10: [
-        { nome: "Intimidação", descricao: "Assusta inimigos com presença feroz." }
+        { nome: "Presença Intimidante", descricao: "Com uma ação, assusta uma criatura visível a até 9 m que possa ver ou ouvir você: salvaguarda de SAB (CD 8 + bônus de proficiência + mod. CAR) ou fica amedrontada até o fim do seu próximo turno. Pode estender com ação nos turnos seguintes; termina se a criatura terminar o turno sem linha de visão ou a mais de 18 m. Se passar, não pode usar nela por 24 horas." }
       ],
       14: [
         { nome: "Retaliação", descricao: "Contra-ataca ao sofrer dano." }
@@ -266,10 +266,10 @@ export const SUBCLASSES = {
         { nome: "Cutelo Elemental", descricao: "Ao entrar em Fúria, imbui uma arma: o dano dela muda para ácido, frio, fogo, elétrico ou trovejante, causa 1d6 adicional, recebe Arremesso (6/18 m) e retorna à mão após um ataque à distância." }
       ],
       10: [
-        { nome: "Forma Gigante", descricao: "Cresce e causa mais dano." }
+        { nome: "Impulso Poderoso", descricao: "Como ação bônus em Fúria, escolhe uma criatura Média ou menor ao seu alcance e a move para um espaço desocupado visível a até 9 m; criatura relutante faz salvaguarda de FOR (CD 8 + bônus de proficiência + mod. FOR) para evitar. Se terminar sem superfície ou líquido de apoio, cai e fica caída." }
       ],
       14: [
-        { nome: "Força Titânica", descricao: "Bônus massivo de força e dano." }
+        { nome: "Colosso Demiurgo", descricao: "Ao entrar em Fúria, seu alcance aumenta em 3 m, seu tamanho pode aumentar para Grande ou Enorme (à escolha), e o Impulso Poderoso passa a mover criaturas Grandes ou menores. O dano extra do Cutelo Elemental aumenta para 2d6." }
       ]
     }
   },

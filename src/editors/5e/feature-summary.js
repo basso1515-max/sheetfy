@@ -829,7 +829,7 @@ export function compactSubclassFeatureSummary(feature, entry = null) {
     case "mago-escribas:grimório supremo":
       return "Evita a morte destruindo o próprio grimório.";
     case "barbaro-fera:forma da fera":
-      return "Ao entrar em Fúria, manifesta armas naturais bestiais.";
+      return feature.descricao || "";
     case "barbaro-fera:alma bestial":
       return "Seus ataques se tornam mágicos e você ganha adaptação física.";
     case "barbaro-fera:furia infecciosa":
@@ -847,7 +847,7 @@ export function compactSubclassFeatureSummary(feature, entry = null) {
     case "barbaro-magia-selvagem:reação controlada":
       return "Passa a escolher o resultado da sua magia selvagem.";
     case "barbaro-arauto-tempestade:aura da tempestade":
-      return "Durante a Fúria, sua aura causa dano elemental ao redor.";
+      return feature.descricao || "";
     case "barbaro-arauto-tempestade:alma da tempestade":
       return "Ganha resistência elemental ligada ao ambiente escolhido.";
     case "barbaro-arauto-tempestade:escudo tempestuoso":
@@ -857,9 +857,9 @@ export function compactSubclassFeatureSummary(feature, entry = null) {
       return "Reflete dano elemental quando é atingido.";
     case "barbaro-berserker:frenesi":
       return "Durante a Fúria, faz um ataque extra como ação bônus.";
-    case "barbaro-berserker:intimidacao":
-    case "barbaro-berserker:intimidação":
-      return "Assusta inimigos com presença feroz.";
+    case "barbaro-berserker:presenca intimidante":
+    case "barbaro-berserker:presença intimidante":
+      return feature.descricao || "";
     case "barbaro-berserker:retaliacao":
     case "barbaro-berserker:retaliação":
       return "Contra-ataca imediatamente após sofrer dano.";
@@ -874,11 +874,10 @@ export function compactSubclassFeatureSummary(feature, entry = null) {
       return "Continua lutando mesmo à beira da morte.";
     case "barbaro-gigante:poder do gigante":
       return "Aumenta de tamanho e alcance ao liberar poder gigante.";
-    case "barbaro-gigante:forma gigante":
-      return "Cresce ainda mais e causa mais dano.";
-    case "barbaro-gigante:forca titanica":
-    case "barbaro-gigante:força titânica":
-      return "Recebe um grande aumento de força e dano.";
+    case "barbaro-gigante:impulso poderoso":
+      return feature.descricao || "";
+    case "barbaro-gigante:colosso demiurgo":
+      return feature.descricao || "";
     case "barbaro-guardiao-ancestral:protetores ancestrais":
       return "Inimigos que você marca causam menos dano a aliados.";
     case "barbaro-guardiao-ancestral:escudo espiritual":

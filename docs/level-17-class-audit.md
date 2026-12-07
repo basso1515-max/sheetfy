@@ -1,6 +1,6 @@
 # Auditoria de classes nivel 17
 
-Atualizado em 2026-06-06.
+Atualizado em 2026-12-07.
 
 Esta validacao cobre as fichas 5e legacy e 5.5e/2024 no nivel 17. O foco foi conferir todas as classes e subclasses cadastradas, separar texto de selecao real e fixar as contas automaticas usadas pelo restante da ficha.
 
@@ -8,7 +8,7 @@ Esta validacao cobre as fichas 5e legacy e 5.5e/2024 no nivel 17. O foco foi con
 
 Status atual: completo para as classes e subclasses cadastradas.
 
-- 5e legacy: Bruxo declara `Arcano Mistico (9o circulo)` como recurso de classe no nivel 17. As demais 12 classes nao declaram recurso textual nesse nivel.
+- 5e legacy: Barbaro (`Critico Brutal (3 dados)`) e Bruxo (`Arcano Mistico (9o circulo)`) declaram recurso de classe no nivel 17. As outras 11 classes nao declaram recurso textual nesse nivel.
 - 5e legacy: 33 subclasses declaram recurso textual no nivel 17, concentradas em Clerigo, Ladino e Monge. As outras 85 subclasses foram verificadas como sem recurso textual no nivel.
 - 2024: Barbaro, Bruxo, Feiticeiro, Guerreiro e Guardiao declaram recurso textual no nivel 17. Bardo, Clerigo, Druida, Ladino, Mago, Monge e Paladino nao declaram recurso de classe nesse nivel.
 - 2024: 12 subclasses declaram recurso textual no nivel 17, concentradas em Clerigo, Ladino e Monge. As outras 36 subclasses foram verificadas como sem recurso textual no nivel.
@@ -21,7 +21,7 @@ Status atual: completo para as classes e subclasses cadastradas.
 | Classe | Nivel 17 |
 | --- | --- |
 | Artifice | Sem recurso textual |
-| Barbaro | Sem recurso textual |
+| Barbaro | Crítico Brutal (3 dados) |
 | Bardo | Sem recurso textual |
 | Bruxo | Arcano Mistico (9o circulo) |
 | Clerigo | Sem recurso textual |

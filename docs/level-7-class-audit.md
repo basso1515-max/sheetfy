@@ -1,6 +1,6 @@
 # Auditoria de classes nivel 7
 
-Atualizado em 2026-06-18.
+Atualizado em 2026-12-07.
 
 Esta validacao cobre classes e subclasses 5e legacy e 5.5e/2024 no nivel 7. O contrato separa recurso textual, escolha persistente e automacao numerica, comparando o comportamento local com as tabelas e descricoes oficiais.
 
@@ -8,7 +8,7 @@ Esta validacao cobre classes e subclasses 5e legacy e 5.5e/2024 no nivel 7. O co
 
 Status atual: completo para as classes e subclasses cadastradas.
 
-- 5e legacy: 4 das 13 classes declaram recurso textual no nivel 7: Artifice, Barbaro, Ladino e Monge. Os textos estavam ausentes e foram incluidos no dataset `0.2.8`.
+- 5e legacy: 4 das 13 classes declaram recurso textual no nivel 7: Artifice, Barbaro, Ladino e Monge. Barbaro inclui `Instintos Primitivos` e a opcao `Bote Instintivo` de Tasha's.
 - 5e legacy: 27 das 118 subclasses declaram recurso textual no nivel 7: 10 de Guerreiro, 9 de Paladino e 8 de Patrulheiro. As demais 91 subclasses nao recebem recurso nesse nivel.
 - 2024: 7 das 12 classes declaram recurso textual no nivel 7: Barbaro, Bardo, Clerigo, Druida, Feiticeiro, Ladino e Monge.
 - 2024: 12 das 48 subclasses declaram recurso textual no nivel 7: 4 de Guardiao, 4 de Guerreiro e 4 de Paladino. As demais 36 subclasses nao recebem recurso nesse nivel.
@@ -22,7 +22,7 @@ Classes base 5e no nivel 7:
 | Classe | Nivel 7 | Contrato |
 | --- | --- | --- |
 | Artifice | Lampejo de Genio | Texto de classe; infusoes e magia ficam automaticas |
-| Barbaro | Instintos Primitivos | Texto de classe; usos de Furia ficam automaticos |
+| Barbaro | Instintos Primitivos; Bote Instintivo (opcional) | Texto de classe; usos de Furia ficam automaticos |
 | Bardo | Sem recurso textual | Conjuracao e Inspiracao automatizadas |
 | Bruxo | Sem recurso textual | Magia de Pacto e invocacoes automatizadas |
 | Clerigo | Sem recurso textual | Conjuracao preparada automatizada |

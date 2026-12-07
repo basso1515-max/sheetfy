@@ -57,7 +57,7 @@ const THIRD_SLOTS_LEVEL_11 = [4, 3];
 
 const EXPECTED_5E_CLASS_FEATURES_LEVEL_11 = {
   artifice: ["Item de Armazenamento de Magia"],
-  barbaro: [],
+  barbaro: ["Fúria Implacável"],
   bardo: [],
   bruxo: ["Arcano Místico (6º círculo)"],
   clerigo: [],
@@ -190,7 +190,7 @@ test("matriz 5e: classes e subclasses declaram exatamente os recursos de nivel 1
 
   assert.equal(records(CLASSES_5E).length, 13, "classes 5e auditadas");
   assert.equal(records(SUBCLASSES_5E).length, 118, "subclasses 5e auditadas");
-  assert.equal(countRecordsWithFeatures(CLASSES_5E), 2, "classes 5e com recurso textual no nivel 11");
+  assert.equal(countRecordsWithFeatures(CLASSES_5E), 3, "classes 5e com recurso textual no nivel 11");
   assert.equal(countRecordsWithFeatures(SUBCLASSES_5E), 18, "subclasses 5e com recurso textual no nivel 11");
 });
 

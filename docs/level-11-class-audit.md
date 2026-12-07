@@ -1,6 +1,6 @@
 # Auditoria de classes nivel 11
 
-Atualizado em 2026-06-17.
+Atualizado em 2026-12-07.
 
 Esta validacao cobre as fichas 5e legacy e 5.5e/2024 no nivel 11. O foco foi fechar a trilha imediatamente abaixo do nivel 12, validando o que deve aparecer como recurso textual, o que deve virar seletor persistente e o que deve ficar somente como automacao de contagem.
 
@@ -8,7 +8,7 @@ Esta validacao cobre as fichas 5e legacy e 5.5e/2024 no nivel 11. O foco foi fec
 
 Status atual: completo para as classes e subclasses cadastradas.
 
-- 5e legacy: apenas Bruxo declara recurso textual de classe no nivel 11, `Arcano Mistico (6o circulo)`. As outras 12 classes nao declaram recurso textual nesse nivel.
+- 5e legacy: Artifice (`Item de Armazenamento de Magia`), Barbaro (`Furia Implacavel`) e Bruxo (`Arcano Mistico (6o circulo)`) declaram recurso textual de classe no nivel 11. As outras 10 classes nao declaram recurso textual nesse nivel.
 - 5e legacy: 18 das 118 subclasses declaram recurso textual no nivel 11, concentradas em Monge e Patrulheiro. As demais 100 subclasses nao declaram recurso textual nesse nivel.
 - 2024: Barbaro, Bruxo, Guerreiro, Ladino e Paladino declaram recurso textual no nivel 11. As outras 7 classes nao declaram recurso textual nesse nivel.
 - 2024: 8 das 48 subclasses declaram recurso textual no nivel 11, concentradas em Guardiao e Monge. As demais 40 subclasses nao declaram recurso textual nesse nivel.
@@ -25,7 +25,7 @@ Classes base 5e no nivel 11:
 | Classe | Nivel 11 | Contrato |
 | --- | --- | --- |
 | Artifice | Sem recurso textual | Automacao de infusoes e meia conjuracao |
-| Barbaro | Sem recurso textual | Sem texto novo no dado de classe |
+| Barbaro | Fúria Implacável | Texto de classe |
 | Bardo | Sem recurso textual | Conjuracao completa |
 | Bruxo | Arcano Mistico (6o circulo) | Texto de classe e automacao de pacto/invocacoes |
 | Clerigo | Sem recurso textual | Conjuracao preparada completa |

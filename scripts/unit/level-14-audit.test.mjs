@@ -78,7 +78,7 @@ const EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_14 = {
   "barbaro-espinhos": ["Retaliação Espinhosa"],
   "barbaro-berserker": ["Retaliação"],
   "barbaro-fanatico": ["Fúria Além da Morte"],
-  "barbaro-gigante": ["Força Titânica"],
+  "barbaro-gigante": ["Colosso Demiurgo"],
   "barbaro-guardiao-ancestral": ["Vingança Ancestral"],
   "barbaro-coracao-selvagem": ["Sintonia Totêmica"],
   "bardo-bravura": ["Magia de Batalha"],

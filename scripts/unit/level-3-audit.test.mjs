@@ -84,6 +84,7 @@ const THIRD_SLOTS_LEVEL_3 = [2];
 
 const EXPECTED_5E_CLASS_FEATURES_LEVEL_3 = {
   artifice: ["A Ferramenta Certa para o Trabalho"],
+  barbaro: ["Conhecimento Primal"],
   bruxo: ["Dádiva do Pacto"],
   paladino: ["Saúde Divina", "Juramento"],
 };
@@ -305,7 +306,7 @@ test("matriz 5e declara exatamente os recursos de classe e subclasse de nivel 3"
   assertFeatureMatrix(SUBCLASSES_5E, EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_3, "5e nivel 3");
   assert.equal(records(CLASSES_5E).length, 13, "classes 5e auditadas");
   assert.equal(records(SUBCLASSES_5E).length, 118, "subclasses 5e auditadas");
-  assert.equal(countRecordsWithFeatures(CLASSES_5E), 3, "classes 5e com recurso textual no nivel 3");
+  assert.equal(countRecordsWithFeatures(CLASSES_5E), 4, "classes 5e com recurso textual no nivel 3");
   assert.equal(countRecordsWithFeatures(SUBCLASSES_5E), 67, "subclasses 5e com recurso textual no nivel 3");
 });
 
@@ -362,6 +363,8 @@ test("seletores 5e de nivel 3 permanecem alinhados aos recursos", () => {
   assert.equal(getDefinition(FEATURE_CHOICE_DEFINITIONS_5E.classes.patrulheiro, "favored-enemy").picksByLevel[LEVEL_3], 1);
   assert.equal(getDefinition(FEATURE_CHOICE_DEFINITIONS_5E.classes.patrulheiro, "natural-explorer").picksByLevel[LEVEL_3], 1);
   assert.equal(getDefinition(FEATURE_CHOICE_DEFINITIONS_5E.subclasses["artifice-armeiro"], "armor-model").options.length, 2);
+  assert.equal(getDefinition(FEATURE_CHOICE_DEFINITIONS_5E.subclasses["barbaro-fera"], "form-of-the-beast").options.length, 3);
+  assert.equal(getDefinition(FEATURE_CHOICE_DEFINITIONS_5E.subclasses["barbaro-arauto-tempestade"], "storm-aura").options.length, 3);
   assert.equal(getDefinition(FEATURE_CHOICE_DEFINITIONS_5E.subclasses["barbaro-magia-selvagem"], "wild-magic-surge").options.length, 8);
   assert.equal(getDefinition(FEATURE_CHOICE_DEFINITIONS_5E.subclasses["barbaro-coracao-selvagem"], "totem-spirit").options.length, 3);
   assert.equal(getDefinition(FEATURE_CHOICE_DEFINITIONS_5E.subclasses["bruxo-genio"], "genie-patron").options.length, 4);

@@ -1,6 +1,6 @@
 # Auditoria de classes nivel 3
 
-Atualizado em 2026-06-26.
+Atualizado em 2026-12-07.
 
 Esta validacao cobre as fichas 5e legacy e 5.5e/2024 no nivel 3. O foco foi fechar a trilha em que subclasses passam a dominar o avancamento, separando recurso textual, escolha persistente e automacao para que texto, seletor e PDF nao fiquem desalinhados.
 
@@ -8,7 +8,7 @@ Esta validacao cobre as fichas 5e legacy e 5.5e/2024 no nivel 3. O foco foi fech
 
 Status atual: completo para as classes e subclasses cadastradas.
 
-- 5e legacy: 2 das 13 classes declaram recurso textual no nivel 3: Bruxo e Paladino.
+- 5e legacy: 4 das 13 classes declaram recurso textual no nivel 3: Artifice, Barbaro (Conhecimento Primal opcional), Bruxo e Paladino.
 - 5e legacy: 67 das 118 subclasses declaram recurso textual no nivel 3. As demais subclasses de classes que escolhem arquétipo antes ou depois desse marco permanecem sem texto nesse nivel.
 - 2024: todas as 12 classes declaram recurso textual no nivel 3, normalmente o desbloqueio de subclasse. Barbaro, Ladino, Monge e Paladino tambem recebem recurso de classe nesse marco.
 - 2024: todas as 48 subclasses declaram recurso textual no nivel 3.
@@ -21,7 +21,7 @@ Status atual: completo para as classes e subclasses cadastradas.
 | Classe | Nivel 3 | Contrato |
 | --- | --- | --- |
 | Artifice | Sem recurso textual de classe | Subclasses, infusoes e meia conjuracao |
-| Barbaro | Sem recurso textual de classe | Subclasses e Furia automatica |
+| Barbaro | Conhecimento Primal (opcional) | Texto e escolha de +1 perícia da lista de classe |
 | Bardo | Sem recurso textual de classe | Subclasses, Expertise e conjuracao |
 | Bruxo | Dadiva do Pacto | Texto, seletor de pacto e filtro de invocacoes |
 | Clerigo | Sem recurso textual de classe | Dominios e Canalizar Divindade |

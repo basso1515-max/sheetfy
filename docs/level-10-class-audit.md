@@ -46,9 +46,9 @@ Subclasses 5e com recurso textual no nivel 10:
 | Barbaro | Magia Selvagem | Fluxo Instavel |
 | Barbaro | Arauto da Tempestade | Escudo Tempestuoso |
 | Barbaro | Espinhos | Investida do Batalhador |
-| Barbaro | Berserker | Intimidacao |
+| Barbaro | Berserker | Presenca Intimidante |
 | Barbaro | Fanatico | Presenca Fanatica |
-| Barbaro | Gigante | Forma Gigante |
+| Barbaro | Gigante | Impulso Poderoso |
 | Barbaro | Guardiao Ancestral | Consulta Espiritual |
 | Barbaro | Coracao Selvagem | Andarilho Espiritual |
 | Bruxo | Arquifada | Defesas Sedutoras |

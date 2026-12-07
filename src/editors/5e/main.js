@@ -2365,6 +2365,15 @@ function hydrateRaceCatalog(catalog = {}) {
       choiceSources.push(buildSkillChoiceSource(`Classe ${cls.nome}`, classRule.picks, classRule.from, "classe"));
     }
 
+    classEntries
+      .filter((entry) => entry?.classId === "barbaro" && Number(entry.level || 0) >= 3)
+      .forEach((entry) => {
+        const barbarianSkillPool = entry.classData?.proficiencias?.periciasEscolha?.from || [];
+        if (barbarianSkillPool.length) {
+          choiceSources.push(buildSkillChoiceSource("Conhecimento Primal (Bárbaro)", 1, barbarianSkillPool, "classe"));
+        }
+      });
+
     if (bg?.periciasEscolha) {
       const backgroundRule = bg.periciasEscolha;
       choiceSources.push(buildSkillChoiceSource(`Antecedente ${bg.nome}`, backgroundRule.picks, backgroundRule.from, "antecedente"));
@@ -12938,11 +12947,15 @@ function hydrateRaceCatalog(catalog = {}) {
     const abilityMod = mods[abilityKey] || 0;
     const styleAttackBonus = activeStyles.has("arquearia") && weapon.tipo === "distancia" ? 2 : 0;
     const attackBonus = abilityMod + (isProficient ? pb : 0) + styleAttackBonus;
+    const rageDamageBonus = weapon.tipo === "corpo-a-corpo" && abilityKey === "for"
+      ? Math.max(0, Number(attackOptions.rageDamageBonus) || 0)
+      : 0;
+    const damageLabel = formatWeaponDamage(weapon, abilityMod);
 
     return {
       nome: weapon.nome || labelFromSlug(weapon.id || weapon.datasetKey),
       bonusAtaque: fmtSigned(attackBonus),
-      danoTipo: formatWeaponDamage(weapon, abilityMod),
+      danoTipo: rageDamageBonus ? `${damageLabel}; dano +${rageDamageBonus} em Fúria` : damageLabel,
       weapon,
     };
   }
@@ -13080,6 +13093,10 @@ function hydrateRaceCatalog(catalog = {}) {
       && entry?.subclassData?.id === "artifice-ferreiro-batalha"
       && Number(entry.level || 0) >= 3
     );
+    const barbarianLevel = Math.max(0, ...(resolvedClassEntries || [])
+      .filter((entry) => entry?.classId === "barbaro")
+      .map((entry) => Number(entry.level || 0)));
+    const rageDamageBonus = barbarianLevel >= 16 ? 4 : barbarianLevel >= 9 ? 3 : barbarianLevel >= 1 ? 2 : 0;
     const infusionState = state?.artificerInfusionState || collectArtificerInfusionSelectionState(resolvedClassEntries);
     const lines = (equipmentLoadout.weapons || [])
       .map((weapon) => buildWeaponAttackEntry(
@@ -13088,7 +13105,11 @@ function hydrateRaceCatalog(catalog = {}) {
         pb,
         hasWeaponProficiency(proficiencyTags, weapon),
         activeStyles,
-        { battleSmith, isMagical: isWeaponMagicalFromActiveArtificerInfusion(weapon, infusionState) }
+        {
+          battleSmith,
+          isMagical: isWeaponMagicalFromActiveArtificerInfusion(weapon, infusionState),
+          rageDamageBonus,
+        }
       ))
       .filter(Boolean)
       .slice(0, 3);

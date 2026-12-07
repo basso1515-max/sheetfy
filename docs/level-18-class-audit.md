@@ -1,6 +1,6 @@
 # Auditoria de classes nivel 18
 
-Atualizado em 2026-06-06.
+Atualizado em 2026-12-07.
 
 Esta validacao cobre as fichas 5e legacy e 5.5e/2024 no nivel 18. O foco foi separar o que e recurso textual, o que precisa virar selecao persistente e o que deve ser contabilizado automaticamente no restante da ficha.
 
@@ -8,7 +8,7 @@ Esta validacao cobre as fichas 5e legacy e 5.5e/2024 no nivel 18. O foco foi sep
 
 Status atual: completo para as classes e subclasses cadastradas.
 
-- 5e legacy: nenhuma classe base declara recurso textual no nivel 18. Os recursos textuais desse nivel aparecem em 18 subclasses: todas as subclasses cadastradas de Feiticeiro e Guerreiro que possuem marco no nivel 18.
+- 5e legacy: Barbaro declara `Poder Indomavel` no nivel 18. Os recursos textuais de subclasse aparecem em 18 subclasses: todas as subclasses cadastradas de Feiticeiro e Guerreiro que possuem marco no nivel 18.
 - 2024: 8 classes declaram recurso textual no nivel 18, 4 classes nao declaram recurso nesse nivel, e 8 subclasses declaram recurso textual.
 - Contas 5e: magias, espacos, invocacoes, infusoes, Inimigo Favorito, Explorador Nato, Metamagia, manobras, Tiro Arcano, Disciplinas Elementais e armas Kensei foram fixadas no teste unitario.
 - Contas 2024: magias, espacos, furia, inspiracao, Canalizar Divindade, Forma Selvagem, pontos de feiticaria, Ataque Furtivo, Inimigo Favorito, maestrias, Invocacoes Misticas e progressoes de Guerreiro/Monge foram fixadas no teste unitario.
@@ -16,7 +16,7 @@ Status atual: completo para as classes e subclasses cadastradas.
 
 ## Matriz 5e
 
-Classes base 5e nao tem recurso textual no nivel 18 nos dados locais. A matriz de subclasses com recurso textual e:
+Entre as classes base 5e, Barbaro recebe `Poder Indomavel` no nivel 18. A matriz de subclasses com recurso textual e:
 
 | Classe | Subclasse | Nivel 18 |
 | --- | --- | --- |

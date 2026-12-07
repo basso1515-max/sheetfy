@@ -64,7 +64,7 @@ const THIRD_SLOTS_LEVEL_13 = [4, 3, 2];
 
 const EXPECTED_5E_CLASS_FEATURES_LEVEL_13 = {
   artifice: [],
-  barbaro: [],
+  barbaro: ["Crítico Brutal (2 dados)"],
   bardo: [],
   bruxo: ["Arcano Místico (7º círculo)"],
   clerigo: [],

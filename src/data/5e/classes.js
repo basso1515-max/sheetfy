@@ -176,7 +176,9 @@ export const CLASSES = {
           nome: "Fúria",
           descricao: "Entra em fúria para causar dano extra e resistir a dano físico.",
           detalhes: [
-            "Usos: recupera após descanso longo; aumentam com o nível."
+            "Usos por nível: 2 (nv 1–2), 3 (nv 3–5), 4 (nv 6–11), 5 (nv 12–16), 6 (nv 17–19), ilimitado (nv 20). Recupera 1 uso após descanso curto e todos após descanso longo.",
+            "Dano extra da Fúria: +2 (nv 1–8), +3 (nv 9–15), +4 (nv 16–20), somado a ataques corpo a corpo com Força.",
+            "Enquanto em Fúria: vantagem em testes e salvaguardas de Força; resistência a dano de concussão, perfurante e cortante; não pode conjurar magias nem manter concentração. A Fúria dura 1 minuto e termina antes se você não atacar uma criatura hostil nem sofrer dano desde o último turno, ou se ficar inconsciente."
           ]
         },
         {
@@ -189,6 +191,13 @@ export const CLASSES = {
         feature("Ataque Imprudente", "Pode atacar de forma imprudente para ganhar vantagem em ataques corpo a corpo com Força no turno, mas ataques contra você também têm vantagem até o início do seu próximo turno."),
         feature("Sentido de Perigo", "Tem vantagem em salvaguardas de Destreza contra efeitos que possa ver, desde que não esteja cego, surdo ou incapacitado.")
       ],
+      3: [
+        {
+          nome: "Conhecimento Primal",
+          descricao: "Ganha proficiência em uma perícia adicional da lista de perícias do Bárbaro.",
+          detalhes: ["Regra opcional de Tasha's Cauldron of Everything. A escolha extra é configurada no painel de perícias junto às escolhas de classe do Bárbaro."]
+        }
+      ],
       5: [
         EXTRA_ATTACK_LEVEL_5,
         feature("Movimento Rápido", "Ganha +3 metros de deslocamento sem armadura pesada.")
@@ -200,15 +209,53 @@ export const CLASSES = {
           detalhes: [
             "Se estiver surpreso no início do combate e não estiver incapacitado, pode agir normalmente no primeiro turno desde que entre em Fúria antes de fazer qualquer outra coisa."
           ]
+        },
+        {
+          nome: "Bote Instintivo",
+          descricao: "Como parte da ação bônus usada para entrar em Fúria, pode se mover até metade do seu deslocamento.",
+          detalhes: ["Regra opcional de Tasha's Cauldron of Everything."]
         }
       ],
       9: [
         {
           nome: "Crítico Brutal",
-          descricao: "Ao causar acerto crítico com ataque corpo a corpo, rola um dado de dano adicional da arma.",
-          detalhes: [
-            "A quantidade de dados adicionais aumenta em níveis mais altos de Bárbaro."
-          ]
+          descricao: "Ao causar acerto crítico com ataque corpo a corpo, rola 1 dado de dano adicional da arma.",
+          detalhes: ["Aos níveis 13 e 17 de Bárbaro, rola 2 e 3 dados de dano adicionais da arma, respectivamente."]
+        }
+      ],
+      11: [
+        {
+          nome: "Fúria Implacável",
+          descricao: "Se cair a 0 PV durante a Fúria e não morrer na hora, pode fazer uma salvaguarda de Constituição (CD 10) para ficar com 1 PV em vez disso.",
+          detalhes: ["Cada vez que usar depois da primeira, a CD aumenta em 5. A CD volta a 10 após descanso curto ou longo."]
+        }
+      ],
+      13: [
+        {
+          nome: "Crítico Brutal (2 dados)",
+          descricao: "Ao causar acerto crítico com ataque corpo a corpo, rola 2 dados de dano adicionais da arma.",
+          detalhes: []
+        }
+      ],
+      15: [
+        {
+          nome: "Fúria Persistente",
+          descricao: "Sua Fúria dura até você decidir encerrá-la ou ficar inconsciente.",
+          detalhes: ["Não termina mais por falta de ataque ou dano sofrido desde o último turno."]
+        }
+      ],
+      17: [
+        {
+          nome: "Crítico Brutal (3 dados)",
+          descricao: "Ao causar acerto crítico com ataque corpo a corpo, rola 3 dados de dano adicionais da arma.",
+          detalhes: []
+        }
+      ],
+      18: [
+        {
+          nome: "Poder Indomável",
+          descricao: "Se o total de um teste de Força for menor que seu valor de Força, usa o valor de Força no lugar do total.",
+          detalhes: []
         }
       ],
       20: [

@@ -104,6 +104,16 @@ export const TOTEM_SPIRIT_OPTIONS_5E = [
   { value: "aguia", label: "Águia", summary: "Em Fúria, corre como ação bônus e dificulta ataques de oportunidade contra você." },
   { value: "lobo", label: "Lobo", summary: "Em Fúria, aliados têm vantagem em ataques corpo a corpo contra inimigos próximos a você." },
 ];
+export const BEAST_FORM_OPTIONS_5E = [
+  { value: "mordida", label: "Mordida", summary: "1d8 perfurante; uma vez por turno, ao causar dano com a mordida, recupera PV igual ao bônus de proficiência (se estiver com menos da metade dos PV)." },
+  { value: "garras", label: "Garras", summary: "1d6 cortante; uma vez por turno, ao atacar com garra usando a ação Atacar, faz um ataque adicional com garra na mesma ação." },
+  { value: "cauda", label: "Cauda", summary: "1d8 perfurante, alcance; reação quando uma criatura visível a até 3 m acerta você: rola 1d8 e soma o resultado à CA, podendo fazer o ataque errar." },
+];
+export const STORM_AURA_OPTIONS_5E = [
+  { value: "deserto", label: "Deserto", summary: "Cada criatura à escolha na aura sofre dano de fogo igual ao mod. CON." },
+  { value: "mar", label: "Mar", summary: "Uma criatura à escolha na aura faz salvaguarda de DES ou sofre 1d6 + nível de Bárbaro de dano elétrico." },
+  { value: "tundra", label: "Tundra", summary: "Cada criatura à escolha na aura ganha PV temporários = 1d6 + nível de Bárbaro." },
+];
 export const TOTEM_BEAST_ASPECT_OPTIONS_5E = [
   { value: "urso", label: "Urso", summary: "Dobra a capacidade de carga e recebe vantagem para empurrar, puxar, erguer ou quebrar objetos." },
   { value: "aguia", label: "Águia", summary: "Enxerga detalhes a até 1 milha e não sofre desvantagem por penumbra em Percepção visual." },
@@ -222,6 +232,28 @@ export const FEATURE_CHOICE_DEFINITIONS_5E = {
         help: "Escolha a forma do Canhão Arcano: Lança-Chamas, Balista de Força ou Protetor.",
         required: true,
         options: ARTILLERY_CANNON_MODEL_OPTIONS_5E,
+      },
+    ],
+    "barbaro-fera": [
+      {
+        id: "form-of-the-beast",
+        minLevel: 3,
+        featureLabel: "Forma da Fera",
+        selectionLabel: "Forma",
+        help: "Escolha a arma natural manifestada ao entrar em cada Fúria.",
+        required: true,
+        options: BEAST_FORM_OPTIONS_5E,
+      },
+    ],
+    "barbaro-arauto-tempestade": [
+      {
+        id: "storm-aura",
+        minLevel: 3,
+        featureLabel: "Aura da Tempestade",
+        selectionLabel: "Ambiente",
+        help: "Escolha o ambiente da Aura da Tempestade. A mesma escolha se aplica a Alma da Tempestade (nível 6) e Fúria da Tempestade (nível 14).",
+        required: true,
+        options: STORM_AURA_OPTIONS_5E,
       },
     ],
     "barbaro-magia-selvagem": [

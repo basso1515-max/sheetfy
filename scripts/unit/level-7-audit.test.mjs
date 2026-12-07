@@ -67,7 +67,7 @@ const THIRD_SLOTS_LEVEL_7 = [4, 2];
 
 const EXPECTED_5E_CLASS_FEATURES_LEVEL_7 = {
   artifice: ["Lampejo de Gênio"],
-  barbaro: ["Instintos Primitivos"],
+  barbaro: ["Instintos Primitivos", "Bote Instintivo"],
   bardo: [],
   bruxo: [],
   clerigo: [],

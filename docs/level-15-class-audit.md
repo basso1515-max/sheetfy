@@ -1,6 +1,6 @@
 # Auditoria de classes nivel 15
 
-Atualizado em 2026-06-06.
+Atualizado em 2026-12-07.
 
 Esta validacao cobre as fichas 5e legacy e 5.5e/2024 no nivel 15. O foco foi conferir todas as classes e subclasses cadastradas, separar texto de selecao real e fixar as contas automaticas usadas pelo restante da ficha.
 
@@ -8,7 +8,7 @@ Esta validacao cobre as fichas 5e legacy e 5.5e/2024 no nivel 15. O foco foi con
 
 Status atual: completo para as classes e subclasses cadastradas.
 
-- 5e legacy: Bruxo declara `Arcano Mistico (8o circulo)` como recurso de classe. As outras 12 classes nao declaram recurso textual no nivel 15.
+- 5e legacy: Barbaro (`Furia Persistente`) e Bruxo (`Arcano Mistico (8o circulo)`) declaram recurso de classe no nivel 15. As outras 11 classes nao declaram recurso textual nesse nivel.
 - 5e legacy: 31 subclasses declaram recurso textual no nivel 15, concentradas em Artifice, Guerreiro, Paladino e Patrulheiro. As outras 87 subclasses foram verificadas como sem recurso textual no nivel.
 - 2024: Barbaro, Bruxo, Druida, Ladino e Monge declaram recurso textual no nivel 15. As outras 7 classes nao declaram recurso textual nesse nivel.
 - 2024: 12 subclasses declaram recurso textual no nivel 15, concentradas em Guardiao, Guerreiro e Paladino. As outras 36 subclasses foram verificadas como sem recurso textual no nivel.
@@ -21,7 +21,7 @@ Status atual: completo para as classes e subclasses cadastradas.
 | Classe | Nivel 15 |
 | --- | --- |
 | Artifice | Sem recurso textual |
-| Barbaro | Sem recurso textual |
+| Barbaro | Fúria Persistente |
 | Bardo | Sem recurso textual |
 | Bruxo | Arcano Mistico (8o circulo) |
 | Clerigo | Sem recurso textual |

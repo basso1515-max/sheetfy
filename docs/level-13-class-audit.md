@@ -1,6 +1,6 @@
 # Auditoria de classes nivel 13
 
-Atualizado em 2026-06-12.
+Atualizado em 2026-12-07.
 
 Esta validacao cobre as fichas 5e legacy e 5.5e/2024 no nivel 13. O foco foi conferir todas as classes e subclasses cadastradas, separar texto de selecao persistente e fixar as contas automaticas que alimentam magia, preview, resumo e PDF.
 
@@ -8,7 +8,7 @@ Esta validacao cobre as fichas 5e legacy e 5.5e/2024 no nivel 13. O foco foi con
 
 Status atual: completo para as classes e subclasses cadastradas.
 
-- 5e legacy: apenas Bruxo declara recurso textual de classe no nivel 13: `Arcano Mistico (7o circulo)`. As outras 12 classes foram verificadas como sem recurso textual nesse nivel.
+- 5e legacy: Barbaro (`Critico Brutal (2 dados)`) e Bruxo (`Arcano Mistico (7o circulo)`) declaram recurso textual de classe no nivel 13. As outras 11 classes foram verificadas como sem recurso textual nesse nivel.
 - 5e legacy: 9 subclasses declaram recurso textual no nivel 13, todas de Ladino. As outras 109 subclasses foram verificadas como sem recurso textual no nivel.
 - 2024: Barbaro, Bruxo, Guerreiro, Monge e Guardiao declaram recurso textual no nivel 13. As outras 7 classes nao declaram recurso textual nesse nivel.
 - 2024: 4 subclasses declaram recurso textual no nivel 13, todas de Ladino. As outras 44 subclasses foram verificadas como sem recurso textual no nivel.
@@ -21,7 +21,7 @@ Status atual: completo para as classes e subclasses cadastradas.
 | Classe | Nivel 13 |
 | --- | --- |
 | Artifice | Sem recurso textual |
-| Barbaro | Sem recurso textual |
+| Barbaro | Crítico Brutal (2 dados) |
 | Bardo | Sem recurso textual |
 | Bruxo | Arcano Mistico (7o circulo) |
 | Clerigo | Sem recurso textual |
