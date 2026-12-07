@@ -197,6 +197,30 @@ function diagnosticId(edition, message, index) {
   return `choice-diagnostic-${edition}-${slug}-${index}`;
 }
 
+let pendingChoiceDialogStylesPromise;
+
+function ensurePendingChoiceDialogStyles() {
+  if (pendingChoiceDialogStylesPromise) return pendingChoiceDialogStylesPromise;
+
+  pendingChoiceDialogStylesPromise = new Promise((resolve) => {
+    const parent = document.head || document.documentElement;
+    if (!parent) {
+      resolve();
+      return;
+    }
+
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = new URL("../styles/pending-choice-dialog.css", import.meta.url).href;
+    link.dataset.pendingChoiceDialogStyles = "";
+    link.onload = resolve;
+    link.onerror = resolve;
+    parent.append(link);
+  });
+
+  return pendingChoiceDialogStylesPromise;
+}
+
 export function buildPendingChoiceDiagnostics(pendingChoices = [], { edition = "5e" } = {}) {
   const seen = new Set();
   const targetMap = TARGETS[edition] || TARGETS["5e"];
@@ -286,18 +310,18 @@ export function renderPendingChoiceDiagnosticsPanel(items = [], {
   `;
 }
 
-export function promptPendingChoiceExportDecision({
+export async function promptPendingChoiceExportDecision({
   diagnostics = [],
   editionLabel = "5e",
   title = "Há escolhas pendentes",
 } = {}) {
-  return new Promise((resolve) => {
-    const items = Array.isArray(diagnostics) ? diagnostics.filter(Boolean) : [];
-    if (!items.length || typeof window === "undefined" || typeof document === "undefined" || !document.body) {
-      resolve("continue");
-      return;
-    }
+  const items = Array.isArray(diagnostics) ? diagnostics.filter(Boolean) : [];
+  if (!items.length || typeof window === "undefined" || typeof document === "undefined" || !document.body) {
+    return "continue";
+  }
 
+  await ensurePendingChoiceDialogStyles();
+  return new Promise((resolve) => {
     const countLabel = items.length === 1 ? "1 pendência" : `${items.length} pendências`;
     const first = items[0] || {};
     const previousOverflow = document.body.style.overflow;

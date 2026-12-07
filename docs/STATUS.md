@@ -13,7 +13,7 @@
 - Identidade visual Sheetfy: home com tema arcano (claro e escuro), fluxo público, conta e admin alinhados, favicon novo e páginas de conta/magias estabilizadas no mobile.
 - Seleção de magias nas duas edições: em tela estreita, tocar numa magia disponível marca o checkbox sem abrir a prévia.
 - Repositório GitHub renomeado para `basso1515-max/sheetfy`; integração da Vercel reconectada ao mesmo projeto canônico `criador-ficha-dnd`, com produção na branch `main`.
-- Qualidade: validação estrutural dos catálogos de recursos de classe, guardrail de Analytics em todos os HTMLs, testes de Bruxo e Artífice 2024 e auditorias de classe dos níveis 1 a 20 em `docs/`.
+- Qualidade: validação estrutural dos catálogos de recursos de classe, guardrail de Analytics em todos os HTMLs, testes de Bruxo e Artífice 2024 e auditorias de classe dos níveis 1 a 20 em `docs/`; a folha de estilos do diálogo de confirmação de pendências carrega sob demanda para preservar o orçamento inicial.
 - Artífice D&D 5e (2014): características de classe, perícia e equipamento inicial corrigidos; magias preparadas arredondadas para baixo e lista inclui Santuário Particular; catálogo de Replicar Item Mágico ampliado; regras de Artilheiro e Ferreiro de Batalha detalhadas, incluindo o uso de Inteligência com arma mágica.
 
 ## Em andamento
