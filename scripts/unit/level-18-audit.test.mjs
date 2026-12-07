@@ -148,7 +148,8 @@ function assertSpellRuleAtLevel(ruleSet, classId, expected) {
 
 test("matriz 5e: classes e subclasses declaram exatamente os recursos de nivel 18 esperados", () => {
   records(CLASSES_5E).forEach((cls) => {
-    assert.deepEqual(featureNamesAtLevel(cls), [], `${cls.id} 5e nao deve declarar recurso textual de classe no nivel 18`);
+    const expected = cls.id === "artifice" ? ["Mestre de Itens Mágicos"] : [];
+    assert.deepEqual(featureNamesAtLevel(cls), expected, `${cls.id} 5e recursos de classe no nivel 18`);
   });
 
   records(SUBCLASSES_5E).forEach((subclass) => {
