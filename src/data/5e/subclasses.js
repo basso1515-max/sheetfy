@@ -57,7 +57,10 @@ export const SUBCLASSES = {
     descricao: "Especialista em armas mágicas e explosivos.",
     features: {
       3: [
-        { nome: "Canhão Arcano", descricao: "Invoca torre mágica com efeitos." }
+        {
+          nome: "Canhão Arcano",
+          descricao: "Com uma ação e usando ferramentas de entalhador ou de ferreiro, cria um canhão Pequeno ou Miúdo em um espaço desocupado sobre uma superfície horizontal a até 1,5 m; só pode manter um por vez. Após descanso longo, pode criar outro sem gastar espaço; antes disso, pode gastar um espaço de magia de 1º círculo ou superior para recriá-lo. O canhão tem CA 18, PV 5 × seu nível de Artífice, é imune a dano de veneno e psíquico e a todas as condições; para testes de atributo e salvaguardas, seus valores de atributo são 10. Remendo restaura 2d6 PV. Some com 0 PV ou depois de 1 hora; pode dispensá-lo com uma ação. Como ação bônus, ativa um canhão a até 18 m; ele produz o efeito da forma escolhida e, se tiver pernas, pode se mover 4,5 m após a ativação."
+        }
       ],
       5: [
         {
@@ -66,10 +69,16 @@ export const SUBCLASSES = {
         }
       ],
       9: [
-        { nome: "Canhão Explosivo", descricao: "Melhora efeitos do canhão." }
+        {
+          nome: "Canhão Explosivo",
+          descricao: "Todas as rolagens de dano do canhão recebem +1d8. Como ação, pode detonar o canhão a até 18 m, destruindo-o: criaturas a até 6 m fazem salvaguarda de Destreza contra sua CD de magia, sofrendo 3d8 de dano de força ou metade em sucesso."
+        }
       ],
       15: [
-        { nome: "Fortaleza Arcana", descricao: "Canhão mais resistente e poderoso." }
+        {
+          nome: "Posição Fortificada",
+          descricao: "Você e seus aliados têm meia-cobertura enquanto estiverem a até 3 m de um canhão. Pode manter dois canhões ao mesmo tempo e criar ambos com a mesma ação, mas não com o mesmo espaço de magia; também pode ativar os dois com a mesma ação bônus."
+        }
       ]
     }
   },
@@ -82,16 +91,29 @@ export const SUBCLASSES = {
     descricao: "Combina combate e construção mecânica.",
     features: {
       3: [
-        { nome: "Companheiro de Aço", descricao: "Cria construto aliado." }
+        {
+          nome: "Prontidão de Batalha",
+          descricao: "Ao atacar com uma arma mágica, pode usar seu modificador de Inteligência no lugar de Força ou Destreza nas jogadas de ataque e dano."
+        },
+        {
+          nome: "Defensor de Aço",
+          descricao: "Cria um construto aliado. Ele tem CA 15 + seu bônus de proficiência, PV 2 + seu modificador de Inteligência + 5 × seu nível de Artífice, deslocamento de 12 m e FOR 14, DES 12, CON 14, INT 4, SAB 10 e CAR 6. É imune a dano de veneno e às condições encantado, exaustão e envenenado; tem visão no escuro a 18 m, Percepção passiva 10 e entende os idiomas que você fala. Golpe Energizado de Força: ataque corpo a corpo com arma, usando seu modificador de ataque de magia para acertar, alcance 1,5 m, dano 1d8 + bônus de proficiência de força. Reparar (3/dia): como ação, restaura 2d8 + bônus de proficiência PV a si mesmo ou a um construto a até 1,5 m. Desviar Ataque (reação): quando uma criatura que vê a até 1,5 m dele é atingida por um ataque contra outra criatura, impõe desvantagem nesse ataque. Compartilha sua iniciativa e age logo após você; só usa Esquiva, a menos que você gaste uma ação bônus para comandá-lo; se estiver incapacitado, age livremente. Remendo restaura 2d6 PV. Se morreu há menos de 1 hora, você pode usar ferramentas de ferreiro como ação a até 1,5 m e gastar um espaço de magia de 1º círculo ou superior; ele revive após 1 minuto com PV total. Você pode criar um novo defensor após descanso longo usando ferramentas de ferreiro; ele morre se você morrer."
+        }
       ],
       5: [
         { nome: "Ataque Extra", descricao: "Pode atacar duas vezes, em vez de uma, sempre que usa a ação Atacar no seu turno." }
       ],
       9: [
-        { nome: "Defesa Reforçada", descricao: "Companheiro fica mais resistente." }
+        {
+          nome: "Golpe Arcano",
+          descricao: "Quando você acerta com o ataque de uma arma mágica ou seu defensor acerta, pode canalizar energia: o alvo sofre 2d6 de dano de força ou você restaura 2d6 PV a uma criatura ou objeto que possa ver, a até 9 m do alvo. Pode usar um número de vezes igual ao modificador de Inteligência (mínimo 1), no máximo uma vez por turno; recupera todos os usos após descanso longo."
+        }
       ],
       15: [
-        { nome: "Construto Supremo", descricao: "Companheiro ganha habilidades avançadas." }
+        {
+          nome: "Defensor Aprimorado",
+          descricao: "O dano ou a cura de Golpe Arcano aumenta para 4d6. Seu defensor recebe +2 na CA, e Desviar Ataque causa 1d4 + seu modificador de Inteligência de dano de força ao atacante."
+        }
       ]
     }
   },

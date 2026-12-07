@@ -640,8 +640,8 @@ const smokePages = [
         const level15SubclassExpectations5e = [
           { className: "Artífice", subclassId: "artifice-alquimista", expected: "Mestre Alquimista" },
           { className: "Artífice", subclassId: "artifice-armeiro", expected: "Armadura Perfeita" },
-          { className: "Artífice", subclassId: "artifice-artilheiro", expected: "Fortaleza Arcana" },
-          { className: "Artífice", subclassId: "artifice-ferreiro-batalha", expected: "Construto Supremo" },
+          { className: "Artífice", subclassId: "artifice-artilheiro", expected: "Posição Fortificada" },
+          { className: "Artífice", subclassId: "artifice-ferreiro-batalha", expected: "Defensor Aprimorado" },
           { className: "Guerreiro", subclassId: "guerreiro-arqueiro-arcano", expected: "Tiro Constante" },
           { className: "Guerreiro", subclassId: "guerreiro-campeao", expected: "Crítico Superior" },
           { className: "Guerreiro", subclassId: "guerreiro-cavaleiro", expected: "Investida Feroz" },

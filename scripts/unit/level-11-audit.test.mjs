@@ -56,7 +56,7 @@ const HALF_SLOTS_LEVEL_11 = [4, 3, 3];
 const THIRD_SLOTS_LEVEL_11 = [4, 3];
 
 const EXPECTED_5E_CLASS_FEATURES_LEVEL_11 = {
-  artifice: [],
+  artifice: ["Item de Armazenamento de Magia"],
   barbaro: [],
   bardo: [],
   bruxo: ["Arcano Místico (6º círculo)"],
@@ -190,7 +190,7 @@ test("matriz 5e: classes e subclasses declaram exatamente os recursos de nivel 1
 
   assert.equal(records(CLASSES_5E).length, 13, "classes 5e auditadas");
   assert.equal(records(SUBCLASSES_5E).length, 118, "subclasses 5e auditadas");
-  assert.equal(countRecordsWithFeatures(CLASSES_5E), 1, "classes 5e com recurso textual no nivel 11");
+  assert.equal(countRecordsWithFeatures(CLASSES_5E), 2, "classes 5e com recurso textual no nivel 11");
   assert.equal(countRecordsWithFeatures(SUBCLASSES_5E), 18, "subclasses 5e com recurso textual no nivel 11");
 });
 
@@ -232,7 +232,7 @@ test("seletores de nivel 11 ficam estruturados fora do smoke DOM", () => {
 
 test("matriz 5e: contas de magia e recursos selecionaveis batem no nivel 11", () => {
   [
-    ["artifice", { cantrips: 3, preparedWithMod5: 11, slots: HALF_SLOTS_LEVEL_11 }],
+    ["artifice", { cantrips: 3, preparedWithMod5: 10, slots: HALF_SLOTS_LEVEL_11 }],
     ["bardo", { cantrips: 4, known: 15, slots: FULL_SLOTS_LEVEL_11 }],
     ["clerigo", { cantrips: 5, preparedWithMod5: 16, slots: FULL_SLOTS_LEVEL_11 }],
     ["druida", { cantrips: 4, preparedWithMod5: 16, slots: FULL_SLOTS_LEVEL_11 }],

@@ -56,7 +56,7 @@ const HALF_SLOTS_LEVEL_14 = [4, 3, 3, 1];
 const THIRD_SLOTS_LEVEL_14 = [4, 3, 2];
 
 const EXPECTED_5E_CLASS_FEATURES_LEVEL_14 = {
-  artifice: [],
+  artifice: ["Conhecedor de Itens Mágicos"],
   barbaro: [],
   bardo: [],
   bruxo: [],

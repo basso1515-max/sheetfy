@@ -219,7 +219,7 @@ test("matriz 2024: classes e subclasses declaram exatamente os recursos de nivel
 
 test("matriz 5e: contas de magia e recursos selecionaveis batem no nivel 17", () => {
   [
-    ["artifice", { cantrips: 4, preparedWithMod5: 14, slots: HALF_SLOTS_LEVEL_17 }],
+    ["artifice", { cantrips: 4, preparedWithMod5: 13, slots: HALF_SLOTS_LEVEL_17 }],
     ["bardo", { cantrips: 4, known: 20, slots: FULL_SLOTS_LEVEL_17 }],
     ["clerigo", { cantrips: 5, preparedWithMod5: 22, slots: FULL_SLOTS_LEVEL_17 }],
     ["druida", { cantrips: 4, preparedWithMod5: 22, slots: FULL_SLOTS_LEVEL_17 }],

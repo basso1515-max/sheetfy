@@ -258,7 +258,7 @@ test("seletores 5e e 2024 de nivel 7 permanecem alinhados", () => {
 
 test("matriz 5e: contas de magia e recursos selecionaveis batem no nivel 7", () => {
   [
-    ["artifice", { cantrips: 2, preparedWithMod5: 9, slots: HALF_SLOTS_LEVEL_7 }],
+    ["artifice", { cantrips: 2, preparedWithMod5: 8, slots: HALF_SLOTS_LEVEL_7 }],
     ["bardo", { cantrips: 3, known: 10, slots: FULL_SLOTS_LEVEL_7 }],
     ["clerigo", { cantrips: 4, preparedWithMod5: 12, slots: FULL_SLOTS_LEVEL_7 }],
     ["druida", { cantrips: 3, preparedWithMod5: 12, slots: FULL_SLOTS_LEVEL_7 }],

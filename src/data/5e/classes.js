@@ -42,13 +42,13 @@ export const CLASSES = {
       armaduras: ["leve", "media", "escudo"],
       armas: ["simples"],
       ferramentas: ["ferramentas-de-ladrao", "ferramentas-de-artesao"],
-      periciasEscolha: { picks: 2, from: ["arcanismo","historia","investigacao","medicina","natureza","percepcao"] }
+      periciasEscolha: { picks: 2, from: ["arcanismo","historia","investigacao","medicina","natureza","percepcao","prestidigitacao"] }
     },
     equipamentoInicial: [
-      { grupo: "A", descr: "(a) besta leve e 20 virotes OU (b) duas armas simples", armas: ["besta-leve"] },
-      { grupo: "B", descr: "(a) armadura de couro batido OU (b) cota de escamas", armaduras: ["couro-batido"] },
-      { grupo: "C", descr: "(a) ferramentas de ladrão OU (b) ferramentas de artesão", armas: [] },
-      { grupo: "D", descr: "Pacote de explorador e foco arcano", armas: [] }
+      { grupo: "A", descr: "Besta leve e 20 virotes", armas: ["besta-leve"] },
+      { grupo: "B", descr: "Duas armas simples à escolha", armas: [] },
+      { grupo: "C", descr: "(a) armadura de couro batido OU (b) cota de escamas", armaduras: ["couro-batido"] },
+      { grupo: "D", descr: "Ferramentas de ladrão e pacote do masmorrista", armas: [] }
     ],
     escolhas: {
       estilosLuta: [],
@@ -63,8 +63,11 @@ export const CLASSES = {
         },
         {
           nome: "Funilaria Mágica",
-          descricao: "Imbui pequenos objetos com efeitos mágicos utilitários simples.",
-          detalhes: []
+          descricao: "Imbui um objeto Miúdo não mágico com uma propriedade mágica simples. O efeito dura até o fim do próximo descanso longo ou até você usar esta característica novamente.",
+          detalhes: [
+            "Pode manter um número de objetos afetados ao mesmo tempo igual ao modificador de Inteligência (mínimo 1).",
+            "Escolha um efeito: luz brilhante e luz fraca; uma mensagem gravada de até 6 segundos que toca quando o objeto é tocado; um som não verbal ou odor; ou um efeito visual estático em uma superfície de até 25 cm²."
+          ]
         }
       ],
       2: [
@@ -74,6 +77,13 @@ export const CLASSES = {
           detalhes: [
             "Mantém um número limitado de infusões ativas; esse limite aumenta com o nível."
           ]
+        }
+      ],
+      3: [
+        {
+          nome: "A Ferramenta Certa para o Trabalho",
+          descricao: "Com ferramentas de ladrão em mãos, cria magicamente um conjunto de ferramentas de artesão em 1 hora de trabalho ininterrupto (pode coincidir com descanso curto ou longo).",
+          detalhes: ["As ferramentas criadas são não-mágicas e desaparecem quando você usa esta característica novamente."]
         }
       ],
       6: [
@@ -99,6 +109,27 @@ export const CLASSES = {
           detalhes: [
             "A ficha mantém os limites de infusões em automação separada."
           ]
+        }
+      ],
+      11: [
+        {
+          nome: "Item de Armazenamento de Magia",
+          descricao: "Guarda uma magia de Artífice de 1º ou 2º círculo em um item; qualquer criatura segurando o item pode conjurá-la com uma ação.",
+          detalhes: ["O item pode conjurar a magia guardada um número de vezes igual a 2× o modificador de Inteligência (mínimo 2)."]
+        }
+      ],
+      14: [
+        {
+          nome: "Conhecedor de Itens Mágicos",
+          descricao: "Sintoniza-se com até 5 itens mágicos ao mesmo tempo.",
+          detalhes: ["Ignora todos os requisitos de classe, raça, magia e nível para sintonizar-se com um item mágico ou usá-lo."]
+        }
+      ],
+      18: [
+        {
+          nome: "Mestre de Itens Mágicos",
+          descricao: "Sintoniza-se com até 6 itens mágicos ao mesmo tempo.",
+          detalhes: []
         }
       ],
       20: [

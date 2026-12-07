@@ -12872,7 +12872,44 @@ function hydrateRaceCatalog(catalog = {}) {
     return candidates.some((candidate) => candidate && proficiencyTags.has(candidate));
   }
 
-  function getWeaponAttackAbilityKey(weapon, mods) {
+  function isWeaponMagicalFromActiveArtificerInfusion(weapon, infusionState) {
+    if (weapon?.magica || weapon?.magico || weapon?.isMagical) return true;
+
+    const weaponKeys = new Set([weapon?.id, weapon?.datasetKey, weapon?.nome]
+      .map((value) => normalizeEquipmentTag(value))
+      .filter(Boolean));
+    const properties = (weapon?.propriedades || []).map((value) => normalizeEquipmentTag(value));
+    const matchesTarget = (targetValue) => {
+      const target = normalizeEquipmentTag(targetValue);
+      if (!target) return false;
+      if (weaponKeys.has(target)) return true;
+
+      // Os alvos atuais da infusão guardam categorias, não o ID de uma arma específica.
+      switch (target) {
+        case "arma corpo a corpo":
+          return weapon?.tipo === "corpo-a-corpo";
+        case "arma distancia":
+          return weapon?.tipo === "distancia";
+        case "besta":
+          return [...weaponKeys].some((key) => key.includes("besta"));
+        case "arma arremesso":
+          return properties.some((property) => property.includes("arremesso") || property.includes("thrown"));
+        case "outra arma":
+          return !["corpo-a-corpo", "distancia"].includes(weapon?.tipo);
+        default:
+          return false;
+      }
+    };
+
+    return (infusionState?.activeEntries || []).some((entry) =>
+      Array.isArray(entry?.infusion?.targetGroups)
+      && entry.infusion.targetGroups.includes("weapon")
+      && matchesTarget(entry.targetValue || entry.target?.value)
+    );
+  }
+
+  function getWeaponAttackAbilityKey(weapon, mods, options = {}) {
+    if (options.battleSmith && options.isMagical) return "int";
     const properties = new Set(weapon?.propriedades || []);
     if (weapon?.tipo === "distancia" && !properties.has("finesse")) return "des";
     if (properties.has("finesse")) return (mods.des || 0) >= (mods.for || 0) ? "des" : "for";
@@ -12894,10 +12931,10 @@ function hydrateRaceCatalog(catalog = {}) {
     return `${weapon.dano.dado}${damageBonus} ${typeLabel}`.trim();
   }
 
-  function buildWeaponAttackEntry(weapon, mods, pb, isProficient, activeStyles = new Set()) {
+  function buildWeaponAttackEntry(weapon, mods, pb, isProficient, activeStyles = new Set(), attackOptions = {}) {
     if (!weapon) return null;
 
-    const abilityKey = getWeaponAttackAbilityKey(weapon, mods);
+    const abilityKey = getWeaponAttackAbilityKey(weapon, mods, attackOptions);
     const abilityMod = mods[abilityKey] || 0;
     const styleAttackBonus = activeStyles.has("arquearia") && weapon.tipo === "distancia" ? 2 : 0;
     const attackBonus = abilityMod + (isProficient ? pb : 0) + styleAttackBonus;
@@ -13038,8 +13075,21 @@ function hydrateRaceCatalog(catalog = {}) {
   function buildAttackSectionData(state, mods, pb, spellPageData, spellContext, equipmentLoadout, resolvedClassEntries = getResolvedClassEntries(state)) {
     const proficiencyTags = collectWeaponProficiencyTags(state, resolvedClassEntries);
     const activeStyles = getActiveFightingStyleIds(state);
+    const battleSmith = (resolvedClassEntries || []).some((entry) =>
+      entry?.classId === "artifice"
+      && entry?.subclassData?.id === "artifice-ferreiro-batalha"
+      && Number(entry.level || 0) >= 3
+    );
+    const infusionState = state?.artificerInfusionState || collectArtificerInfusionSelectionState(resolvedClassEntries);
     const lines = (equipmentLoadout.weapons || [])
-      .map((weapon) => buildWeaponAttackEntry(weapon, mods, pb, hasWeaponProficiency(proficiencyTags, weapon), activeStyles))
+      .map((weapon) => buildWeaponAttackEntry(
+        weapon,
+        mods,
+        pb,
+        hasWeaponProficiency(proficiencyTags, weapon),
+        activeStyles,
+        { battleSmith, isMagical: isWeaponMagicalFromActiveArtificerInfusion(weapon, infusionState) }
+      ))
       .filter(Boolean)
       .slice(0, 3);
 

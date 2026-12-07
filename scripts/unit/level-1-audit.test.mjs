@@ -243,7 +243,7 @@ test("seletores de nivel 1 ficam estruturados fora de checagens soltas", () => {
 
 test("contas de magia e automacoes 5e batem no nivel 1", () => {
   [
-    ["artifice", { cantrips: 2, preparedWithMod5: 6, slots: ARTIFICER_SLOTS_LEVEL_1 }],
+    ["artifice", { cantrips: 2, preparedWithMod5: 5, slots: ARTIFICER_SLOTS_LEVEL_1 }],
     ["bardo", { cantrips: 2, known: 4, slots: FULL_SLOTS_LEVEL_1 }],
     ["clerigo", { cantrips: 3, preparedWithMod5: 6, slots: FULL_SLOTS_LEVEL_1 }],
     ["druida", { cantrips: 2, preparedWithMod5: 6, slots: FULL_SLOTS_LEVEL_1 }],

@@ -83,6 +83,7 @@ const HALF_SLOTS_LEVEL_3 = [3];
 const THIRD_SLOTS_LEVEL_3 = [2];
 
 const EXPECTED_5E_CLASS_FEATURES_LEVEL_3 = {
+  artifice: ["A Ferramenta Certa para o Trabalho"],
   bruxo: ["Dádiva do Pacto"],
   paladino: ["Saúde Divina", "Juramento"],
 };
@@ -91,7 +92,7 @@ const EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_3 = {
   "artifice-alquimista": ["Elixir Experimental"],
   "artifice-armeiro": ["Armadura Arcana", "Modelo de Armadura"],
   "artifice-artilheiro": ["Canhão Arcano"],
-  "artifice-ferreiro-batalha": ["Companheiro de Aço"],
+  "artifice-ferreiro-batalha": ["Prontidão de Batalha", "Defensor de Aço"],
   "barbaro-fera": ["Forma da Fera"],
   "barbaro-magia-selvagem": ["Surto de Magia Selvagem"],
   "barbaro-arauto-tempestade": ["Aura da Tempestade"],
@@ -304,7 +305,7 @@ test("matriz 5e declara exatamente os recursos de classe e subclasse de nivel 3"
   assertFeatureMatrix(SUBCLASSES_5E, EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_3, "5e nivel 3");
   assert.equal(records(CLASSES_5E).length, 13, "classes 5e auditadas");
   assert.equal(records(SUBCLASSES_5E).length, 118, "subclasses 5e auditadas");
-  assert.equal(countRecordsWithFeatures(CLASSES_5E), 2, "classes 5e com recurso textual no nivel 3");
+  assert.equal(countRecordsWithFeatures(CLASSES_5E), 3, "classes 5e com recurso textual no nivel 3");
   assert.equal(countRecordsWithFeatures(SUBCLASSES_5E), 67, "subclasses 5e com recurso textual no nivel 3");
 });
 
@@ -447,7 +448,7 @@ test("fontes automaticas de magia 2024 de nivel 3 ficam alinhadas ao texto", () 
 
 test("contas de magia e automacoes 5e batem no nivel 3", () => {
   [
-    ["artifice", { cantrips: 2, preparedWithMod5: 7, slots: HALF_SLOTS_LEVEL_3 }],
+    ["artifice", { cantrips: 2, preparedWithMod5: 6, slots: HALF_SLOTS_LEVEL_3 }],
     ["bardo", { cantrips: 2, known: 6, slots: FULL_SLOTS_LEVEL_3 }],
     ["clerigo", { cantrips: 3, preparedWithMod5: 8, slots: FULL_SLOTS_LEVEL_3 }],
     ["druida", { cantrips: 2, preparedWithMod5: 8, slots: FULL_SLOTS_LEVEL_3 }],

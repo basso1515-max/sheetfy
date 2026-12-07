@@ -474,6 +474,10 @@ export const OFFICIAL_CLASS_OVERRIDES_2014 = {
     "mago",
     "artifice"
   ],
+  "santuario-privativo": [
+    "mago",
+    "artifice"
+  ],
   "invocar-demonio-maior": [
     "bruxo",
     "mago"

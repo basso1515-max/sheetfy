@@ -119,7 +119,7 @@ test("matriz 2024: todas as classes declaram Dadiva Epica no nivel 19", () => {
 
 test("matriz 5e: contas de magia e recursos selecionaveis batem no nivel 19", () => {
   [
-    ["artifice", { cantrips: 4, preparedWithMod5: 15, slots: HALF_SLOTS_LEVEL_19 }],
+    ["artifice", { cantrips: 4, preparedWithMod5: 14, slots: HALF_SLOTS_LEVEL_19 }],
     ["bardo", { cantrips: 4, known: 22, slots: FULL_SLOTS_LEVEL_19 }],
     ["clerigo", { cantrips: 5, preparedWithMod5: 24, slots: FULL_SLOTS_LEVEL_19 }],
     ["druida", { cantrips: 4, preparedWithMod5: 24, slots: FULL_SLOTS_LEVEL_19 }],

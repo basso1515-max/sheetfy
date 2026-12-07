@@ -73,8 +73,8 @@ const EXPECTED_5E_CLASS_FEATURES_LEVEL_15 = {
 const EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_15 = {
   "artifice-alquimista": ["Mestre Alquimista"],
   "artifice-armeiro": ["Armadura Perfeita"],
-  "artifice-artilheiro": ["Fortaleza Arcana"],
-  "artifice-ferreiro-batalha": ["Construto Supremo"],
+  "artifice-artilheiro": ["Posição Fortificada"],
+  "artifice-ferreiro-batalha": ["Defensor Aprimorado"],
   "guerreiro-arqueiro-arcano": ["Tiro Constante"],
   "guerreiro-campeao": ["Crítico Superior"],
   "guerreiro-cavaleiro": ["Investida Feroz"],
@@ -221,7 +221,7 @@ test("matriz 2024: classes e subclasses declaram exatamente os recursos de nivel
 
 test("matriz 5e: contas de magia e recursos selecionaveis batem no nivel 15", () => {
   [
-    ["artifice", { cantrips: 4, preparedWithMod5: 13, slots: HALF_SLOTS_LEVEL_15 }],
+    ["artifice", { cantrips: 4, preparedWithMod5: 12, slots: HALF_SLOTS_LEVEL_15 }],
     ["bardo", { cantrips: 4, known: 19, slots: FULL_SLOTS_LEVEL_15 }],
     ["clerigo", { cantrips: 5, preparedWithMod5: 20, slots: FULL_SLOTS_LEVEL_15 }],
     ["druida", { cantrips: 4, preparedWithMod5: 20, slots: FULL_SLOTS_LEVEL_15 }],

@@ -267,7 +267,7 @@ test("fontes automaticas de magia desbloqueadas no nivel 5 permanecem alinhadas"
 
 test("contas de magia e automacoes 5e batem no nivel 5", () => {
   [
-    ["artifice", { cantrips: 2, preparedWithMod5: 8, slots: HALF_SLOTS_LEVEL_5 }],
+    ["artifice", { cantrips: 2, preparedWithMod5: 7, slots: HALF_SLOTS_LEVEL_5 }],
     ["bardo", { cantrips: 3, known: 8, slots: FULL_SLOTS_LEVEL_5 }],
     ["clerigo", { cantrips: 4, preparedWithMod5: 10, slots: FULL_SLOTS_LEVEL_5 }],
     ["druida", { cantrips: 3, preparedWithMod5: 10, slots: FULL_SLOTS_LEVEL_5 }],

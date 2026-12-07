@@ -84,7 +84,7 @@ const EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_9 = {
   "artifice-alquimista": ["Reagentes Restauradores"],
   "artifice-armeiro": ["Modificações de Armadura"],
   "artifice-artilheiro": ["Canhão Explosivo"],
-  "artifice-ferreiro-batalha": ["Defesa Reforçada"],
+  "artifice-ferreiro-batalha": ["Golpe Arcano"],
   "ladino-assassino": ["Infiltração Especialista"],
   "ladino-batedor": ["Mobilidade Superior"],
   "ladino-duelista": ["Panache"],
@@ -264,7 +264,7 @@ test("fontes automaticas de magia desbloqueadas no nivel 9 permanecem alinhadas"
 
 test("matriz 5e: contas de magia e recursos selecionaveis batem no nivel 9", () => {
   [
-    ["artifice", { cantrips: 2, preparedWithMod5: 10, slots: HALF_SLOTS_LEVEL_9 }],
+    ["artifice", { cantrips: 2, preparedWithMod5: 9, slots: HALF_SLOTS_LEVEL_9 }],
     ["bardo", { cantrips: 3, known: 12, slots: FULL_SLOTS_LEVEL_9 }],
     ["clerigo", { cantrips: 4, preparedWithMod5: 14, slots: FULL_SLOTS_LEVEL_9 }],
     ["druida", { cantrips: 3, preparedWithMod5: 14, slots: FULL_SLOTS_LEVEL_9 }],

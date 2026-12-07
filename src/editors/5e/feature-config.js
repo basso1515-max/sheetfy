@@ -76,6 +76,23 @@ export const ARMORER_ARMOR_MODEL_OPTIONS_5E = [
     summary: "Foco móvel: Lançador Relampejante, deslocamento aumentado e vantagem em Furtividade da armadura.",
   },
 ];
+export const ARTILLERY_CANNON_MODEL_OPTIONS_5E = [
+  {
+    value: "lanca-chamas",
+    label: "Lança-Chamas",
+    summary: "Cone adjacente de 4,5 m; criaturas fazem salvaguarda de Destreza contra sua CD de magia e sofrem 2d8 de fogo, metade em sucesso.",
+  },
+  {
+    value: "balista-de-forca",
+    label: "Balista de Força",
+    summary: "Ataque à distância com magia a partir do canhão, alcance 36 m; causa 2d8 de força e empurra o alvo 1,5 m para longe do canhão.",
+  },
+  {
+    value: "protetor",
+    label: "Protetor",
+    summary: "O canhão e cada criatura escolhida a até 3 m recebem PV temporários iguais a 1d8 + modificador de Inteligência (mínimo +1).",
+  },
+];
 export const GENIE_PATRON_OPTIONS_5E = [
   { value: "dao", label: "Dao", summary: "Patrono da terra: Ira do Gênio causa concussão e a Dádiva Elemental concede resistência a concussão." },
   { value: "djinni", label: "Djinni", summary: "Patrono do ar: Ira do Gênio causa trovejante e a Dádiva Elemental concede resistência a trovejante." },
@@ -194,6 +211,17 @@ export const FEATURE_CHOICE_DEFINITIONS_5E = {
         help: "Escolha o modelo ativo da Armadura Arcana. O Armeiro pode trocar entre Guardião e Infiltrador ao final de um descanso curto ou longo.",
         required: true,
         options: ARMORER_ARMOR_MODEL_OPTIONS_5E,
+      },
+    ],
+    "artifice-artilheiro": [
+      {
+        id: "arcane-cannon-model",
+        minLevel: 3,
+        featureLabel: "Canhão Arcano",
+        selectionLabel: "Forma do canhão",
+        help: "Escolha a forma do Canhão Arcano: Lança-Chamas, Balista de Força ou Protetor.",
+        required: true,
+        options: ARTILLERY_CANNON_MODEL_OPTIONS_5E,
       },
     ],
     "barbaro-magia-selvagem": [
@@ -732,6 +760,37 @@ export const ARTIFICER_INFUSION_CATALOG = [
   { id: "replicate-belt-of-hill-giant-strength", label: "Replicar Item Mágico: Cinturão de Força do Gigante da Colina", minLevel: 14, targetGroups: ["replicate"], summary: "Cria um cinturão de Força elevada.", description: "Item tardio para personagem que precisa de Força muito alta." },
   { id: "replicate-boots-of-speed", label: "Replicar Item Mágico: Botas de Velocidade", minLevel: 14, targetGroups: ["replicate"], summary: "Cria Botas de Velocidade.", description: "Item de mobilidade e defesa para combates decisivos." },
   { id: "replicate-ring-of-protection", label: "Replicar Item Mágico: Anel de Proteção", minLevel: 14, targetGroups: ["replicate"], summary: "Cria um Anel de Proteção.", description: "Item defensivo tardio para CA e salvaguardas." },
+  { id: "replicate-cap-of-water-breathing", label: "Replicar Item Mágico: Gorro de Respiração Aquática", minLevel: 2, targetGroups: ["replicate"], summary: "Cria Gorro de Respiração Aquática.", description: "Permite respirar embaixo d'água." },
+  { id: "replicate-wand-of-secrets", label: "Replicar Item Mágico: Varinha dos Segredos", minLevel: 2, targetGroups: ["replicate"], summary: "Cria Varinha dos Segredos.", description: "Ajuda a localizar portas e armadilhas secretas próximas." },
+  { id: "replicate-cloak-of-the-manta-ray", label: "Replicar Item Mágico: Manto da Arraia", minLevel: 6, targetGroups: ["replicate"], summary: "Cria Manto da Arraia.", description: "Permite respirar e nadar com velocidade embaixo d'água." },
+  { id: "replicate-eyes-of-charming", label: "Replicar Item Mágico: Olhos do Encantamento", minLevel: 6, targetGroups: ["replicate"], summary: "Cria Olhos do Encantamento.", description: "Concede cargas para conjurar enfeitiçar pessoa." },
+  { id: "replicate-lantern-of-revealing", label: "Replicar Item Mágico: Lanterna da Revelação", minLevel: 6, targetGroups: ["replicate"], summary: "Cria Lanterna da Revelação.", description: "Sua luz revela criaturas e objetos invisíveis." },
+  { id: "replicate-ring-of-water-walking", label: "Replicar Item Mágico: Anel de Caminhar na Água", minLevel: 6, targetGroups: ["replicate"], summary: "Cria Anel de Caminhar na Água.", description: "Permite mover-se sobre superfícies líquidas." },
+  { id: "replicate-boots-of-striding-and-springing", label: "Replicar Item Mágico: Botas de Passos Largos e Saltos", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Botas de Passos Largos e Saltos.", description: "Aumenta o deslocamento e a distância de salto do usuário." },
+  { id: "replicate-boots-of-the-winterlands", label: "Replicar Item Mágico: Botas das Terras Invernais", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Botas das Terras Invernais.", description: "Protegem do frio e facilitam caminhar sobre gelo e neve." },
+  { id: "replicate-bracers-of-archery", label: "Replicar Item Mágico: Braçadeiras do Arqueiro", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Braçadeiras do Arqueiro.", description: "Concedem proficiência com arcos e dano extra com ataques de arco." },
+  { id: "replicate-brooch-of-shielding", label: "Replicar Item Mágico: Broche de Proteção", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Broche de Proteção.", description: "Concede resistência a dano de força e protege contra mísseis mágicos." },
+  { id: "replicate-eyes-of-the-eagle", label: "Replicar Item Mágico: Olhos da Águia", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Olhos da Águia.", description: "Melhora muito a visão a longa distância e a percepção de detalhes." },
+  { id: "replicate-gloves-of-missile-snaring", label: "Replicar Item Mágico: Luvas de Capturar Mísseis", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Luvas de Capturar Mísseis.", description: "Reduz o dano de ataques com armas à distância feitos contra o usuário." },
+  { id: "replicate-gloves-of-swimming-and-climbing", label: "Replicar Item Mágico: Luvas de Nadar e Escalar", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Luvas de Nadar e Escalar.", description: "Concedem deslocamento de escalada e de natação." },
+  { id: "replicate-hat-of-disguise", label: "Replicar Item Mágico: Chapéu do Disfarce", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Chapéu do Disfarce.", description: "Permite alterar a aparência com disfarçar-se." },
+  { id: "replicate-helm-of-telepathy", label: "Replicar Item Mágico: Elmo da Telepatia", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Elmo da Telepatia.", description: "Permite comunicação telepática e conjurar detectar pensamentos." },
+  { id: "replicate-medallion-of-thoughts", label: "Replicar Item Mágico: Medalhão dos Pensamentos", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Medalhão dos Pensamentos.", description: "Concede cargas para conjurar detectar pensamentos." },
+  { id: "replicate-necklace-of-adaptation", label: "Replicar Item Mágico: Colar de Adaptação", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Colar de Adaptação.", description: "Permite respirar em qualquer ambiente e resiste a gases nocivos." },
+  { id: "replicate-periapt-of-wound-closure", label: "Replicar Item Mágico: Periapto de Fechar Ferimentos", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Periapto de Fechar Ferimentos.", description: "Estabiliza automaticamente o usuário moribundo e melhora a recuperação em descanso." },
+  { id: "replicate-pipes-of-the-sewers", label: "Replicar Item Mágico: Flauta dos Esgotos", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Flauta dos Esgotos.", description: "Atrai e comanda enxames de ratos com música." },
+  { id: "replicate-quiver-of-ehlonna", label: "Replicar Item Mágico: Aljava de Ehlonna", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Aljava de Ehlonna.", description: "Armazena muitas armas e munições em compartimentos extradimensionais." },
+  { id: "replicate-ring-of-jumping", label: "Replicar Item Mágico: Anel do Salto", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Anel do Salto.", description: "Permite conjurar salto sobre si mesmo à vontade." },
+  { id: "replicate-ring-of-mind-shielding", label: "Replicar Item Mágico: Anel de Proteção Mental", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Anel de Proteção Mental.", description: "Protege pensamentos e impede que a alma seja detectada ou aprisionada." },
+  { id: "replicate-slippers-of-spider-climbing", label: "Replicar Item Mágico: Sapatilhas de Escalar como Aranha", minLevel: 10, targetGroups: ["replicate"], summary: "Cria Sapatilhas de Escalar como Aranha.", description: "Permitem escalar superfícies e ficar de cabeça para baixo no teto." },
+  { id: "replicate-boots-of-levitation", label: "Replicar Item Mágico: Botas de Levitação", minLevel: 14, targetGroups: ["replicate"], summary: "Cria Botas de Levitação.", description: "Permitem levitar à vontade por meio de uma magia de levitação." },
+  { id: "replicate-bracers-of-defense", label: "Replicar Item Mágico: Braçadeiras de Defesa", minLevel: 14, targetGroups: ["replicate"], summary: "Cria Braçadeiras de Defesa.", description: "Aumentam a CA quando o usuário não veste armadura nem usa escudo." },
+  { id: "replicate-cloak-of-the-bat", label: "Replicar Item Mágico: Manto do Morcego", minLevel: 14, targetGroups: ["replicate"], summary: "Cria Manto do Morcego.", description: "Concede vantagens de furtividade e permite planar ou transformar-se em morcego." },
+  { id: "replicate-dimensional-shackles", label: "Replicar Item Mágico: Grilhões Dimensionais", minLevel: 14, targetGroups: ["replicate"], summary: "Cria Grilhões Dimensionais.", description: "Restringem uma criatura e impedem seu teleporte e viagens planares." },
+  { id: "replicate-gem-of-seeing", label: "Replicar Item Mágico: Gema da Visão", minLevel: 14, targetGroups: ["replicate"], summary: "Cria Gema da Visão.", description: "Concede visão verdadeira limitada por meio de cargas." },
+  { id: "replicate-horn-of-blasting", label: "Replicar Item Mágico: Corneta da Explosão", minLevel: 14, targetGroups: ["replicate"], summary: "Cria Corneta da Explosão.", description: "Libera uma explosão sonora poderosa que causa dano trovejante." },
+  { id: "replicate-ring-of-free-action", label: "Replicar Item Mágico: Anel de Ação Livre", minLevel: 14, targetGroups: ["replicate"], summary: "Cria Anel de Ação Livre.", description: "Impede que terreno difícil e efeitos mágicos restrinjam o movimento do usuário." },
+  { id: "replicate-ring-of-the-ram", label: "Replicar Item Mágico: Anel do Aríete", minLevel: 14, targetGroups: ["replicate"], summary: "Cria Anel do Aríete.", description: "Usa cargas para golpear, empurrar ou arrombar alvos à distância." },
 ];
 export const COMPANION_CHOICE_DEFINITIONS_5E = [
   {

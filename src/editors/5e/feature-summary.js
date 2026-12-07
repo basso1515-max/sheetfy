@@ -284,13 +284,22 @@ export function compactSubclassFeatureSummary(feature, entry = null) {
     case "artifice-artilheiro:canhao explosivo":
       return "Melhora os efeitos do seu Canhão Arcano.";
     case "artifice-artilheiro:fortaleza arcana":
-      return "Seu canhão fica mais resistente e poderoso.";
+    case "artifice-artilheiro:posicao fortificada":
+      return "Concede meia-cobertura perto do canhão e permite operar dois canhões.";
+    case "artifice-ferreiro-batalha:prontidao de batalha":
+      return "Usa Inteligência em ataques e dano com armas mágicas.";
+    case "artifice-ferreiro-batalha:defensor de aco":
+      return "Cria um defensor construto que luta e protege aliados.";
+    case "artifice-ferreiro-batalha:golpe arcano":
+      return "Canaliza energia para causar dano de força ou restaurar PV.";
+    case "artifice-ferreiro-batalha:defensor aprimorado":
+      return "Aprimora Golpe Arcano e reforça o Defensor de Aço.";
     case "artifice-ferreiro-batalha:companheiro de aco":
-      return "Cria um construto aliado que luta ao seu lado.";
+      return "Cria um defensor construto que luta e protege aliados.";
     case "artifice-ferreiro-batalha:defesa reforcada":
-      return "Seu Companheiro de Aço fica mais resistente.";
+      return "Golpe Arcano causa dano de força ou restaura PV; o defensor fica mais resistente.";
     case "artifice-ferreiro-batalha:construto supremo":
-      return "Seu Companheiro de Aço ganha habilidades avançadas.";
+      return "Golpe Arcano fica mais forte e o Defensor de Aço recebe melhorias.";
     case "bruxo-arquifada:presenca feerica":
       return "Pode enfeitiçar ou assustar criaturas ao seu redor.";
     case "bruxo-arquifada:fuga nebulosa":

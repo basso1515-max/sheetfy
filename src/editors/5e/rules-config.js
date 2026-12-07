@@ -222,7 +222,7 @@ export const SPELLCASTING_RULES = {
     multiclassProgression: "half-up",
     slotTable: SLOT_TABLES.artificer,
     cantripsByLevel: [0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4],
-    preparedCount: ({ level, mod }) => Math.max(1, Math.ceil(level / 2) + mod),
+    preparedCount: ({ level, mod }) => Math.max(1, Math.floor(level / 2) + mod),
     selectionLabel: "Magias preparadas",
   },
   bardo: {
