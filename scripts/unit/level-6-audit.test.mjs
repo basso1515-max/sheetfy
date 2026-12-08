@@ -65,6 +65,7 @@ const THIRD_SLOTS_LEVEL_6 = [3];
 const EXPECTED_5E_CLASS_FEATURES_LEVEL_6 = {
   artifice: ["Especialização em Ferramentas"],
   bardo: ["Contra-Encantamento"],
+  clerigo: ["Canalizar Divindade (2/rest)"],
   monge: ["Golpes Potencializados por Ki"],
   paladino: ["Aura de Proteção"],
 };
@@ -246,7 +247,7 @@ test("matriz 5e declara exatamente os recursos de classe e subclasse de nivel 6"
   assertFeatureMatrix(SUBCLASSES_5E, EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_6, "5e nivel 6");
   assert.equal(records(CLASSES_5E).length, 13);
   assert.equal(records(SUBCLASSES_5E).length, 118);
-  assert.equal(countRecordsWithFeatures(CLASSES_5E), 4);
+  assert.equal(countRecordsWithFeatures(CLASSES_5E), 5);
   assert.equal(countRecordsWithFeatures(SUBCLASSES_5E), 77);
 });
 

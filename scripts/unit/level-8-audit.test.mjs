@@ -64,7 +64,7 @@ const EXPECTED_5E_CLASS_FEATURES_LEVEL_8 = {
   barbaro: [],
   bardo: [],
   bruxo: [],
-  clerigo: [],
+  clerigo: ["Destruir Mortos-Vivos (ND 1)"],
   druida: ["Aprimoramento de Forma Selvagem"],
   feiticeiro: [],
   guerreiro: [],
@@ -76,20 +76,20 @@ const EXPECTED_5E_CLASS_FEATURES_LEVEL_8 = {
 };
 
 const EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_8 = {
-  "clerigo-arcano": ["Potência Divina"],
+  "clerigo-arcano": ["Conjuração Potente"],
   "clerigo-enganacao": ["Ataque Divino"],
   "clerigo-forja": ["Ataque Divino"],
   "clerigo-guerra": ["Ataque Divino"],
-  "clerigo-luz": ["Potência Divina"],
+  "clerigo-luz": ["Conjuração Potente"],
   "clerigo-morte": ["Ataque Divino"],
   "clerigo-natureza": ["Ataque Divino"],
   "clerigo-ordem": ["Ataque Divino"],
-  "clerigo-paz": ["Potência Divina"],
+  "clerigo-paz": ["Conjuração Potente"],
   "clerigo-sepultura": ["Conjuração Potente"],
   "clerigo-tempestade": ["Ataque Divino"],
   "clerigo-vida": ["Ataque Divino"],
-  "clerigo-conhecimento": ["Potência Divina"],
-  "clerigo-crepusculo": ["Potência Divina"],
+  "clerigo-conhecimento": ["Conjuração Potente"],
+  "clerigo-crepusculo": ["Ataque Divino"],
 };
 
 const EXPECTED_2024_CLASS_FEATURES_LEVEL_8 = {
@@ -182,7 +182,7 @@ test("matriz 5e: classes e subclasses declaram exatamente os recursos de nivel 8
 
   assert.equal(records(CLASSES_5E).length, 13, "classes 5e auditadas");
   assert.equal(records(SUBCLASSES_5E).length, 118, "subclasses 5e auditadas");
-  assert.equal(countRecordsWithFeatures(CLASSES_5E), 2, "classes 5e com recurso textual no nivel 8");
+  assert.equal(countRecordsWithFeatures(CLASSES_5E), 3, "classes 5e com recurso textual no nivel 8");
   assert.equal(countRecordsWithFeatures(SUBCLASSES_5E), 14, "subclasses 5e com recurso textual no nivel 8");
 });
 

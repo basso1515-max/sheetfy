@@ -18,6 +18,7 @@ import {
   FEATURE_CHOICE_DEFINITIONS_5E,
   FEATURE_CHOICE_METAMAGIC_OPTIONS_5E,
   GENIE_PATRON_OPTIONS_5E,
+  SUBCLASS_GRANTED_SPELL_SOURCE_DEFINITIONS,
   TOTEM_BEAST_ASPECT_OPTIONS_5E,
   TOTEM_SPIRIT_OPTIONS_5E,
   TOTEMIC_ATTUNEMENT_OPTIONS_5E,
@@ -47,6 +48,53 @@ function getDefinition(definitions = [], id) {
 function records(collection) {
   return Array.isArray(collection) ? collection : Object.values(collection || {});
 }
+
+test("Clérigo 5e declara a progressão de Canalizar Divindade e Destruir Mortos-Vivos", () => {
+  const cleric = CLASSES_5E.clerigo;
+  assert.ok(cleric, "Clérigo deve existir no catálogo 5e");
+  assert.deepEqual(
+    [2, 5, 6, 8, 10, 11, 14, 17, 18, 20].filter((level) => cleric.features?.[level]?.length),
+    [2, 5, 6, 8, 10, 11, 14, 17, 18, 20],
+  );
+  assert.equal(cleric.features[2].find((feature) => feature.nome === "Canalizar Divindade")?.detalhes?.[0],
+    "Usos: 1 por descanso (nv 2), 2 (nv 6), 3 (nv 18). Recupera todos os usos em descanso curto ou longo.");
+  assert.equal(cleric.features[2].find((feature) => feature.nome === "Expulsar Mortos-Vivos")?.detalhes?.length, 2);
+  assert.match(cleric.features[10][0].detalhes[0], /por 7 dias/);
+});
+
+test("subclasses de Clérigo trazem Magias de Domínio e os recursos corrigidos", () => {
+  const clericSubclasses = records(SUBCLASSES_5E).filter((subclass) => subclass.classeBase === "clerigo");
+  assert.equal(clericSubclasses.length, 14);
+  clericSubclasses.forEach((subclass) => {
+    assert.ok(
+      subclass.features?.[1]?.some((feature) => feature.nome === "Magias de Domínio"),
+      `${subclass.id} deve identificar suas magias de domínio sempre preparadas`,
+    );
+  });
+
+  const expectedFeatures = {
+    "clerigo-arcano": [2, "Abjuração Arcana"],
+    "clerigo-enganacao": [2, "Invocar Duplicidade"],
+    "clerigo-forja": [2, "Bênção do Artesão"],
+    "clerigo-luz": [17, "Coroa de Luz"],
+    "clerigo-morte": [17, "Ceifador Aprimorado"],
+    "clerigo-natureza": [2, "Encantar Animais e Plantas"],
+    "clerigo-ordem": [17, "Ira da Ordem"],
+    "clerigo-paz": [17, "Vínculo Expansivo"],
+    "clerigo-tempestade": [17, "Nascido da Tempestade"],
+    "clerigo-conhecimento": [17, "Visões do Passado"],
+    "clerigo-crepusculo": [8, "Ataque Divino"],
+  };
+  Object.entries(expectedFeatures).forEach(([id, [level, name]]) => {
+    assert.ok(SUBCLASSES_5E[id]?.features?.[level]?.some((feature) => feature.nome === name), `${id} deve ter ${name} no nível ${level}`);
+  });
+});
+
+test("magias de domínio do Crepúsculo, Morte e Sepultura estão completas", () => {
+  assert.deepEqual(SUBCLASS_GRANTED_SPELL_SOURCE_DEFINITIONS["clerigo-crepusculo"]?.unlocks?.[7], ["aura-da-vida", "santuario-privativo"]);
+  assert.deepEqual(SUBCLASS_GRANTED_SPELL_SOURCE_DEFINITIONS["clerigo-morte"]?.unlocks?.[9], ["barreira-antivida", "nevoa-mortal"]);
+  assert.deepEqual(SUBCLASS_GRANTED_SPELL_SOURCE_DEFINITIONS["clerigo-sepultura"]?.unlocks?.[9], ["barreira-antivida", "ressuscitar-os-mortos"]);
+});
 
 test("datasets de classe cobrem recursos de nivel 20", () => {
   records(CLASSES_5E).forEach((cls) => {

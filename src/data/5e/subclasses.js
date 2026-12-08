@@ -697,17 +697,17 @@ export const SUBCLASSES = {
     descricao: "Une magia divina e arcana.",
     features: {
       1: [
-        { nome: "Magias de Domínio", descricao: "Ganha magias arcanas sempre preparadas." },
+        { nome: "Magias de Domínio", descricao: "Ganha magias de domínio sempre preparadas (não contam no limite de magias preparadas)." },
         { nome: "Iniciado Arcano", descricao: "Aprende truques de mago." }
       ],
       2: [
-        { nome: "Canalizar Divindade", descricao: "Expulsa criaturas extraplanares." }
+        { nome: "Abjuração Arcana", descricao: "Usa Canalizar Divindade para expulsar celestiais, elementais, fadas e infernais a até 9 m: cada um faz uma salvaguarda de Sabedoria ou fica expulso por 1 minuto." }
       ],
       6: [
         { nome: "Quebrar Magia", descricao: "Remove efeitos mágicos." }
       ],
       8: [
-        { nome: "Potência Divina", descricao: "Adiciona dano extra aos ataques." }
+        { nome: "Conjuração Potente", descricao: "Adiciona o modificador de Sabedoria ao dano causado por truques de clérigo." }
       ],
       17: [
         { nome: "Maestria Arcana", descricao: "Aumenta poder de magias arcanas." }
@@ -723,19 +723,20 @@ export const SUBCLASSES = {
     descricao: "Manipula ilusões e mentiras.",
     features: {
       1: [
+        { nome: "Magias de Domínio", descricao: "Ganha magias de domínio sempre preparadas (não contam no limite de magias preparadas)." },
         { nome: "Bênção Trapaceira", descricao: "Concede vantagem em furtividade." }
       ],
       2: [
-        { nome: "Duplicidade", descricao: "Cria duplicata ilusória." }
+        { nome: "Invocar Duplicidade", descricao: "Cria uma duplicata ilusória de você a até 9 m (concentração, até 1 minuto); pode conjurar magias como se estivesse no espaço da duplicata e movê-la 9 m com uma ação bônus." }
       ],
       6: [
         { nome: "Manto de Sombras", descricao: "Usa Canalizar Divindade como ação para ficar invisível até o fim do próximo turno ou até atacar ou conjurar uma magia." }
       ],
       8: [
-        { nome: "Ataque Divino", descricao: "Causa dano adicional." }
+        { nome: "Ataque Divino", descricao: "Uma vez por turno, quando acerta um ataque com arma, pode causar 1d8 de dano extra do mesmo tipo da arma (2d8 no nv 14)." }
       ],
       17: [
-        { nome: "Duplicidade Perfeita", descricao: "Cria múltiplas ilusões." }
+        { nome: "Duplicidade Aprimorada", descricao: "Pode criar até quatro duplicatas de uma vez ao usar Invocar Duplicidade." }
       ]
     }
   },
@@ -748,19 +749,21 @@ export const SUBCLASSES = {
     descricao: "Deuses da criação e metalurgia.",
     features: {
       1: [
+        { nome: "Magias de Domínio", descricao: "Ganha magias de domínio sempre preparadas (não contam no limite de magias preparadas)." },
+        { nome: "Proficiência com Armadura Pesada", descricao: "Ganha proficiência com armadura pesada e com ferramentas de ferreiro." },
         { nome: "Bênção da Forja", descricao: "Encanta armas ou armaduras." }
       ],
       2: [
-        { nome: "Arma Sagrada", descricao: "Cria arma mágica temporária." }
+        { nome: "Bênção do Artesão", descricao: "Com um ritual de 1 hora e Canalizar Divindade, cria um item não mágico que inclua metal, de valor até 100 PO. Só pode usar de novo após descanso longo." }
       ],
       6: [
-        { nome: "Alma da Forja", descricao: "Ganha resistência a fogo." }
+        { nome: "Alma da Forja", descricao: "Ganha resistência a dano de fogo. Enquanto estiver usando armadura pesada, ganha +1 na CA." }
       ],
       8: [
-        { nome: "Ataque Divino", descricao: "Dano adicional em combate." }
+        { nome: "Ataque Divino", descricao: "Uma vez por turno, quando acerta um ataque com arma, pode causar 1d8 de dano extra do mesmo tipo da arma (2d8 no nv 14)." }
       ],
       17: [
-        { nome: "Corpo de Ferro", descricao: "Grande resistência física." }
+        { nome: "Santo da Forja e do Fogo", descricao: "Ganha imunidade a dano de fogo. Enquanto estiver usando armadura pesada, tem resistência a dano contundente, cortante e perfurante de ataques não mágicos." }
       ]
     }
   },
@@ -773,6 +776,8 @@ export const SUBCLASSES = {
     descricao: "Focado no combate divino.",
     features: {
       1: [
+        { nome: "Magias de Domínio", descricao: "Ganha magias de domínio sempre preparadas (não contam no limite de magias preparadas)." },
+        { nome: "Proficiências Marciais", descricao: "Ganha proficiência com armas marciais e com armadura pesada." },
         { nome: "Sacerdote da Guerra", descricao: "Ataque bônus adicional." }
       ],
       2: [
@@ -782,7 +787,7 @@ export const SUBCLASSES = {
         { nome: "Bênção do Deus da Guerra", descricao: "Usa a reação e Canalizar Divindade para conceder +10 ao ataque de uma criatura a até 9 metros." }
       ],
       8: [
-        { nome: "Ataque Divino", descricao: "Dano extra." }
+        { nome: "Ataque Divino", descricao: "Uma vez por turno, quando acerta um ataque com arma, pode causar 1d8 de dano extra do mesmo tipo da arma (2d8 no nv 14)." }
       ],
       17: [
         { nome: "Avatar da Batalha", descricao: "Resistência a dano físico." }
@@ -798,19 +803,20 @@ export const SUBCLASSES = {
     descricao: "Canaliza luz e fogo sagrado.",
     features: {
       1: [
-        { nome: "Luz Radiante", descricao: "Cega inimigos próximos." }
+        { nome: "Magias de Domínio", descricao: "Ganha magias de domínio sempre preparadas (não contam no limite de magias preparadas)." },
+        { nome: "Labareda Protetora", descricao: "Quando uma criatura a até 9 m que você possa ver ataca você ou um aliado, pode usar sua reação para impor desvantagem na jogada de ataque. O domínio também concede o truque Luz (já concedido nas magias de domínio)." }
       ],
       2: [
-        { nome: "Explosão Solar", descricao: "Dano radiante em área." }
+        { nome: "Radiância da Aurora", descricao: "Usa Canalizar Divindade para dissipar escuridão mágica a até 9 m; cada criatura hostil a até 9 m sofre 2d10 + nível de Clérigo de dano radiante (salvaguarda de Constituição reduz à metade)." }
       ],
       6: [
         { nome: "Labareda Protetora Aprimorada", descricao: "Pode usar Labareda Protetora quando uma criatura a até 9 metros ataca outra criatura que não seja você." }
       ],
       8: [
-        { nome: "Potência Divina", descricao: "Aumenta dano mágico." }
+        { nome: "Conjuração Potente", descricao: "Adiciona o modificador de Sabedoria ao dano causado por truques de clérigo." }
       ],
       17: [
-        { nome: "Aura Solar", descricao: "Dano contínuo em inimigos." }
+        { nome: "Coroa de Luz", descricao: "Emite luz plena a até 18 m; inimigos a até 18 m têm desvantagem em salvaguardas contra suas magias que causem dano de fogo ou radiante." }
       ]
     }
   },
@@ -823,6 +829,8 @@ export const SUBCLASSES = {
     descricao: "Manipula energia necrótica.",
     features: {
       1: [
+        { nome: "Magias de Domínio", descricao: "Ganha magias de domínio sempre preparadas (não contam no limite de magias preparadas)." },
+        { nome: "Proficiência Marcial", descricao: "Ganha proficiência com armas marciais." },
         { nome: "Ceifador", descricao: "Melhora magias de necromancia." }
       ],
       2: [
@@ -832,10 +840,10 @@ export const SUBCLASSES = {
         { nome: "Destruição Inevitável", descricao: "Dano necrótico causado por suas magias de clérigo e por Canalizar Divindade ignora resistência a dano necrótico." }
       ],
       8: [
-        { nome: "Ataque Divino", descricao: "Dano extra." }
+        { nome: "Ataque Divino", descricao: "Uma vez por turno, quando acerta um ataque com arma, pode causar 1d8 de dano extra do mesmo tipo da arma (2d8 no nv 14)." }
       ],
       17: [
-        { nome: "Mestre da Morte", descricao: "Resiste a dano necrótico." }
+        { nome: "Ceifador Aprimorado", descricao: "Quando conjura um truque de necromancia que tenha como alvo apenas uma criatura, o truque pode ter como alvo duas criaturas dentro do alcance e a até 1,5 m uma da outra." }
       ]
     }
   },
@@ -848,16 +856,18 @@ export const SUBCLASSES = {
     descricao: "Protetor do mundo natural.",
     features: {
       1: [
-        { nome: "Acólito da Natureza", descricao: "Ganha truque druídico." }
+        { nome: "Magias de Domínio", descricao: "Ganha magias de domínio sempre preparadas (não contam no limite de magias preparadas)." },
+        { nome: "Proficiência com Armadura Pesada", descricao: "Ganha proficiência com armadura pesada." },
+        { nome: "Acólito da Natureza", descricao: "Ganha proficiência em uma perícia à escolha entre Adestrar Animais, Natureza e Sobrevivência e aprende um truque da lista de druida." }
       ],
       2: [
-        { nome: "Encantar Animais", descricao: "Afeta criaturas naturais." }
+        { nome: "Encantar Animais e Plantas", descricao: "Usa Canalizar Divindade para encantar animais e plantas a até 9 m por 1 minuto (salvaguarda de Sabedoria)." }
       ],
       6: [
         { nome: "Amortecer Elementos", descricao: "Usa a reação para conceder a você ou criatura próxima resistência a dano ácido, frio, fogo, elétrico ou trovejante de uma ocorrência." }
       ],
       8: [
-        { nome: "Ataque Divino", descricao: "Dano adicional." }
+        { nome: "Ataque Divino", descricao: "Uma vez por turno, quando acerta um ataque com arma, pode causar 1d8 de dano extra do mesmo tipo da arma (2d8 no nv 14)." }
       ],
       17: [
         { nome: "Mestre da Natureza", descricao: "Controla criaturas naturais." }
@@ -873,19 +883,21 @@ export const SUBCLASSES = {
     descricao: "Impõe ordem e disciplina.",
     features: {
       1: [
+        { nome: "Magias de Domínio", descricao: "Ganha magias de domínio sempre preparadas (não contam no limite de magias preparadas)." },
+        { nome: "Proficiências de Ordem", descricao: "Ganha proficiência com armadura pesada e com Intimidação ou Persuasão (à escolha)." },
         { nome: "Voz da Autoridade", descricao: "Aliados atacam ao receber magia." }
       ],
       2: [
-        { nome: "Exigir Obediência", descricao: "Encanta inimigos." }
+        { nome: "Exigência da Ordem", descricao: "Usa Canalizar Divindade: cada criatura à escolha a até 9 m faz uma salvaguarda de Sabedoria ou fica enfeitiçada por você até o fim do seu próximo turno (ou até sofrer dano); pode fazer a criatura soltar o que estiver segurando." }
       ],
       6: [
         { nome: "Corporificação da Lei", descricao: "Ao conjurar com espaço uma magia de Encantamento de ação, pode conjurá-la como ação bônus; usa um número de vezes igual ao modificador de Sabedoria por descanso longo." }
       ],
       8: [
-        { nome: "Ataque Divino", descricao: "Dano extra." }
+        { nome: "Ataque Divino", descricao: "Uma vez por turno, quando acerta um ataque com arma, pode causar 1d8 de dano extra do mesmo tipo da arma (2d8 no nv 14)." }
       ],
       17: [
-        { nome: "Ordem Suprema", descricao: "Controla múltiplos inimigos." }
+        { nome: "Ira da Ordem", descricao: "Quando causa dano com um ataque ou magia, pode usar a reação para causar dano psíquico extra igual ao modificador de Sabedoria e dar vantagem no próximo ataque contra a criatura até o fim do seu próximo turno." }
       ]
     }
   },
@@ -898,19 +910,20 @@ export const SUBCLASSES = {
     descricao: "Promove união e harmonia.",
     features: {
       1: [
-        { nome: "Vínculo Emocional", descricao: "Aliados compartilham bônus." }
+        { nome: "Magias de Domínio", descricao: "Ganha magias de domínio sempre preparadas (não contam no limite de magias preparadas)." },
+        { nome: "Vínculo Encorajador", descricao: "Pode unir até 10 criaturas voluntárias a até 9 m por 10 minutos: cada uma soma 1d4 a jogadas de ataque, testes de atributo e salvaguardas. Usos iguais ao bônus de proficiência por descanso longo." }
       ],
       2: [
-        { nome: "Canalizar Paz", descricao: "Move aliados e cura." }
+        { nome: "Bálsamo da Paz", descricao: "Usa Canalizar Divindade para se mover até seu deslocamento sem provocar ataques de oportunidade; cada criatura à escolha a até 9 m que você possa ver recupera 2d6 + mod. SAB em PV." }
       ],
       6: [
         { nome: "Vínculo Protetor", descricao: "Divide dano entre aliados." }
       ],
       8: [
-        { nome: "Potência Divina", descricao: "Aumenta dano." }
+        { nome: "Conjuração Potente", descricao: "Adiciona o modificador de Sabedoria ao dano causado por truques de clérigo." }
       ],
       17: [
-        { nome: "Unidade Suprema", descricao: "Grande proteção em grupo." }
+        { nome: "Vínculo Expansivo", descricao: "O Vínculo Encorajador passa a alcançar criaturas a até 18 m de você e a durar 1 hora; criaturas unidas também podem usar a reação para teleportar até 9 m para perto de um aliado unido quando ele sofrer dano." }
       ]
     }
   },
@@ -924,7 +937,8 @@ export const SUBCLASSES = {
     features: {
       1: [
         { nome: "Círculo da Mortalidade", descricao: "Suas curas funcionam melhor em alvos à beira da morte e você aprende um truque de necromancia." },
-        { nome: "Olhos da Sepultura", descricao: "Detecta mortos-vivos próximos mesmo quando estão ocultos." }
+        { nome: "Olhos da Sepultura", descricao: "Detecta mortos-vivos próximos mesmo quando estão ocultos." },
+        { nome: "Magias de Domínio", descricao: "Ganha magias de domínio sempre preparadas (não contam no limite de magias preparadas)." }
       ],
       2: [
         { nome: "Caminho para a Sepultura", descricao: "Usa Canalizar Divindade para tornar um alvo extremamente vulnerável ao próximo ataque." }
@@ -933,7 +947,7 @@ export const SUBCLASSES = {
         { nome: "Sentinela à Porta da Morte", descricao: "Cancela acertos críticos contra criaturas próximas." }
       ],
       8: [
-        { nome: "Conjuração Potente", descricao: "Adiciona Sabedoria ao dano de truques de clérigo." }
+        { nome: "Conjuração Potente", descricao: "Adiciona o modificador de Sabedoria ao dano causado por truques de clérigo." }
       ],
       17: [
         { nome: "Guardião das Almas", descricao: "Quando inimigos morrem perto de você, pode converter a passagem deles em cura para aliados." }
@@ -949,19 +963,21 @@ export const SUBCLASSES = {
     descricao: "Controla trovões e relâmpagos.",
     features: {
       1: [
+        { nome: "Magias de Domínio", descricao: "Ganha magias de domínio sempre preparadas (não contam no limite de magias preparadas)." },
+        { nome: "Proficiências Marciais", descricao: "Ganha proficiência com armas marciais e com armadura pesada." },
         { nome: "Ira da Tempestade", descricao: "Reflete dano ao ser atingido." }
       ],
       2: [
-        { nome: "Fúria da Tempestade", descricao: "Maximiza dano elétrico." }
+        { nome: "Ira Destrutiva", descricao: "Quando rola dano elétrico ou trovejante, pode usar Canalizar Divindade para causar o dano máximo em vez de rolar." }
       ],
       6: [
         { nome: "Golpe Trovejante", descricao: "Empurra inimigos." }
       ],
       8: [
-        { nome: "Ataque Divino", descricao: "Dano adicional." }
+        { nome: "Ataque Divino", descricao: "Uma vez por turno, quando acerta um ataque com arma, pode causar 1d8 de dano extra do mesmo tipo da arma (2d8 no nv 14)." }
       ],
       17: [
-        { nome: "Tempestade Viva", descricao: "Ganha voo e controle climático." }
+        { nome: "Nascido da Tempestade", descricao: "Ganha deslocamento de voo igual ao de caminhada quando não estiver no subsolo ou em ambiente fechado." }
       ]
     }
   },
@@ -974,6 +990,8 @@ export const SUBCLASSES = {
     descricao: "Especialista em cura.",
     features: {
       1: [
+        { nome: "Magias de Domínio", descricao: "Ganha magias de domínio sempre preparadas (não contam no limite de magias preparadas)." },
+        { nome: "Proficiência com Armadura Pesada", descricao: "Ganha proficiência com armadura pesada." },
         { nome: "Discípulo da Vida", descricao: "Melhora cura." }
       ],
       2: [
@@ -983,7 +1001,7 @@ export const SUBCLASSES = {
         { nome: "Cura Abençoada", descricao: "Cura adicional em si." }
       ],
       8: [
-        { nome: "Ataque Divino", descricao: "Dano extra." }
+        { nome: "Ataque Divino", descricao: "Uma vez por turno, quando acerta um ataque com arma, pode causar 1d8 de dano extra do mesmo tipo da arma (2d8 no nv 14)." }
       ],
       17: [
         { nome: "Cura Suprema", descricao: "Maximiza cura." }
@@ -999,7 +1017,8 @@ export const SUBCLASSES = {
     descricao: "Busca saber e segredos.",
     features: {
       1: [
-        { nome: "Conhecimento Bônus", descricao: "Ganha perícias e idiomas." }
+        { nome: "Magias de Domínio", descricao: "Ganha magias de domínio sempre preparadas (não contam no limite de magias preparadas)." },
+        { nome: "Bênçãos do Conhecimento", descricao: "Aprende 2 idiomas à escolha e ganha proficiência em 2 perícias à escolha entre Arcanismo, História, Natureza e Religião; o bônus de proficiência é dobrado nessas 2 perícias." }
       ],
       2: [
         { nome: "Conhecimento das Eras", descricao: "Usa Canalizar Divindade para ganhar por 10 minutos proficiência em uma perícia ou ferramenta." }
@@ -1008,10 +1027,10 @@ export const SUBCLASSES = {
         { nome: "Ler Pensamentos", descricao: "Usa Canalizar Divindade para ler os pensamentos superficiais de uma criatura e pode encerrar o efeito conjurando Sugestão sem gastar espaço." }
       ],
       8: [
-        { nome: "Potência Divina", descricao: "Dano extra." }
+        { nome: "Conjuração Potente", descricao: "Adiciona o modificador de Sabedoria ao dano causado por truques de clérigo." }
       ],
       17: [
-        { nome: "Conhecimento Supremo", descricao: "Domina qualquer perícia." }
+        { nome: "Visões do Passado", descricao: "Pode gastar 1 minuto em oração para receber visões sobre uma pessoa, lugar ou objeto." }
       ]
     }
   },
@@ -1024,7 +1043,10 @@ export const SUBCLASSES = {
     descricao: "Protege na escuridão e transição.",
     features: {
       1: [
-        { nome: "Visão Noturna", descricao: "Ganha visão no escuro ampliada." }
+        { nome: "Magias de Domínio", descricao: "Ganha magias de domínio sempre preparadas (não contam no limite de magias preparadas)." },
+        { nome: "Proficiências Marciais", descricao: "Ganha proficiência com armas marciais e com armadura pesada." },
+        { nome: "Olhos da Noite", descricao: "Ganha visão no escuro de 90 m (se já tiver, aumenta em 90 m). Com uma ação, pode compartilhar a visão no escuro com criaturas voluntárias em número igual ao mod. SAB (mín. 1) a até 3 m, por 1 hora." },
+        { nome: "Bênção Vigilante", descricao: "Você ganha vantagem em testes de iniciativa." }
       ],
       2: [
         { nome: "Santuário do Crepúsculo", descricao: "Cria aura protetora." }
@@ -1033,10 +1055,10 @@ export const SUBCLASSES = {
         { nome: "Passos da Noite", descricao: "Em penumbra ou escuridão, usa uma ação bônus para receber deslocamento de voo igual ao de caminhada por 1 minuto; usa um número de vezes igual ao bônus de proficiência por descanso longo." }
       ],
       8: [
-        { nome: "Potência Divina", descricao: "Dano adicional." }
+        { nome: "Ataque Divino", descricao: "Uma vez por turno, quando acerta um ataque com arma, pode causar 1d8 de dano extra do mesmo tipo da arma (2d8 no nv 14)." }
       ],
       17: [
-        { nome: "Escudo do Crepúsculo", descricao: "Proteção constante em área." }
+        { nome: "Manto do Crepúsculo", descricao: "Você e seus aliados a até 9 m ganham meia cobertura; a área é levemente obscurecida para inimigos." }
       ]
     }
   },

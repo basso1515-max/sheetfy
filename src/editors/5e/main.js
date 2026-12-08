@@ -2301,6 +2301,16 @@ function hydrateRaceCatalog(catalog = {}) {
             choiceSources.push(buildSkillChoiceSource(`Subclasse ${entry.subclassData.nome}`, 2, ["arcanismo", "historia", "natureza", "religiao"], "subclasse"));
           }
           break;
+        case "clerigo-natureza":
+          if (entry.level >= 1) {
+            choiceSources.push(buildSkillChoiceSource(`Subclasse ${entry.subclassData.nome}: Acólito da Natureza`, 1, ["adestrarAnimais", "natureza", "sobrevivencia"], "subclasse"));
+          }
+          break;
+        case "clerigo-ordem":
+          if (entry.level >= 1) {
+            choiceSources.push(buildSkillChoiceSource(`Subclasse ${entry.subclassData.nome}: Proficiências de Ordem`, 1, ["intimidacao", "persuasao"], "subclasse"));
+          }
+          break;
         case "guerreiro-arqueiro-arcano":
           if (entry.level >= 3) {
             choiceSources.push(buildSkillChoiceSource(`Subclasse ${entry.subclassData.nome}`, 1, ["arcanismo", "natureza"], "subclasse"));
@@ -11801,6 +11811,9 @@ function hydrateRaceCatalog(catalog = {}) {
       if (!subclassId) return;
 
       switch (subclassId) {
+        case "clerigo-forja":
+          if (entry.level >= 1) labels.push("ferramentas de ferreiro");
+          break;
         case "artifice-alquimista":
           if (entry.level >= 3) labels.push("suprimentos de alquimista");
           break;
@@ -12960,12 +12973,18 @@ function hydrateRaceCatalog(catalog = {}) {
     const rageDamageBonus = weapon.tipo === "corpo-a-corpo" && abilityKey === "for"
       ? Math.max(0, Number(attackOptions.rageDamageBonus) || 0)
       : 0;
+    const divineStrikeDamageDice = Math.max(0, Number(attackOptions.divineStrikeDamageDice) || 0);
     const damageLabel = formatWeaponDamage(weapon, abilityMod);
+    const damageNotes = [];
+    if (rageDamageBonus) damageNotes.push(`dano +${rageDamageBonus} em Fúria`);
+    if (divineStrikeDamageDice) {
+      damageNotes.push(`Ataque Divino +${divineStrikeDamageDice}d8 do mesmo tipo da arma (1 vez por turno)`);
+    }
 
     return {
       nome: weapon.nome || labelFromSlug(weapon.id || weapon.datasetKey),
       bonusAtaque: fmtSigned(attackBonus),
-      danoTipo: rageDamageBonus ? `${damageLabel}; dano +${rageDamageBonus} em Fúria` : damageLabel,
+      danoTipo: damageNotes.length ? `${damageLabel}; ${damageNotes.join("; ")}` : damageLabel,
       weapon,
     };
   }
@@ -13036,7 +13055,7 @@ function hydrateRaceCatalog(catalog = {}) {
     return Math.max(...baseOptions) + shieldBonus + defenseBonus;
   }
 
-  function buildSpellcastingCombatSummary(spellPageData, spellContext) {
+  function buildSpellcastingCombatSummary(spellPageData, spellContext, featureNotes = []) {
     if (!spellContext?.sources?.length) return [];
 
     const lines = [];
@@ -13071,10 +13090,12 @@ function hydrateRaceCatalog(catalog = {}) {
       lines.push(`Truques: ${spellPageData.truques.join(", ")}`);
     }
 
+    lines.push(...(Array.isArray(featureNotes) ? featureNotes.filter(Boolean) : []));
+
     return lines;
   }
 
-  function buildAttackAndSpellSummary(attackLines, spellPageData, spellContext, unit) {
+  function buildAttackAndSpellSummary(attackLines, spellPageData, spellContext, unit, featureNotes = []) {
     const lines = [];
 
     (attackLines || []).forEach((attack) => {
@@ -13084,7 +13105,7 @@ function hydrateRaceCatalog(catalog = {}) {
       }
     });
 
-    lines.push(...buildSpellcastingCombatSummary(spellPageData, spellContext));
+    lines.push(...buildSpellcastingCombatSummary(spellPageData, spellContext, featureNotes));
 
     if (!lines.length) {
       return (attackLines || [])
@@ -13107,6 +13128,47 @@ function hydrateRaceCatalog(catalog = {}) {
       .filter((entry) => entry?.classId === "barbaro")
       .map((entry) => Number(entry.level || 0)));
     const rageDamageBonus = barbarianLevel >= 16 ? 4 : barbarianLevel >= 9 ? 3 : barbarianLevel >= 1 ? 2 : 0;
+    const divineStrikeSubclasses = [
+      "clerigo-enganacao",
+      "clerigo-forja",
+      "clerigo-guerra",
+      "clerigo-morte",
+      "clerigo-natureza",
+      "clerigo-ordem",
+      "clerigo-tempestade",
+      "clerigo-vida",
+      "clerigo-crepusculo",
+    ];
+    const potentSpellcastingSubclasses = [
+      "clerigo-arcano",
+      "clerigo-conhecimento",
+      "clerigo-luz",
+      "clerigo-paz",
+      "clerigo-sepultura",
+    ];
+    const clericEntries = (resolvedClassEntries || []).filter((entry) => entry?.classId === "clerigo");
+    const divineStrikeDamageDice = clericEntries.reduce((highest, entry) => {
+      if (!divineStrikeSubclasses.includes(entry?.subclassData?.id) || Number(entry.level || 0) < 8) return highest;
+      return Math.max(highest, Number(entry.level || 0) >= 14 ? 2 : 1);
+    }, 0);
+    const hasPotentSpellcasting = clericEntries.some((entry) =>
+      potentSpellcastingSubclasses.includes(entry?.subclassData?.id) && Number(entry.level || 0) >= 8
+    );
+    const spellSourceMap = new Map((spellContext?.sources || []).map((source) => [source.sourceKey, source]));
+    const clericCantrips = hasPotentSpellcasting
+      ? dedupeStringList(collectSelectedSpellEntries(state?.selectedSpellsBySource, spellSourceMap)
+        .filter(({ sourceKey, spell }) => {
+          const source = spellSourceMap.get(sourceKey);
+          return Number(spell?.nivel || 0) === 0
+            && source?.entry?.classId === "clerigo"
+            && source?.slotPool === "standard"
+            && source?.config?.sourceClassId === "clerigo";
+        })
+        .map(({ spell }) => spell?.nome || ""))
+      : [];
+    const featureNotes = clericCantrips.length
+      ? [`Conjuração Potente: adicione ${fmtSigned(mods.sab || 0)} ao dano dos truques de clérigo selecionados (${formatList(clericCantrips)}).`]
+      : [];
     const infusionState = state?.artificerInfusionState || collectArtificerInfusionSelectionState(resolvedClassEntries);
     const lines = (equipmentLoadout.weapons || [])
       .map((weapon) => buildWeaponAttackEntry(
@@ -13119,13 +13181,14 @@ function hydrateRaceCatalog(catalog = {}) {
           battleSmith,
           isMagical: isWeaponMagicalFromActiveArtificerInfusion(weapon, infusionState),
           rageDamageBonus,
+          divineStrikeDamageDice,
         }
       ))
       .filter(Boolean)
       .slice(0, 3);
 
     return {
-      resumo: buildAttackAndSpellSummary(lines, spellPageData, spellContext, state.units?.distance),
+      resumo: buildAttackAndSpellSummary(lines, spellPageData, spellContext, state.units?.distance, featureNotes),
       linhas: lines,
     };
   }
@@ -14109,14 +14172,15 @@ function getSelectedSubclassData() {
 
     Object.entries(normalized).forEach(([sourceKey, selection]) => {
       if (sourceMap.size && !sourceMap.has(sourceKey)) return;
-      const sourceLabel = sourceMap.get(sourceKey)?.classLabel || labelFromSlug(sourceKey);
+      const source = sourceMap.get(sourceKey);
+      const sourceLabel = source?.classLabel || labelFromSlug(sourceKey);
       (selection.cantrips || []).forEach((id) => {
         const spell = SPELL_BY_ID.get(id);
-        if (spell) entries.push({ sourceKey, sourceLabel, spell });
+        if (spell) entries.push({ sourceKey, sourceLabel, spell, isDomainSpell: isAlwaysPreparedDomainSpell(source, spell, sourceMap) });
       });
       (selection.spells || []).forEach((id) => {
         const spell = SPELL_BY_ID.get(id);
-        if (spell) entries.push({ sourceKey, sourceLabel, spell });
+        if (spell) entries.push({ sourceKey, sourceLabel, spell, isDomainSpell: isAlwaysPreparedDomainSpell(source, spell, sourceMap) });
       });
     });
 
@@ -14125,6 +14189,15 @@ function getSelectedSubclassData() {
       || a.spell.nome.localeCompare(b.spell.nome, "pt-BR")
       || a.sourceLabel.localeCompare(b.sourceLabel, "pt-BR")
     );
+  }
+
+  function isAlwaysPreparedDomainSpell(source, spell, sourceMap = new Map()) {
+    const isDomainGrant = (candidate) => candidate?.entry?.classId === "clerigo"
+      && normalizePt(candidate?.detailLabel || "").includes("magias de dominio")
+      && Array.isArray(candidate?.grantedSpellIds)
+      && candidate.grantedSpellIds.includes(spell?.id);
+
+    return isDomainGrant(source) || Array.from(sourceMap.values()).some(isDomainGrant);
   }
 
   function getSpellcastingDisplaySources(context, selectedEntries = []) {
@@ -15107,6 +15180,9 @@ function buildSpellChecklistItemMarkup(spell, source, kind, sourceMap = new Map(
   const restrictionNote = spell.restriction?.category === "flex"
     ? `<span class="spell-source-badge">Escolha livre</span>`
     : "";
+  const domainSpellNote = isAlwaysPreparedDomainSpell(source, spell, sourceMap)
+    ? `<span class="spell-source-badge">Magia de Domínio • Sempre preparada</span>`
+    : "";
   const selectedHere = isSpellSelected(source.sourceKey, spell.id, kind);
   const sourceKeysForDuplicateCheck = duplicateSourceKeys.length
     ? duplicateSourceKeys
@@ -15144,6 +15220,7 @@ function buildSpellChecklistItemMarkup(spell, source, kind, sourceMap = new Map(
           <strong>${escapeHtml(spell.nome)}</strong>
           <small>${escapeHtml(schoolLabelFromKey(spell.normalizedSchool))} • ${escapeHtml(SPELL_LEVEL_LABELS[spell.nivel] || `${spell.nivel}º círculo`)}</small>
           ${restrictionNote}
+          ${domainSpellNote}
           ${duplicateNote}
         </span>
       </label>
@@ -15430,7 +15507,7 @@ function buildSpellChecklistMarkup(spells, source, sourceMap = new Map(), duplic
                 ? entries
                   .slice()
                   .sort((a, b) => a.spell.nome.localeCompare(b.spell.nome, "pt-BR"))
-                  .map(({ spell, sourceLabel }) => `
+                  .map(({ spell, sourceLabel, isDomainSpell }) => `
                     <div
                       class="magic-level-spell"
                       data-spell-id="${escapeHtml(spell.id)}"
@@ -15438,6 +15515,7 @@ function buildSpellChecklistMarkup(spells, source, sourceMap = new Map(), duplic
                     >
                       <strong>${escapeHtml(spell.nome)}</strong>
                       <span>${escapeHtml(sourceLabel)}</span>
+                      ${isDomainSpell ? `<span class="spell-source-badge">Magia de Domínio • Sempre preparada</span>` : ""}
                     </div>
                   `).join("")
                 : `<p class="magic-level-empty">${escapeHtml(level === 0 ? "Nenhum truque selecionado ainda." : "Nenhuma magia selecionada neste círculo.")}</p>`}
@@ -15463,13 +15541,13 @@ function buildSpellChecklistMarkup(spells, source, sourceMap = new Map(), duplic
           <span class="spellbook-level-count">${escapeHtml(`${entries.length} ${entries.length === 1 ? "seleção" : "seleções"}`)}</span>
         </h4>
         <div class="spellbook-list">
-          ${entries.map(({ spell, sourceLabel }) => `
+          ${entries.map(({ spell, sourceLabel, isDomainSpell }) => `
             <article
               class="spellbook-entry"
               data-spell-id="${escapeHtml(spell.id)}"
               data-source-label="${escapeHtml(sourceLabel)}"
             >
-              <strong>${escapeHtml(spell.nome)}<span class="spell-source-badge">${escapeHtml(sourceLabel)}</span></strong>
+              <strong>${escapeHtml(spell.nome)}<span class="spell-source-badge">${escapeHtml(sourceLabel)}</span>${isDomainSpell ? `<span class="spell-source-badge">Magia de Domínio • Sempre preparada</span>` : ""}</strong>
               <div class="spellbook-meta">${escapeHtml(schoolLabelFromKey(spell.normalizedSchool))} • ${escapeHtml(spell.tempoConjuracao || "-")} • ${escapeHtml(spell.duracao || "-")}</div>
               <div class="spellbook-entry-body">${escapeHtml(spell.resumo || spell.descricao || "-")}</div>
             </article>

@@ -2018,7 +2018,7 @@ export const SUBCLASS_GRANTED_SPELL_SOURCE_DEFINITIONS = {
       1: ["fogo-feerico", "sono"],
       3: ["raio-de-lua", "ver-invisibilidade"],
       5: ["aura-da-vitalidade", "pequena-cabana"],
-      7: ["aura-da-vida", "invisibilidade-maior"],
+      7: ["aura-da-vida", "santuario-privativo"],
       9: ["circulo-de-poder", "enganar"],
     },
   },
@@ -2079,7 +2079,7 @@ export const SUBCLASS_GRANTED_SPELL_SOURCE_DEFINITIONS = {
       3: ["cegueira-surdez", "raio-do-enfraquecimento"],
       5: ["animar-mortos", "toque-vampirico"],
       7: ["praga", "protecao-contra-morte"],
-      9: ["nevoa-mortal"],
+      9: ["barreira-antivida", "nevoa-mortal"],
     },
   },
   "clerigo-natureza": {
@@ -2127,7 +2127,7 @@ export const SUBCLASS_GRANTED_SPELL_SOURCE_DEFINITIONS = {
       3: ["descanso-tranquilo", "raio-do-enfraquecimento"],
       5: ["revificar", "toque-vampirico"],
       7: ["praga", "protecao-contra-morte"],
-      9: ["ressuscitar-os-mortos"],
+      9: ["barreira-antivida", "ressuscitar-os-mortos"],
     },
   },
   "clerigo-tempestade": {

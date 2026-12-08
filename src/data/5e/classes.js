@@ -545,19 +545,33 @@ export const CLASSES = {
           nome: "Canalizar Divindade",
           descricao: "Canaliza poder divino para ativar efeitos do domínio.",
           detalhes: [
-            "Usos: aumentam com o nível.",
-            "Também pode usar Expulsar Mortos-Vivos.",
+            "Usos: 1 por descanso (nv 2), 2 (nv 6), 3 (nv 18). Recupera todos os usos em descanso curto ou longo.",
+            "Também pode usar Expulsar Mortos-Vivos (ver item 2).",
             "Os efeitos dependem do domínio escolhido."
+          ]
+        },
+        {
+          nome: "Expulsar Mortos-Vivos",
+          descricao: "Usa Canalizar Divindade para expulsar mortos-vivos.",
+          detalhes: [
+            "Cada morto-vivo a até 9 m que possa ver ou ouvir você faz uma salvaguarda de Sabedoria contra sua CD de magia; se falhar, fica expulso por 1 minuto ou até sofrer dano.",
+            "Criatura expulsa deve gastar os turnos tentando se afastar de você e não pode usar reações."
           ]
         }
       ],
       5: [feature("Destruir Mortos-Vivos (ND 1/2)", "Destrói mortos-vivos de ND 1/2 ou menor que falham contra Expulsar Mortos-Vivos.")],
+      6: [feature("Canalizar Divindade (2/rest)", "Pode usar Canalizar Divindade 2 vezes entre descansos.")],
+      8: [feature("Destruir Mortos-Vivos (ND 1)", "Destrói mortos-vivos de ND 1 ou menor que falham contra Expulsar Mortos-Vivos.")],
+      11: [feature("Destruir Mortos-Vivos (ND 2)", "Destrói mortos-vivos de ND 2 ou menor que falham contra Expulsar Mortos-Vivos.")],
+      14: [feature("Destruir Mortos-Vivos (ND 3)", "Destrói mortos-vivos de ND 3 ou menor que falham contra Expulsar Mortos-Vivos.")],
+      17: [feature("Destruir Mortos-Vivos (ND 4)", "Destrói mortos-vivos de ND 4 ou menor que falham contra Expulsar Mortos-Vivos.")],
+      18: [feature("Canalizar Divindade (3/rest)", "Pode usar Canalizar Divindade 3 vezes entre descansos.")],
       10: [
         {
           nome: "Intervenção Divina",
           descricao: "Pode pedir auxílio direto à divindade; o sucesso depende de uma rolagem percentual.",
           detalhes: [
-            "Após funcionar, o recurso fica indisponível por vários dias; se falhar, pode tentar novamente após descanso longo."
+            "Após funcionar, o recurso fica indisponível por 7 dias; se falhar, pode tentar novamente após descanso longo."
           ]
         }
       ],

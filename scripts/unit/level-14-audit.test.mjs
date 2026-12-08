@@ -60,7 +60,7 @@ const EXPECTED_5E_CLASS_FEATURES_LEVEL_14 = {
   barbaro: [],
   bardo: ["Segredos Mágicos"],
   bruxo: [],
-  clerigo: [],
+  clerigo: ["Destruir Mortos-Vivos (ND 3)"],
   druida: [],
   feiticeiro: [],
   guerreiro: [],
