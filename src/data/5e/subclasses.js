@@ -329,7 +329,7 @@ export const SUBCLASSES = {
     descricao: "Bardos guerreiros que inspiram aliados em combate.",
     features: {
       3: [
-        { nome: "Proficiências de Combate", descricao: "Ganha proficiência com armas e armaduras médias." },
+        { nome: "Proficiências de Combate", descricao: "Ganha proficiência com armaduras médias, escudos e armas marciais." },
         { nome: "Inspiração de Combate", descricao: "Aliados podem adicionar dano ou CA com inspiração." }
       ],
       6: [
@@ -349,14 +349,14 @@ export const SUBCLASSES = {
     descricao: "Canaliza o poder da criação primordial.",
     features: {
       3: [
-        { nome: "Nota da Criação", descricao: "Cria objeto mágico temporário." },
-        { nome: "Inspiração Criativa", descricao: "Inspiração concede efeitos adicionais." }
+        { nome: "Nota da Criação", descricao: "Quando uma criatura soma um dado de Inspiração Bárdica a um teste de atributo, pode rolar o dado novamente e escolher qual resultado usar. Ao somar o dado a um ataque, causa dano trovejante igual ao valor rolado no dado a um alvo atingido. Ao somar o dado a uma salvaguarda, recebe pontos de vida temporários iguais ao valor rolado mais seu modificador de Carisma." },
+        { nome: "Performance da Criação", descricao: "Com uma ação, cria um item não mágico à escolha em um espaço desocupado a até 3 m, sobre uma superfície ou líquido que o sustente. O valor máximo é 20 × seu nível de Bardo em po. O item é Médio ou menor (Grande no nv 6, Enorme no nv 14) e desaparece após horas iguais ao seu bônus de proficiência. Só pode criar outro após um descanso longo ou gastando um espaço de magia de 2º círculo ou maior. Só pode haver um item criado por vez." }
       ],
       6: [
         { nome: "Performance Animada", descricao: "Dá vida a objetos para lutar." }
       ],
       14: [
-        { nome: "Criação Superior", descricao: "Cria objetos maiores sem custo." }
+        { nome: "Crescendo Criativo", descricao: "Ao usar Performance da Criação, pode criar vários itens de uma vez, em quantidade igual ao seu modificador de Carisma (mínimo 2). Só um item pode ter o tamanho máximo; os demais devem ser Pequenos ou Miúdos. O limite de valor em po deixa de se aplicar." }
       ]
     }
   },
@@ -373,10 +373,11 @@ export const SUBCLASSES = {
         { nome: "Palavras Inquietantes", descricao: "Reduz salvaguardas de inimigos." }
       ],
       6: [
-        { nome: "Inspiração Infalível", descricao: "Inspiração não é perdida ao falhar." }
+        { nome: "Inspiração Infalível", descricao: "Inspiração não é perdida ao falhar." },
+        { nome: "Discurso Universal", descricao: "Com uma ação, escolhe criaturas a até 18 m, até um número igual ao seu modificador de Carisma (mínimo 1). Por 1 hora, elas entendem você magicamente, qualquer que seja o idioma falado. Só pode usar de novo após um descanso longo ou gastando um espaço de magia." }
       ],
       14: [
-        { nome: "Discurso Universal", descricao: "Todos entendem suas palavras." }
+        { nome: "Inspiração Contagiante", descricao: "Quando uma criatura a até 18 m soma um dado de Inspiração Bárdica a um teste, ataque ou salvaguarda e passa no teste, você pode usar sua reação para dar um dado de Inspiração Bárdica a outra criatura (que não seja você) que possa ouvir você a até 18 m, sem gastar usos. Pode usar essa reação um número de vezes igual ao seu modificador de Carisma (mínimo 1) e recupera todos os usos em um descanso longo." }
       ]
     }
   },
@@ -389,8 +390,9 @@ export const SUBCLASSES = {
     descricao: "Combina arte marcial e performance.",
     features: {
       3: [
+        { nome: "Proficiências Adicionais", descricao: "Ganha proficiência com armaduras médias e com cimitarra. Se for proficiente com uma arma simples ou marcial corpo a corpo, pode usá-la como foco de conjuração das magias de bardo." },
         { nome: "Estilo de Combate", descricao: "Ganha estilo de combate." },
-        { nome: "Floradas de Lâmina", descricao: "Usa inspiração para efeitos em combate." }
+        { nome: "Floradas de Lâmina", descricao: "Ao usar a ação Atacar, seu deslocamento aumenta em 3 m até o fim do turno. Uma vez por turno, pode gastar um dado de Inspiração Bárdica para usar uma florada: Florada Defensiva causa dano extra igual ao dado e soma o valor rolado à CA até o início do próximo turno; Florada Cortante causa dano extra igual ao dado e pode causar esse dano a outro alvo à sua escolha a até 1,5 m de você; Florada Móvel causa dano extra igual ao dado, empurra o alvo até 1,5 m mais o valor rolado e permite que você use sua reação para se mover até seu deslocamento para um espaço desocupado a até 1,5 m do alvo." }
       ],
       6: [
         { nome: "Ataque Extra", descricao: "Pode atacar duas vezes." }
@@ -413,7 +415,7 @@ export const SUBCLASSES = {
         { nome: "Palavras Cortantes", descricao: "Reduz ataques e testes inimigos." }
       ],
       6: [
-        { nome: "Segredos Mágicos Adicionais", descricao: "Aprende magias de outras classes." }
+        { nome: "Segredos Mágicos Adicionais", descricao: "No nv 6, aprende duas magias ou truques de qualquer classe, de nível para o qual tenha espaços de magia. Contam como magias de bardo, mas não contam no limite de magias conhecidas." }
       ],
       14: [
         { nome: "Habilidade Inigualável", descricao: "Gasta inspiração para melhorar testes." }
@@ -433,7 +435,7 @@ export const SUBCLASSES = {
         { nome: "Performance Cativante", descricao: "Após se apresentar, pode encantar espectadores por longos períodos." }
       ],
       6: [
-        { nome: "Manto da Majestade", descricao: "Envolve-se em presença sobrenatural e pode comandar criaturas repetidamente." }
+        { nome: "Manto da Majestade", descricao: "Aprende a magia Comando. Enquanto o Manto da Majestade estiver ativo, pode conjurá-la como ação bônus sem gastar espaço de magia." }
       ],
       14: [
         { nome: "Majestade Inquebrável", descricao: "Sua presença dificulta ataques inimigos e pune quem ousa atingi-lo." }
@@ -449,14 +451,15 @@ export const SUBCLASSES = {
     descricao: "Canaliza histórias e espíritos do além.",
     features: {
       3: [
+        { nome: "Foco Espiritual", descricao: "Pode usar uma vela, bola de cristal, crânio, tábua espírita ou baralho de tarokka como foco de conjuração das magias de bardo. A partir do nv 6, ao conjurar com esse foco uma magia de bardo que cause dano ou restaure PV, soma 1d6 a uma rolagem de dano ou cura." },
         { nome: "Sussurros Espirituais", descricao: "Ganha magias e comunicação espiritual." },
         { nome: "Contos Sobrenaturais", descricao: "Efeitos aleatórios ao usar inspiração." }
       ],
       6: [
-        { nome: "Foco Espiritual", descricao: "Ao conjurar uma magia de bardo que cause dano ou restaure PV usando o foco espiritual, soma 1d6 a uma rolagem de dano ou cura." }
+        { nome: "Sessão Espiritual", descricao: "Pode conduzir um ritual de 1 hora canalizando espíritos, inclusive durante um descanso curto ou longo, usando o Foco Espiritual e com criaturas voluntárias em número igual ao seu bônus de proficiência (incluindo você). Ao fim, aprende temporariamente uma magia à escolha, de qualquer classe, das escolas de adivinhação ou necromancia, de nível igual ou menor que o número de participantes e que possa conjurar. A magia conta como magia de bardo, mas não conta no limite de magias conhecidas. Só pode conduzir o ritual de novo após um descanso longo e conhece a magia até o próximo descanso longo." }
       ],
       14: [
-        { nome: "Contos Guiados", descricao: "Escolhe efeitos dos contos." }
+        { nome: "Conexão Mística", descricao: "Ao rolar na tabela de Contos Sobrenaturais, pode rolar o dado duas vezes e escolher qual dos dois efeitos conceder. Se obtiver o mesmo número nos dois dados, pode ignorar esse resultado e escolher qualquer efeito da tabela." }
       ]
     }
   },

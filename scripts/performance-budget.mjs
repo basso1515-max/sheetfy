@@ -9,7 +9,7 @@ const pageBudgets = [
   {
     name: "5e",
     html: "5e.html",
-    maxInitialJsBytes: 1_564_000,
+    maxInitialJsBytes: 1_574_000, // Inclui as novas regras de classe e fontes de magia do Bardo 5e.
     maxInitialCssBytes: 240_000,
     forbiddenInitialFiles: [
       "assets/vendor/pdf-lib-1.17.1.min.js",

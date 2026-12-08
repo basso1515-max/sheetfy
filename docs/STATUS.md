@@ -16,6 +16,7 @@
 - Qualidade: validação estrutural dos catálogos de recursos de classe, guardrail de Analytics em todos os HTMLs, testes de Bruxo e Artífice 2024 e auditorias de classe dos níveis 1 a 20 em `docs/`; a folha de estilos do diálogo de confirmação de pendências carrega sob demanda para preservar o orçamento inicial.
 - Artífice D&D 5e (2014): características de classe, perícia e equipamento inicial corrigidos; magias preparadas arredondadas para baixo e lista inclui Santuário Particular; catálogo de Replicar Item Mágico ampliado; regras de Artilheiro e Ferreiro de Batalha detalhadas, incluindo o uso de Inteligência com arma mágica.
 - Bárbaro D&D 5e (2014): características de classe e opções de Tasha adicionadas, bônus da Fúria registrado nos ataques com Força, seletores de Forma da Fera e Aura da Tempestade incluídos e descrições de subclasse atualizadas. Verificado por `npm test` e no editor 5e local.
+- Bardo D&D 5e (2014): progressão de características, limites de Segredos Mágicos, magias oficiais e descrições de subclasses corrigidos; Comando é concedido ao Colégio do Glamour no nível 6. Verificado por `npm test` e no editor 5e local.
 
 ## Em andamento
 

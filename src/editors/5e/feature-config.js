@@ -1922,6 +1922,14 @@ export const PALADIN_OATH_GRANTED_SPELL_SOURCE_DEFINITIONS = Object.fromEntries(
 );
 
 export const SUBCLASS_GRANTED_SPELL_SOURCE_DEFINITIONS = {
+  "bardo-glamour": {
+    featureLabel: "Manto da Majestade",
+    sourceClassId: "bardo",
+    ability: "car",
+    unlocks: {
+      6: ["comando"],
+    },
+  },
   "bardo-espiritos": {
     featureLabel: "Sussurros Espirituais",
     sourceClassId: "bardo",

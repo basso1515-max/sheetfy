@@ -152,6 +152,8 @@ test("matriz 5e: classes e subclasses declaram exatamente os recursos de nivel 1
       ? ["Mestre de Itens Mágicos"]
       : cls.id === "barbaro"
         ? ["Poder Indomável"]
+        : cls.id === "bardo"
+          ? ["Segredos Mágicos"]
         : [];
     assert.deepEqual(featureNamesAtLevel(cls), expected, `${cls.id} 5e recursos de classe no nivel 18`);
   });

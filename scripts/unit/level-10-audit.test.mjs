@@ -61,7 +61,7 @@ const THIRD_SLOTS_LEVEL_10 = [4, 3];
 const EXPECTED_5E_CLASS_FEATURES_LEVEL_10 = {
   artifice: ["Adepto de Itens Mágicos"],
   barbaro: [],
-  bardo: ["Expertise", "Segredos Mágicos"],
+  bardo: ["Expertise", "Inspiração Bárdica (d10)", "Segredos Mágicos"],
   bruxo: [],
   clerigo: ["Intervenção Divina"],
   druida: [],
@@ -260,7 +260,8 @@ test("fluxos oficiais de nivel 10 ficam estruturados fora do smoke DOM", () => {
   const magicalSecrets10 = getSourceDefinition(bonusPickers5e, "magical-secrets-10");
   assert.equal(magicalSecrets10.minClassLevel, LEVEL_10);
   assert.equal(magicalSecrets10.spellLimit, 2);
-  assert.equal(magicalSecrets10.cantripLimit, 0);
+  assert.equal(magicalSecrets10.cantripLimit, 2);
+  assert.equal(magicalSecrets10.totalSpellLimit, 2);
   assert.equal(magicalSecrets10.showInPicker, true);
 
   const editor5eSource = readFileSync(new URL("../../src/editors/5e/main.js", import.meta.url), "utf8");

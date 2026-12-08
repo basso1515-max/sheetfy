@@ -52,6 +52,13 @@ test("editor 5e consome os mapas compartilhados de Paladino e Druida", () => {
   });
 });
 
+test("Manto da Majestade concede Comando ao Bardo do Glamour no nível 6", () => {
+  const definition = SUBCLASS_GRANTED_SPELL_SOURCE_DEFINITIONS["bardo-glamour"];
+  assert.equal(definition?.featureLabel, "Manto da Majestade");
+  assert.equal(definition?.sourceClassId, "bardo");
+  assert.deepEqual(definition?.unlocks, { 6: ["comando"] });
+});
+
 test("catalogo compartilhado achata mapas por nivel sem duplicar magias", () => {
   assert.deepEqual(
     collectGrantedSpellIdsByLevel(PALADIN_OATH_GRANTED_SPELL_IDS_2024["paladino-devocao"], 5),

@@ -85,6 +85,7 @@ const THIRD_SLOTS_LEVEL_3 = [2];
 const EXPECTED_5E_CLASS_FEATURES_LEVEL_3 = {
   artifice: ["A Ferramenta Certa para o Trabalho"],
   barbaro: ["Conhecimento Primal"],
+  bardo: ["Expertise"],
   bruxo: ["Dádiva do Pacto"],
   paladino: ["Saúde Divina", "Juramento"],
 };
@@ -104,12 +105,12 @@ const EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_3 = {
   "barbaro-guardiao-ancestral": ["Protetores Ancestrais"],
   "barbaro-coracao-selvagem": ["Buscador Espiritual", "Espírito Totêmico"],
   "bardo-bravura": ["Proficiências de Combate", "Inspiração de Combate"],
-  "bardo-criacao": ["Nota da Criação", "Inspiração Criativa"],
+  "bardo-criacao": ["Nota da Criação", "Performance da Criação"],
   "bardo-eloquencia": ["Língua Prateada", "Palavras Inquietantes"],
-  "bardo-espadas": ["Estilo de Combate", "Floradas de Lâmina"],
+  "bardo-espadas": ["Proficiências Adicionais", "Estilo de Combate", "Floradas de Lâmina"],
   "bardo-conhecimento": ["Perícias Adicionais", "Palavras Cortantes"],
   "bardo-glamour": ["Manto da Inspiração", "Performance Cativante"],
-  "bardo-espiritos": ["Sussurros Espirituais", "Contos Sobrenaturais"],
+  "bardo-espiritos": ["Foco Espiritual", "Sussurros Espirituais", "Contos Sobrenaturais"],
   "bardo-sussurros": ["Lâminas Psíquicas", "Palavras do Terror"],
   "guerreiro-arqueiro-arcano": ["Tiro Arcano", "Conhecimento Arcano"],
   "guerreiro-campeao": ["Crítico Aprimorado"],
@@ -306,7 +307,7 @@ test("matriz 5e declara exatamente os recursos de classe e subclasse de nivel 3"
   assertFeatureMatrix(SUBCLASSES_5E, EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_3, "5e nivel 3");
   assert.equal(records(CLASSES_5E).length, 13, "classes 5e auditadas");
   assert.equal(records(SUBCLASSES_5E).length, 118, "subclasses 5e auditadas");
-  assert.equal(countRecordsWithFeatures(CLASSES_5E), 4, "classes 5e com recurso textual no nivel 3");
+  assert.equal(countRecordsWithFeatures(CLASSES_5E), 5, "classes 5e com recurso textual no nivel 3");
   assert.equal(countRecordsWithFeatures(SUBCLASSES_5E), 67, "subclasses 5e com recurso textual no nivel 3");
 });
 

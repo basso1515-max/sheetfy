@@ -7241,6 +7241,7 @@ function hydrateRaceCatalog(catalog = {}) {
     ability = null,
     cantripLimit = 0,
     spellLimit = 0,
+    totalSpellLimit = 0,
     maxSpellLevel = 0,
     exactSpellLevel = null,
     allowedSpellIds = [],
@@ -7256,11 +7257,15 @@ function hydrateRaceCatalog(catalog = {}) {
     bonusSpellIds = resolveSpellIdList(bonusSpellIds);
     grantedSpellIds = resolveSpellIdList(grantedSpellIds);
     seedSpellIds = resolveSpellIdList(seedSpellIds);
+    const eligibleAllowedSpellIds = allowedSpellIds.length
+      ? dedupeStringList([...allowedSpellIds, ...grantedSpellIds])
+      : [];
+    const eligibleBonusSpellIds = dedupeStringList([...bonusSpellIds, ...grantedSpellIds]);
     const pb = proficiencyBonus(state?.nivel || 1);
     const { attrs: resolvedAttrs } = resolveFinalAbilityScores(state || {});
     const spellcastingAbility = ability || SPELLCASTING_RULES[entry?.classId || ""]?.ability || "int";
     const abilityModValue = abilityMod(resolvedAttrs[spellcastingAbility] || 10);
-    const baseCastingLimits = getSpellcastingLimits(state || {}, getSpellcastingConfigForEntry(entry, state), entry?.level || 1);
+    const baseCastingLimits = getSpellcastingLimits(state || {}, getSpellcastingConfigForEntry(entry, state), entry?.level || 1, entry);
     const allKnownIds = dedupeStringList([
       ...(allowedSpellIds || []),
       ...(bonusSpellIds || []),
@@ -7280,8 +7285,8 @@ function hydrateRaceCatalog(catalog = {}) {
       config: {
         sourceClassId: sourceClassId || entry?.classId || null,
         ability: spellcastingAbility,
-        allowedSpellIds,
-        bonusSpellIds,
+        allowedSpellIds: eligibleAllowedSpellIds,
+        bonusSpellIds: eligibleBonusSpellIds,
         allowedClassIds,
         allowedSchools,
         exactSpellLevel,
@@ -7295,9 +7300,10 @@ function hydrateRaceCatalog(catalog = {}) {
         flexibleSpellAllowance: 0,
         cantripLimit: derivedCantripLimit,
         spellLimit: derivedSpellLimit,
+        totalSpellLimit: Number(totalSpellLimit || 0),
         maxSpellLevel: derivedMaxSpellLevel,
-        allowedSpellIds,
-        bonusSpellIds,
+        allowedSpellIds: eligibleAllowedSpellIds,
+        bonusSpellIds: eligibleBonusSpellIds,
         allowedClassIds,
         allowedSchools,
         exactSpellLevel,
@@ -7327,6 +7333,7 @@ function hydrateRaceCatalog(catalog = {}) {
     ability = null,
     cantripLimit = 0,
     spellLimit = 0,
+    totalSpellLimit = 0,
     maxSpellLevel = 0,
     exactSpellLevel = null,
     allowedSpellIds = [],
@@ -7346,7 +7353,7 @@ function hydrateRaceCatalog(catalog = {}) {
     const { attrs: resolvedAttrs } = resolveFinalAbilityScores(state || {});
     const spellcastingAbility = ability || SPELLCASTING_RULES[entry?.classId || ""]?.ability || "int";
     const abilityModValue = abilityMod(resolvedAttrs[spellcastingAbility] || 10);
-    const baseCastingLimits = getSpellcastingLimits(state || {}, getSpellcastingConfigForEntry(entry, state), entry?.level || 1);
+    const baseCastingLimits = getSpellcastingLimits(state || {}, getSpellcastingConfigForEntry(entry, state), entry?.level || 1, entry);
     const allKnownIds = dedupeStringList([
       ...(allowedSpellIds || []),
       ...(bonusSpellIds || []),
@@ -7382,6 +7389,7 @@ function hydrateRaceCatalog(catalog = {}) {
         flexibleSpellAllowance: 0,
         cantripLimit: derivedCantripLimit,
         spellLimit: derivedSpellLimit,
+        totalSpellLimit: Number(totalSpellLimit || 0),
         maxSpellLevel: derivedMaxSpellLevel,
         allowedSpellIds,
         bonusSpellIds,
@@ -10644,6 +10652,7 @@ function hydrateRaceCatalog(catalog = {}) {
       const cantripOptions = shuffleArray(eligibleSpells.filter((spell) => Number(spell.nivel || 0) === 0));
       cantripOptions.forEach((spell) => {
         if (selection.cantrips.size >= source.limits.cantripLimit) return;
+        if (source.limits.totalSpellLimit > 0 && getSpellSelectionTotalCount(selection) >= source.limits.totalSpellLimit) return;
         if (selection.cantrips.has(spell.id) || selectedCantrips.has(spell.id)) return;
         selection.cantrips.add(spell.id);
         selectedCantrips.add(spell.id);
@@ -10658,6 +10667,7 @@ function hydrateRaceCatalog(catalog = {}) {
 
       const addSpell = (spell) => {
         if (selection.spells.size >= source.limits.spellLimit) return;
+        if (source.limits.totalSpellLimit > 0 && getSpellSelectionTotalCount(selection) >= source.limits.totalSpellLimit) return;
         if (selection.spells.has(spell.id) || selectedSpells.has(spell.id)) return;
         selection.spells.add(spell.id);
         selectedSpells.add(spell.id);
@@ -13491,6 +13501,7 @@ function getSelectedSubclassData() {
       const bucketLimit = Number(spell.nivel || 0) === 0 ? source.limits.cantripLimit : source.limits.spellLimit;
 
       if (!bucketLimit || bucket.size >= bucketLimit) return;
+      if (source.limits.totalSpellLimit > 0 && getSpellSelectionTotalCount(selection) >= source.limits.totalSpellLimit) return;
       if (findSpellSelectedInSources(spellId, Number(spell.nivel || 0) === 0 ? "cantrip" : "spell", priorSourceKeys, source.sourceKey)) return;
       if (!bucket.has(spellId)) {
         bucket.add(spellId);
@@ -13841,13 +13852,25 @@ function getSelectedSubclassData() {
     });
   }
 
-  function getSpellcastingLimits(state, config, classLevel = state.nivel) {
+  function getEffectiveSpellsKnownByLevel(entry, config) {
+    if (!Array.isArray(config?.spellsKnownByLevel)) return null;
+    if (config.sourceClassId !== "bardo" || entry?.classId !== "bardo") return config.spellsKnownByLevel;
+
+    return config.spellsKnownByLevel.map((known, level) => {
+      const classLevel = Number(level || 0);
+      const classSecrets = [10, 14, 18].filter((requiredLevel) => classLevel >= requiredLevel).length * 2;
+      return Math.max(0, Number(known || 0) - classSecrets);
+    });
+  }
+
+  function getSpellcastingLimits(state, config, classLevel = state.nivel, entry = null) {
     if (!config) return null;
 
     const level = clampInt(classLevel, 1, 20);
     const { attrs: effectiveAttrs } = resolveFinalAbilityScores(state);
     const abilityModValue = abilityMod(effectiveAttrs[config.ability] || 10);
     const slots = config.slotTable ? (config.slotTable[level] || []) : [];
+    const spellsKnownByLevel = getEffectiveSpellsKnownByLevel(entry, config);
     const maxSpellLevel = config.pactSlotLevelByLevel
       ? (config.pactSlotLevelByLevel[level] || 0)
       : slots.reduce((highest, count, index) => (count > 0 ? index + 1 : highest), 0);
@@ -13867,9 +13890,10 @@ function getSelectedSubclassData() {
         ? config.flexibleSpellLevels.filter((requiredLevel) => level >= requiredLevel).length
         : 0,
       cantripLimit: config.cantripsByLevel ? (config.cantripsByLevel[level] || 0) : 0,
-      spellLimit: config.spellsKnownByLevel
-        ? (config.spellsKnownByLevel[level] || 0)
+      spellLimit: spellsKnownByLevel
+        ? (spellsKnownByLevel[level] || 0)
         : (config.preparedCount ? config.preparedCount({ level, mod: abilityModValue }) : 0),
+      ...(spellsKnownByLevel ? { spellsKnownByLevel } : {}),
       maxSpellLevel,
       slots,
       pactSlots: config.pactSlotsByLevel ? (config.pactSlotsByLevel[level] || 0) : 0,
@@ -13947,6 +13971,9 @@ function getSelectedSubclassData() {
     const listLabel = getSpellcastingClassLabel(limits.sourceClassId);
     const classLabel = entry.sourceLabel || listLabel;
     const slotPool = config.multiclassProgression === "pact" ? "pact" : "standard";
+    const effectiveConfig = Array.isArray(limits.spellsKnownByLevel)
+      ? { ...config, spellsKnownByLevel: limits.spellsKnownByLevel }
+      : config;
     const detailLabel = entry.classData && entry.classData.id !== limits.sourceClassId
       ? `${classLabel} • lista de ${listLabel}`
       : classLabel;
@@ -13954,7 +13981,7 @@ function getSelectedSubclassData() {
     return {
       sourceKey: entry.uid,
       entry,
-      config,
+      config: effectiveConfig,
       limits,
       classLabel,
       detailLabel,
@@ -13997,7 +14024,7 @@ function getSelectedSubclassData() {
       const config = getSpellcastingConfigForEntry(entry, state);
       if (!config) return;
 
-      const limits = getSpellcastingLimits(state, config, entry.level);
+      const limits = getSpellcastingLimits(state, config, entry.level, entry);
       if (!limits) return;
 
       const source = buildSpellcastingSource(state, entry, config, limits);
@@ -14321,6 +14348,10 @@ function getSelectedSubclassData() {
     return kind === "cantrip" ? selection.cantrips : selection.spells;
   }
 
+  function getSpellSelectionTotalCount(selection) {
+    return (selection?.cantrips?.size || 0) + (selection?.spells?.size || 0);
+  }
+
   function getSpellSelectionSourceLabel(sourceKey, sourceMap = new Map()) {
     const source = sourceMap.get(sourceKey);
     return source?.detailLabel || source?.classLabel || labelFromSlug(sourceKey);
@@ -14371,9 +14402,20 @@ function listVisibleSpellPickerSourceKeys(sources = []) {
 
   function buildSpellLevelDistributionInfo(source) {
     const spellLimit = clampInt(source?.limits?.spellLimit || 0, 0, 99);
+    const totalSpellLimit = clampInt(source?.limits?.totalSpellLimit || 0, 0, 99);
     const maxSpellLevel = clampInt(source?.limits?.maxSpellLevel || 0, 0, 9);
     const selectionLabel = String(source?.limits?.selectionLabel || "Magias").toLowerCase();
     const spellcastingKind = String(source?.limits?.kind || source?.config?.kind || "");
+
+    if (totalSpellLimit > 0) {
+      const availableLevels = maxSpellLevel > 0
+        ? `truques ou magias de ${formatSpellLevelRangeList(maxSpellLevel)}`
+        : "truques";
+      return {
+        summary: `Escolha ${totalSpellLimit} ${selectionLabel} no total, entre ${availableLevels}.`,
+        fixedLevelCounts: [],
+      };
+    }
 
     if (!spellLimit || maxSpellLevel <= 0) {
       return {
@@ -14499,10 +14541,20 @@ function listVisibleSpellPickerSourceKeys(sources = []) {
       : spellShortLabel.startsWith("magias conhecidas")
         ? "magias conhecidas"
         : "magias";
-    const missingCantrips = Math.max(0, clampInt(source?.limits?.cantripLimit || 0, 0, 99) - (selection?.cantrips?.size || 0));
-    const missingSpells = Math.max(0, clampInt(source?.limits?.spellLimit || 0, 0, 99) - (selection?.spells?.size || 0));
+    const totalSpellLimit = clampInt(source?.limits?.totalSpellLimit || 0, 0, 99);
+    const missingTotalPicks = Math.max(0, totalSpellLimit - getSpellSelectionTotalCount(selection));
+    const missingCantrips = totalSpellLimit > 0
+      ? 0
+      : Math.max(0, clampInt(source?.limits?.cantripLimit || 0, 0, 99) - (selection?.cantrips?.size || 0));
+    const missingSpells = totalSpellLimit > 0
+      ? 0
+      : Math.max(0, clampInt(source?.limits?.spellLimit || 0, 0, 99) - (selection?.spells?.size || 0));
     const distributionInfo = buildSpellLevelDistributionInfo(source);
     const reachability = validateKnownSpellSelectionReachability(source, selection);
+
+    if (missingTotalPicks > 0) {
+      warnings.push(`Faltam ${missingTotalPicks} escolha(s) para completar essa fonte.`);
+    }
 
     if (missingCantrips > 0) {
       warnings.push(`Faltam ${missingCantrips} ${missingCantrips === 1 ? "truque" : "truques"} para completar essa fonte.`);
@@ -15028,6 +15080,13 @@ function buildMagicSpellHoverCardMarkup(target) {
       changed = selection.spells.delete(first) || changed;
     }
 
+    while (source.limits.totalSpellLimit > 0 && getSpellSelectionTotalCount(selection) > source.limits.totalSpellLimit) {
+      const collection = selection.spells.size ? selection.spells : selection.cantrips;
+      const last = Array.from(collection).pop();
+      if (!last) break;
+      changed = collection.delete(last) || changed;
+    }
+
     if (source.limits.restrictedSchools?.length) {
       let flexibleUsed = countFlexibleSpellsSelectedForSource(source);
       while (flexibleUsed > source.limits.flexibleSpellAllowance) {
@@ -15154,6 +15213,9 @@ function buildSpellChecklistMarkup(spells, source, sourceMap = new Map(), duplic
       const restrictionBadge = source.limits.restrictedSchools.length
         ? `<span class="spell-source-stat">Escolhas livres ${escapeHtml(`${flexibleUsed}/${source.limits.flexibleSpellAllowance}`)}</span>`
         : "";
+      const selectionStats = source.limits.totalSpellLimit > 0
+        ? `<span class="spell-source-stat">${escapeHtml(source.limits.selectionLabel)} ${escapeHtml(`${getSpellSelectionTotalCount(selection)}/${source.limits.totalSpellLimit}`)} • Truques ${escapeHtml(String(selection.cantrips.size))}</span>`
+        : `<span class="spell-source-stat">${escapeHtml(source.limits.selectionLabel)} ${escapeHtml(`${selection.spells.size}/${source.limits.spellLimit}`)}</span><span class="spell-source-stat">Truques ${escapeHtml(`${selection.cantrips.size}/${source.limits.cantripLimit}`)}</span>`;
       const distributionMarkup = buildSpellLevelDistributionMarkup(source);
       const warningMarkup = buildSpellSelectionWarningMarkup(source, selection);
       const groupedSpellLevels = groupSpellsByLevel(filteredSpells)
@@ -15189,8 +15251,7 @@ function buildSpellChecklistMarkup(spells, source, sourceMap = new Map(), duplic
               </div>
             </div>
             <div class="spell-source-stats">
-              <span class="spell-source-stat">${escapeHtml(source.limits.selectionLabel)} ${escapeHtml(`${selection.spells.size}/${source.limits.spellLimit}`)}</span>
-              <span class="spell-source-stat">Truques ${escapeHtml(`${selection.cantrips.size}/${source.limits.cantripLimit}`)}</span>
+              ${selectionStats}
               <span class="spell-source-stat">Até ${escapeHtml(capLabel)}</span>
               ${restrictionBadge}
             </div>
@@ -15246,7 +15307,10 @@ function buildSpellChecklistMarkup(spells, source, sourceMap = new Map(), duplic
 
     context.sources.forEach((source) => {
       const selection = getSpellSelectionForSource(source.sourceKey);
-      lines.push(`${source.detailLabel}: ${source.limits.selectionLabel} ${selection.spells.size}/${source.limits.spellLimit}, truques ${selection.cantrips.size}/${source.limits.cantripLimit}, CD ${source.spellSaveDC}, ataque ${fmtSigned(source.spellAttackBonus)}.`);
+      const selectionSummary = source.limits.totalSpellLimit > 0
+        ? `${source.limits.selectionLabel} ${getSpellSelectionTotalCount(selection)}/${source.limits.totalSpellLimit}, truques ${selection.cantrips.size}`
+        : `${source.limits.selectionLabel} ${selection.spells.size}/${source.limits.spellLimit}, truques ${selection.cantrips.size}/${source.limits.cantripLimit}`;
+      lines.push(`${source.detailLabel}: ${selectionSummary}, CD ${source.spellSaveDC}, ataque ${fmtSigned(source.spellAttackBonus)}.`);
 
       const sourceSpells = selectedEntries.filter((entry) => entry.sourceKey === source.sourceKey);
       const cantrips = sourceSpells.filter((entry) => Number(entry.spell.nivel || 0) === 0).map((entry) => entry.spell.nome);
@@ -15538,6 +15602,18 @@ function buildSpellChecklistMarkup(spells, source, sourceMap = new Map(), duplic
       const spellName = SPELL_BY_ID.get(checkbox.value)?.nome || "Essa magia";
       checkbox.checked = false;
       setStatus(`${spellName} já foi selecionada para ${getSpellSelectionSourceLabel(duplicateSourceKey, sourceMap)}.`);
+      if (selectionSanitized) renderMagicSection();
+      else pendingMagicListViewState = null;
+      return;
+    }
+
+    if (
+      checkbox.checked
+      && source.limits.totalSpellLimit > 0
+      && getSpellSelectionTotalCount(selection) >= source.limits.totalSpellLimit
+    ) {
+      checkbox.checked = false;
+      setStatus(`Você só pode selecionar ${source.limits.totalSpellLimit} magia(s) ou truque(s) para ${source.classLabel}.`);
       if (selectionSanitized) renderMagicSection();
       else pendingMagicListViewState = null;
       return;

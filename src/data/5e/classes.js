@@ -307,8 +307,8 @@ export const CLASSES = {
           nome: "Inspiração Bárdica",
           descricao: "Concede dados de inspiração que aliados gastam em testes, ataques ou salvamentos.",
           detalhes: [
-            "Usos: várias vezes por descanso longo; aumentam com o nível.",
-            "O dado de inspiração melhora com o nível do bardo."
+            "Usos: igual ao modificador de Carisma (mínimo 1) por descanso longo. A partir do nv 5 (Fonte de Inspiração), recupera todos os usos também em descanso curto.",
+            "Dado de inspiração: d6 (nv 1–4), d8 (nv 5–9), d10 (nv 10–14), d12 (nv 15–20). Ação bônus, uma criatura a até 18 m que possa ouvir você; ela soma o dado a um teste, ataque ou salvaguarda nos próximos 10 minutos."
           ]
         },
         {
@@ -321,7 +321,17 @@ export const CLASSES = {
         feature("Pau pra Toda Obra", "Adiciona metade do bônus de proficiência, arredondado para baixo, a testes de atributo em que ainda não some proficiência."),
         feature("Canção de Descanso (d6)", "Durante um descanso curto, aliados que gastem Dados de Vida recuperam 1d6 pontos de vida adicionais.")
       ],
-      5: [feature("Fonte de Inspiração", "Recupera a Inspiração Bárdica em descansos curtos ou longos.")],
+      3: [
+        {
+          nome: "Expertise",
+          descricao: "Escolhe duas perícias proficientes para dobrar o bônus de proficiência.",
+          detalhes: ["No nv 10, escolhe mais duas perícias."]
+        }
+      ],
+      5: [
+        feature("Fonte de Inspiração", "Recupera a Inspiração Bárdica em descansos curtos ou longos."),
+        feature("Inspiração Bárdica (d8)", "O dado de Inspiração Bárdica passa a ser d8.")
+      ],
       6: [
         {
           nome: "Contra-Encantamento",
@@ -346,12 +356,30 @@ export const CLASSES = {
             "A ficha abre seletores de expertise para registrar as duas escolhas do nível 10."
           ]
         },
+        feature("Inspiração Bárdica (d10)", "O dado de Inspiração Bárdica passa a ser d10."),
         {
           nome: "Segredos Mágicos",
           descricao: "Escolhe duas magias de qualquer classe para contar como magias de bardo.",
           detalhes: [
             "As magias escolhidas entram pelo seletor de fontes mágicas e contam no limite de magias conhecidas."
           ]
+        }
+      ],
+      13: [feature("Canção de Descanso (d10)", "A Canção de Descanso usa d10 para aumentar a recuperação de aliados em descanso curto.")],
+      14: [
+        {
+          nome: "Segredos Mágicos",
+          descricao: "Escolhe duas magias de qualquer classe para contar como magias de bardo.",
+          detalhes: ["As magias contam no limite de magias conhecidas. No nv 14, pode escolher magias de até 7º círculo."]
+        }
+      ],
+      15: [feature("Inspiração Bárdica (d12)", "O dado de Inspiração Bárdica passa a ser d12.")],
+      17: [feature("Canção de Descanso (d12)", "A Canção de Descanso usa d12 para aumentar a recuperação de aliados em descanso curto.")],
+      18: [
+        {
+          nome: "Segredos Mágicos",
+          descricao: "Escolhe duas magias de qualquer classe para contar como magias de bardo.",
+          detalhes: ["As magias contam no limite de magias conhecidas. No nv 18, pode escolher magias de qualquer círculo."]
         }
       ],
       20: [

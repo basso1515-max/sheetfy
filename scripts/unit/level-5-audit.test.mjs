@@ -74,7 +74,7 @@ const THIRD_SLOTS_LEVEL_5 = [3];
 
 const EXPECTED_5E_CLASS_FEATURES_LEVEL_5 = {
   barbaro: ["Ataque Extra", "Movimento Rápido"],
-  bardo: ["Fonte de Inspiração"],
+  bardo: ["Fonte de Inspiração", "Inspiração Bárdica (d8)"],
   clerigo: ["Destruir Mortos-Vivos (ND 1/2)"],
   guerreiro: ["Ataque Extra"],
   ladino: ["Esquiva Sobrenatural"],
