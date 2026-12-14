@@ -1417,21 +1417,21 @@ export const SUBCLASSES = {
     descricao: "Um arqueiro que imbuí flechas com magia arcana.",
     features: {
       3: [
-        { nome: "Tiro Arcano", descricao: "Disparos com efeitos mágicos especiais."}, 
-        { nome: "Conhecimento Arcano", descricao: "Ganha perícia em Arcana/Natureza." },
+        { nome: "Tiro Arcano", descricao: "Ao atacar com arco curto ou longo, 1 vez por turno, pode aplicar uma opção de Tiro Arcano (decide após o acerto, salvo indicação contrária). Usos: 2 por descanso curto ou longo. CD do Tiro Arcano = 8 + bônus de proficiência + Int."},
+        { nome: "Conhecimento do Arqueiro Arcano", descricao: "Ganha proficiência em Arcanismo ou Natureza e aprende o truque Prestidigitação ou Truque Druídico." },
       ],
       7: [
         { nome: "Flecha Mágica", descricao: "Flechas não mágicas disparadas com arco curto ou longo contam como mágicas para superar resistência e imunidade." },
         { nome: "Tiro Curvo", descricao: "Ao errar um ataque com flecha mágica, usa uma ação bônus para redirecioná-la contra outro alvo a até 18 metros do alvo original." },
       ],
       10: [
-        { nome: "Tiro Aprimorado", descricao: "Dano extra nos tiros arcanos." },
+        { nome: "Tiro Arcano (4ª opção)", descricao: "Aprende mais uma opção de Tiro Arcano (total 4)." },
       ],
       15: [
         { nome: "Tiro Constante", descricao: "Recupera uso se não tiver nenhum." },
       ],
       18: [
-        { nome: "Tiro Aprimorado Superior", descricao: "Mais dano nos efeitos." }
+        { nome: "Tiro Arcano Aprimorado", descricao: "Todas as opções de Tiro Arcano são fortalecidas: Flecha Banidora causa +2d6 de dano de energia ao acertar; Flecha Sedutora, Flecha Explosiva, Flecha Debilitante, Flecha Agarradora e Flecha Sombria passam de 2d6 para 4d6; Flecha Perfurante e Flecha Buscadora passam de +1d6 para +2d6. Aprende a 6ª opção (total 6)." }
       ]
     }
   },
@@ -1447,16 +1447,16 @@ export const SUBCLASSES = {
         { nome: "Crítico Aprimorado", descricao: "Seus ataques com arma causam acerto crítico com resultado 19 ou 20 no d20." },
       ],
       7: [
-        { nome: "Atleta Notável", descricao: "Você adiciona metade do bônus de proficiência (arredondado para cima) em testes de Força, Destreza e Constituição nos quais não é proficiente. Além disso, sua distância de salto aumenta."},
+        { nome: "Atleta Notável", descricao: "Você adiciona metade do bônus de proficiência (arredondado para cima) em testes de Força, Destreza e Constituição nos quais não é proficiente. A distância de salto em distância com corrida aumenta em metros igual ao modificador de Força."},
       ],
       10: [
-        { nome: "Estilo de Combate Adicional", descricao: "Você escolhe um segundo Estilo de Combate." },
+        { nome: "Estilo de Luta Adicional", descricao: "Você escolhe um segundo Estilo de Luta." },
       ],
     15: [
       { nome: "Crítico Superior", descricao: "Seus ataques com arma causam acerto crítico com 18 a 20."},
       ],
     18: [
-      { nome: "Sobrevivente", descricao: "Você recupera PV no início do turno se estiver abaixo da metade." }
+        { nome: "Sobrevivente", descricao: "No início do turno, se tiver menos da metade do PV máximo, recupera 5 + mod. Con PV (não funciona com 0 PV)." }
       ]
     }
   },
@@ -1469,21 +1469,22 @@ export const SUBCLASSES = {
     descricao: "Um defensor que protege aliados e controla o campo de batalha.",
     features: {
       3: [
+        { nome: "Proficiência Adicional", descricao: "Ganha proficiência em uma perícia: Adestrar Animais, História, Intuição, Atuação ou Persuasão; ou aprende um idioma à escolha." },
         { nome: "Nascido para a Sela",
           descricao: "Vantagem para manter-se montado, cair em pé e montar/desmontar mais rápido."},
-        { nome: "Marca Inabalável", descricao: "Marca inimigo: desvantagem ao atacar aliados e permite ataque bônus com dano extra." }
+        { nome: "Marca Inabalável", descricao: "Ao acertar um ataque corpo a corpo com arma, marca o inimigo até o fim do seu próximo turno; inimigos marcados a até 1,5 m têm desvantagem em ataques contra outros que não você; se um inimigo marcado ferir outra pessoa, você pode (ação bônus, no seu próximo turno) fazer um ataque especial corpo a corpo com vantagem, causando dano extra igual à metade do nível de Guerreiro. Usos = mod. For (mín. 1), recuperados em descanso longo." }
       ],
       7: [
-        { nome: "Manobra de Proteção", descricao: "Reação para aumentar CA de aliado e reduzir dano recebido." }
+        { nome: "Manobra de Proteção", descricao: "Reação, empunhando arma corpo a corpo ou escudo: quando você ou uma criatura visível a até 1,5 m é atingida por um ataque, soma 1d8 à CA; se ainda acertar, o alvo tem resistência ao dano desse ataque. Usos = mod. Con (mín. 1), recuperados em descanso longo." }
       ],
       10: [
-        { nome: "Mantenha a Formação", descricao: "Inimigos provocam ataques ao se moverem perto e podem ter velocidade reduzida a 0." }
+        { nome: "Segurar a Linha", descricao: "Criaturas que se moverem 1,5 m ou mais dentro do seu alcance provocam ataque de oportunidade; se o ataque de oportunidade acertar, a velocidade da criatura cai para 0 até o fim do turno." }
       ],
       15: [
-        { nome: "Investida Feroz", descricao: "Ao avançar e atacar, pode derrubar o alvo." }
+        { nome: "Investida Feroz", descricao: "1 vez por turno, se mover pelo menos 3 m em linha reta antes de atacar e acertar, o alvo faz teste de For (CD 8 + bônus de proficiência + For) ou cai no chão." }
       ],
       18: [
-        { nome: "Defensor Vigilante", descricao: "Ganha reações extras para ataques de oportunidade." }
+        { nome: "Defensor Vigilante", descricao: "Ganha 1 reação especial por turno de cada outra criatura, usável apenas para ataques de oportunidade (além da reação normal)." }
       ]
     }
   },
@@ -1497,19 +1498,19 @@ export const SUBCLASSES = {
     features: {
       3: [
         { nome: "Conjuração", descricao: "Você aprende magias de mago (foco em abjuração e evocação)."}, 
-        { nome: "Vínculo com Arma", descricao: "Você pode vincular armas para não ser desarmado e invocá-las."}
+        { nome: "Vínculo com Arma", descricao: "Ritual de 1 hora vincula até 2 armas; a arma vinculada não pode ser desarmada (salvo se ficar incapacitado); com uma ação bônus, pode teletransportá-la de volta à mão se estiver no mesmo plano."}
       ],
       7: [
         { nome: "Magia de Guerra", descricao:"Após conjurar truque, pode fazer um ataque como ação bônus."}
       ],
       10: [
-        { nome: "Golpe Místico", descricao: "Ataques causam desvantagem em testes contra suas magias."}
+        { nome: "Golpe Arcano", descricao: "Criatura atingida por seu ataque com arma tem desvantagem no próximo teste de resistência contra sua magia, até o fim do seu próximo turno."}
       ],
       15: [
-        { nome: "Investida Arcana", descricao: "Teleporta-se ao usar Surto de Ação."}
+        { nome: "Carga Arcana", descricao: "Ao usar Surto de Ação, pode se teletransportar até 9 m para um espaço visível e desocupado, antes ou depois da ação extra."}
       ],
       18: [
-        { nome: "Magia de Guerra Aprimorada", descricao: "Após magia, pode atacar."}
+        { nome: "Magia de Guerra Aprimorada", descricao: "Ao usar a ação para conjurar uma magia, pode fazer 1 ataque com arma como ação bônus."}
       ]
     }
   },
@@ -1522,20 +1523,21 @@ export const SUBCLASSES = {
     descricao: "Manipula ecos temporais de si mesmo para lutar em múltiplos lugares.",
     features: {
       3: [
-        { nome: "Manifestar Eco", descricao: "Cria duplicata para atacar e se posicionar." }, 
-        { nome: "Troca de Lugar", descricao: "Pode trocar com o eco." },
+        { nome: "Manifestar Eco", descricao: "Ação bônus: manifesta um eco (imagem translúcida de você) em espaço desocupado e visível a até 4,5 m. Eco: CA 14 + bônus de proficiência, 1 PV, imune a condições, usa seus bônus de resistência; ocupa espaço; você pode movê-lo até 9 m por turno sem ação; é destruído se ficar a mais de 9 m de você ao fim do turno, ou quando você manifesta outro, o dissipa (ação bônus) ou fica inconsciente." },
+        { nome: "Troca de Lugar", descricao: "Como ação bônus, troca de lugar com o eco, gastando 4,5 m de movimento." },
+        { nome: "Liberar Encarnação", descricao: "Quando usa a ação de Ataque, pode fazer 1 ataque corpo a corpo extra a partir da posição do eco.", detalhes: ["Usos = mod. Con (mín. 1), recuperados em descanso longo."] },
       ],
       7: [
-        { nome: "Avatar do Eco", descricao: "Transfere temporariamente os sentidos para o eco e pode enviá-lo a até 300 metros para explorar." },
+        { nome: "Avatar do Eco", descricao: "Ação: transfere a consciência para o eco por 10 min (vê e ouve por ele; o corpo fica inconsciente e surdo/cego); pode terminar a qualquer momento; o eco pode ficar a até 300 m sem ser destruído." },
       ],
       10: [
-        { nome: "Sombra Protetora", descricao: "Eco protege aliados." },
+        { nome: "Mártir das Sombras", descricao: "Reação antes da jogada de ataque: teleporta o eco para até 1,5 m de outra criatura visível que seria alvo de um ataque, e o eco sofre o ataque no lugar dela. 1 uso por descanso curto ou longo." },
       ],
       15: [
-        { nome: "Eco Aprimorado", descricao: "Mais ataques via eco." },
+        { nome: "Recuperar Potencial", descricao: "Quando o eco é destruído por dano, você ganha PV temporário = 1d6 + mod. Con (só se não tiver PV temporário). Usos = mod. Con (mín. 1), recuperados em descanso longo." },
       ],
       18: [
-        { nome: "Legião de Ecos", descricao: "Cria múltiplos ecos." }
+        { nome: "Legião de Um", descricao: "Manifestar Eco cria 2 ecos de uma vez; ao rolar iniciativa sem usos de Liberar Encarnação, recupera 1 uso." }
       ]
     }
   },
@@ -1548,20 +1550,20 @@ export const SUBCLASSES = {
     descricao: "Um guerreiro que usa runas mágicas antigas para ganhar poderes sobrenaturais e força colossal.",
     features: {
       3: [
-        { nome: "Inscrições Rúnicas", descricao: "Você aprende runas mágicas com efeitos passivos e ativos."},
-        { nome: "Poder do Gigante", descricao: "Como bônus, cresce e ganha vantagens em combate."},
+        { nome: "Entalhador de Runas", descricao: "Você aprende runas mágicas com efeitos passivos e ativos."},
+        { nome: "Poder do Gigante", descricao: "Ação bônus, por 1 minuto: se for menor que Grande, vira Grande; vantagem em testes e resistências de For; 1 vez por turno, ao acertar com arma ou ataque desarmado, causa +1d6 de dano extra. Usos = bônus de proficiência, recuperados em descanso longo."},
       ],
       7: [
-        { nome: "Escudo Rúnico", descricao: "Força rerrolagem de ataque contra aliado." },
+        { nome: "Escudo Rúnico", descricao: "Reação quando outra criatura visível a até 18 m é atingida por ataque: força o atacante a rolar novamente e aceitar o novo resultado. Usos = bônus de proficiência, recuperados em descanso longo." },
       ],
       10: [
-        { nome: "Grande Estatura", descricao: "Aumenta dano e tamanho.", },
+        { nome: "Grande Estatura", descricao: "Ao ganhar, rola 3d4 e aumenta a altura nesse número de polegadas (permanente); o dano extra do Poder do Gigante sobe para 1d8." },
       ],
       15: [
-        { nome: "Maestria Rúnica", descricao: "Pode usar runas mais vezes." },
+        { nome: "Mestre das Runas", descricao: "Cada runa conhecida pode ser ativada 2 vezes (antes: 1); recupera os usos em descanso curto ou longo." },
       ],
       18: [
-        { nome: "Forma do Colosso", descricao: "Transformação poderosa em gigante." },
+        { nome: "Colosso Rúnico", descricao: "O dano extra do Poder do Gigante sobe para 1d10; ao usar, pode virar Enorme (em vez de Grande) e o alcance aumenta em 1,5 m." },
       ]
     },
     runas: {
@@ -1575,7 +1577,7 @@ export const SUBCLASSES = {
         3: [
           {
             nome: "Runa de Fogo",
-            descricao: "Passivo: vantagem em testes com ferramentas. Ativo: causa dano de fogo extra e prende o alvo em correntes flamejantes."
+            descricao: "Passivo: dobra o bônus de proficiência em testes com ferramentas nas quais é proficiente. Ativo: causa dano de fogo extra e prende o alvo em correntes flamejantes."
           },
           {
           nome: "Runa de Pedra",
@@ -1593,11 +1595,11 @@ export const SUBCLASSES = {
         7: [
           {
           nome: "Runa de Colina",
-          descricao: "Passivo: vantagem contra veneno. Ativo: resistência a dano físico por 1 minuto."
+          descricao: "Passivo: vantagem em resistências contra veneno; resistência a dano de veneno. Ativo: resistência a dano físico por 1 minuto."
           },
           {
-          nome: "Runa de Tempestade",
-          descricao: "Passivo: vantagem em Arcana. Ativo: concede vantagem/desvantagem em ataques ou testes próximos."
+          nome: "Runa da Tempestade",
+          descricao: "Passivo: vantagem em testes de Inteligência (Arcanismo); não pode ser surpreendido enquanto consciente. Ativo: concede vantagem/desvantagem em ataques ou testes próximos."
           }
         ]
       },
@@ -1614,19 +1616,23 @@ export const SUBCLASSES = {
     descricao: "Utiliza energia psíquica para atacar, defender e manipular objetos.",
     features: {
       3: [
-        { nome: "Poder Psíquico", descricao: "Dados psíquicos para defesa, ataque e mobilidade." },
+        { nome: "Poder Psiônico", descricao: "Ganha dados de energia psiônica: quantidade = 2 × bônus de proficiência; dado começa em d6, cresce para d8 no nv 5, d10 no nv 11, d12 no nv 17. Recupera todos em descanso longo; com uma ação bônus, recupera 1 dado gasto (1 vez por descanso curto ou longo)." },
+        { nome: "Golpe Psiônico", descricao: "1 vez por turno, ao acertar e causar dano com arma a alvo a até 9 m, pode gastar 1 dado psiônico para causar dano de energia extra = dado + mod. Int." },
+        { nome: "Campo Protetor", descricao: "Reação quando você ou outra criatura visível a até 9 m sofre dano: gasta 1 dado psiônico e reduz o dano em dado + mod. Int (mín. 1)." },
+        { nome: "Movimento Telecinético", descricao: "Ação: move um objeto de tamanho Grande ou menor ou uma criatura voluntária (que não você) a até 9 m, para outro espaço visível a até 9 m. 1 uso por descanso curto ou longo, ou gastando 1 dado psiônico." },
       ],
       7: [
-        { nome: "Adepto Telecinético", descricao: "Aprimora Movimento Telecinético e permite empurrar ou derrubar o alvo atingido por Golpe Psiônico." },
+        { nome: "Salto Movido a Psi", descricao: "Ação bônus: ganha velocidade de voo igual ao dobro do deslocamento até o fim do turno. 1 uso por descanso curto ou longo, ou gastando 1 dado psiônico." },
+        { nome: "Impulso Telecinético", descricao: "Ao causar dano com Golpe Psiônico, o alvo faz teste de For (CD 8 + prof. + Int) ou cai no chão ou é movido até 3 m horizontalmente." },
       ],
       10: [
-        { nome: "Escudo Psíquico", descricao: "Reduz dano mental." },
+        { nome: "Mente Protegida", descricao: "Resistência a dano psíquico; no início do turno, se estiver enfeitiçado ou amedrontado, pode gastar 1 dado psiônico para encerrar esses efeitos em si." },
       ],
       15: [
-        { nome: "Golpe Telecinético", descricao: "Empurra inimigos com ataques." },
+        { nome: "Baluarte de Força", descricao: "Ação bônus: escolhe um número de criaturas visíveis a até 9 m igual ao mod. Int (mín. 1); cada uma ganha meia cobertura (+2 CA e +2 em testes de Des) por 1 minuto. 1 uso por descanso longo, ou gastando 1 dado psiônico." },
       ],
       18: [
-        { nome: "Mestre Psíquico", descricao: "Recupera recursos psíquicos constantemente." }
+        { nome: "Mestre Telecinético", descricao: "Pode conjurar Telecinesia sem componentes (atributo Int); em cada turno de concentração, pode fazer 1 ataque com arma como ação bônus. 1 uso por descanso longo, ou gastando 1 dado psiônico." }
       ]
     }
   },
@@ -1639,11 +1645,11 @@ export const SUBCLASSES = {
     descricao: "Um estrategista que utiliza manobras táticas e dados de superioridade para controlar o campo de batalha.",
     features: {
       3: [
-        { nome: "Superioridade em Combate", descricao: "Você aprende manobras que gastam dados de superioridade (d8) para efeitos especiais." },
+        { nome: "Superioridade em Combate", descricao: "Aprende 3 manobras; ganha 4 dados de superioridade d8 (5 no nv 7, 6 no nv 15; viram d10 no nv 10 e d12 no nv 18). CD da manobra = 8 + bônus de proficiência + mod. For ou Des (o maior). Recupera os dados gastos em descanso curto ou longo. Só pode usar 1 manobra por ataque.", detalhes: ["Aprende +2 manobras no nv 7 (total 5), +2 no nv 10 (total 7) e +2 no nv 15 (total 9). Pode trocar uma manobra ao aprender novas."] },
         { nome: "Estudante da Guerra", descricao: "Ganha proficiência em uma ferramenta artesanal." }
       ],
       7: [
-        { nome: "Conhecer o Inimigo", descricao: "Você pode avaliar capacidades de combate de um inimigo observando-o." }
+        { nome: "Conhecer o Inimigo", descricao: "Após observar ou interagir por 1 minuto com uma criatura fora de combate, o Mestre revela 2 comparações (maior/menor/igual): For, Des, Con, CA, PV atual, nível total de classe, nível de Guerreiro." }
       ],
       10: [
         { nome: "Superioridade Aprimorada", descricao: "Seus dados de superioridade tornam-se d10." }
@@ -1665,16 +1671,16 @@ export const SUBCLASSES = {
     descricao: "Líder marcial que mantém aliados firmes em batalha por meio de bravura, comando e presença régia.",
     features: {
       3: [
-        { nome: "Grito de Incentivo", descricao: "Ao usar Segundo Fôlego, pode curar aliados próximos que possam ver ou ouvir você." }
+        { nome: "Grito de Incentivo", descricao: "Ao usar Retomar Fôlego, até 3 aliados a até 18 m que possam ver ou ouvir você recuperam PV igual ao seu nível de Guerreiro." }
       ],
       7: [
-        { nome: "Emissário Real", descricao: "Recebe proficiência e expertise social aprimorada para agir como representante e líder." }
+        { nome: "Emissário Real", descricao: "Ganha proficiência em Persuasão (ou outra perícia de Carisma se já tiver); dobra o bônus de proficiência em testes de Persuasão." }
       ],
       10: [
         { nome: "Surto Inspirador", descricao: "Ao usar Surto de Ação, permite que um aliado faça um ataque com a própria reação." }
       ],
       15: [
-        { nome: "Baluarte", descricao: "Ao usar Indomável, pode permitir que um aliado repita o mesmo teste de resistência." }
+        { nome: "Baluarte", descricao: "Ao usar Indomável para repetir resistência de Int, Sab ou Car, 1 aliado a até 18 m que falhou no mesmo efeito pode repetir também." }
       ],
       18: [
         { nome: "Surto Inspirador Aprimorado", descricao: "Seu Surto Inspirador passa a permitir que dois aliados ataquem em vez de um." }
@@ -1690,18 +1696,19 @@ export const SUBCLASSES = {
     descricao: "Um guerreiro disciplinado que utiliza determinação e foco para superar desafios em combate.",
     features: {
       3: [
-        { nome: "Espírito Lutador", descricao: "Como ação bônus, ganha vantagem em ataques e PV temporários." },
+        { nome: "Proficiência Adicional", descricao: "Ganha proficiência em História, Intuição, Atuação ou Persuasão; ou aprende um idioma à escolha." },
+        { nome: "Espírito de Luta", descricao: "Ação bônus: todos os ataques com arma neste turno têm vantagem; ganha 5 PV temporários (10 no nv 10, 15 no nv 15). 3 usos, recuperados em descanso longo." },
       ],
       7: [
-        { nome: "Elegância Cortesã", descricao: "Adiciona Sabedoria em testes sociais." },
+        { nome: "Cortesão Elegante", descricao: "Soma o mod. Sab a testes de Carisma (Persuasão); ganha proficiência em resistência de Sabedoria (ou Int ou Car, se já tiver)." },
       ],
       10: [{ nome: "Espírito Incansável", descricao: "Recupera uso de Espírito Lutador ao rolar iniciativa." },
       ],
       15: [
-        { nome: "Golpe Rápido", descricao: "Pode trocar vantagem por ataque adicional." },
+        { nome: "Golpe Rápido", descricao: "1 vez por turno, ao fazer a ação de Ataque com vantagem em uma jogada contra um alvo, pode abrir mão da vantagem para fazer 1 ataque extra contra o mesmo alvo." },
       ],
       18: [
-        { nome: "Força Antes da Morte", descricao: "Pode agir mesmo ao cair a 0 PV." }
+        { nome: "Força Antes da Morte", descricao: "Reação ao sofrer dano que o reduziria a 0 PV (sem matá-lo instantaneamente): adia a inconsciência e ganha imediatamente 1 turno extra; se sofrer dano com 0 PV nesse turno, conta como falha em teste de morte normalmente; ao fim do turno extra, se ainda tiver 0 PV, cai inconsciente. 1 uso por descanso longo." }
       ]
     }
   },

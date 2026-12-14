@@ -100,13 +100,13 @@ const EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_10 = {
   "druida-pastor": ["Espírito Guardião"],
   "druida-esporos": ["Esporos em Expansão"],
   "druida-sonhos": ["Caminhos Ocultos"],
-  "guerreiro-arqueiro-arcano": ["Tiro Aprimorado"],
-  "guerreiro-campeao": ["Estilo de Combate Adicional"],
-  "guerreiro-cavaleiro": ["Mantenha a Formação"],
-  "guerreiro-cavaleiro-arcano": ["Golpe Místico"],
-  "guerreiro-cavaleiro-do-eco": ["Sombra Protetora"],
+  "guerreiro-arqueiro-arcano": ["Tiro Arcano (4ª opção)"],
+  "guerreiro-campeao": ["Estilo de Luta Adicional"],
+  "guerreiro-cavaleiro": ["Segurar a Linha"],
+  "guerreiro-cavaleiro-arcano": ["Golpe Arcano"],
+  "guerreiro-cavaleiro-do-eco": ["Mártir das Sombras"],
   "guerreiro-cavaleiro-runico": ["Grande Estatura"],
-  "guerreiro-guerreiro-psiquico": ["Escudo Psíquico"],
+  "guerreiro-guerreiro-psiquico": ["Mente Protegida"],
   "guerreiro-mestre-de-batalha": ["Superioridade Aprimorada"],
   "guerreiro-porta-estandarte": ["Surto Inspirador"],
   "guerreiro-samurai": ["Espírito Incansável"],
@@ -266,7 +266,7 @@ test("fluxos oficiais de nivel 10 ficam estruturados fora do smoke DOM", () => {
 
   const editor5eSource = readFileSync(new URL("../../src/editors/5e/main.js", import.meta.url), "utf8");
   assert.match(editor5eSource, /entry\.classId === "bardo"[\s\S]*entry\.level >= 10[\s\S]*Expertise \(nível 10\)/);
-  assert.match(editor5eSource, /entry\.subclassData\?\.id === "guerreiro-campeao"[\s\S]*entry\.level >= 10[\s\S]*Estilo de Combate Adicional/);
+  assert.match(editor5eSource, /entry\.subclassData\?\.id === "guerreiro-campeao"[\s\S]*entry\.level >= 10[\s\S]*Estilo de Luta Adicional/);
 
   assert.deepEqual(CLASS_FEAT_OPTION_LEVELS.ladino, [4, 8, 10, 12, 16, 19]);
   assert.equal(getDefinition(FEATURE_CHOICE_DEFINITIONS_5E.classes.patrulheiro, "natural-explorer").picksByLevel[LEVEL_10], 3);

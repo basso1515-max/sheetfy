@@ -2360,6 +2360,9 @@ function hydrateRaceCatalog(catalog = {}) {
     const selectedRaceDetails = collectSelectedRaceDetails(raceDetailSources);
     const raceTraits = getRaceTraitList(race, subrace, selectedRaceDetails);
     const subclassAdjustments = collectSubclassSkillAdjustments(classEntries);
+    const selectedSubclassProficiencies = collectSelectedSubclassProficiencyChoices(
+      collectSubclassProficiencyChoiceSources(classEntries)
+    );
     const backgroundFixedSkills = Array.from((bg?.pericias || []).map((skillKey) => resolveSkillKey(skillKey)).filter(Boolean));
     const racialFixedSkills = Array.from(collectFixedSkillProficienciesFromTraits(raceTraits));
     const subclassFixedSkills = Array.from(subclassAdjustments.fixedSkills);
@@ -2367,6 +2370,10 @@ function hydrateRaceCatalog(catalog = {}) {
     const fixedSkills = new Set(backgroundFixedSkills);
     racialFixedSkills.forEach((skillKey) => fixedSkills.add(skillKey));
     subclassFixedSkills.forEach((skillKey) => fixedSkills.add(skillKey));
+    selectedSubclassProficiencies
+      .map((choice) => choice.option?.skillKey)
+      .filter(Boolean)
+      .forEach((skillKey) => fixedSkills.add(skillKey));
     featFixedSkills.forEach((skillKey) => fixedSkills.add(skillKey));
     const choiceSources = [];
 
@@ -3315,7 +3322,8 @@ function hydrateRaceCatalog(catalog = {}) {
   }
 
   function collectFeatureChoiceSources({ classEntries = null } = {}) {
-    return normalizeFeatureClassEntries(classEntries)
+    const entries = normalizeFeatureClassEntries(classEntries);
+    const sources = entries
       .flatMap((entry) => getFeatureChoiceDefinitionsForEntry(entry)
         .map((definition) => {
           const picks = getFeatureChoicePickCount(definition, entry);
@@ -3333,6 +3341,32 @@ function hydrateRaceCatalog(catalog = {}) {
           };
         })
         .filter(Boolean));
+
+    const selectedStyles = collectSelectedFightingStyles(collectFightingStyleChoiceSources({ classEntries: entries }));
+    selectedStyles.forEach((selection) => {
+      if (selection.styleId !== "tecnica-superior") return;
+      const entry = entries.find((candidate) => String(selection.slotKey || "").startsWith(`${candidate.uid}:`));
+      if (!entry) return;
+      const definition = {
+        id: "superior-technique-maneuver",
+        kind: "class",
+        featureLabel: "Técnica Superior",
+        selectionLabel: "Manobra",
+        help: "Escolha uma manobra da lista do Mestre de Batalha. O dado de superioridade desta opção é d6.",
+        required: true,
+        options: BATTLE_MASTER_MANEUVERS_5E,
+      };
+      sources.push({
+        ...definition,
+        key: buildFeatureChoiceSourceKey(entry, definition),
+        entry,
+        picks: 1,
+        ownerLabel: `${entry.classData?.nome || entry.classLabel}: Técnica Superior`,
+        title: definition.featureLabel,
+      });
+    });
+
+    return sources;
   }
 
   function getCurrentFeatureChoiceSelectionMap() {
@@ -3798,6 +3832,32 @@ function hydrateRaceCatalog(catalog = {}) {
   function getSubclassProficiencyChoiceOptions(source, slotIndex = 0) {
     const optionSet = getSubclassProficiencyChoiceOptionSet(source, slotIndex);
     switch (optionSet) {
+      case "knight-bonus-proficiency":
+      case "samurai-bonus-proficiency": {
+        const skillKeys = optionSet === "knight-bonus-proficiency"
+          ? ["adestrar-animais", "historia", "intuicao", "atuacao", "persuasao"]
+          : ["historia", "intuicao", "atuacao", "persuasao"];
+        const skillOptions = skillKeys.map((skillKey) => {
+          const skill = SKILLS.find((item) => item.key === skillKey);
+          return skill ? {
+            value: `skill:${skill.key}`,
+            label: `Perícia: ${skill.nome}`,
+            proficiencyLabel: skill.nome,
+            summary: `Ganha proficiência em ${skill.nome}.`,
+            skillKey: skill.key,
+            grants: ["skill"],
+          } : null;
+        }).filter(Boolean);
+        const languageOptions = LANGUAGE_OPTIONS.map((language) => ({
+          value: `language:${language.id}`,
+          label: `Idioma: ${language.label}`,
+          proficiencyLabel: language.label,
+          summary: `Aprende o idioma ${language.label}.`,
+          languageId: language.id,
+          grants: ["language"],
+        }));
+        return [...skillOptions, ...languageOptions];
+      }
       case "artisan-tools":
         return buildSubclassProficiencyToolOptions("artisanTools", "Ferramentas artesanais", "Proficiência com");
       case "gaming-sets":
@@ -3848,7 +3908,7 @@ function hydrateRaceCatalog(catalog = {}) {
           slotKey,
           value,
           option,
-          grants: source.grants || [],
+          grants: option.grants || source.grants || [],
         });
       }
     });
@@ -3869,6 +3929,7 @@ function hydrateRaceCatalog(catalog = {}) {
 
   function collectSelectedSubclassProficiencyLabels(selectedChoices = []) {
     return dedupeStringList((Array.isArray(selectedChoices) ? selectedChoices : [])
+      .filter((choice) => !(choice?.grants || choice?.source?.grants || []).includes("language"))
       .map((choice) => choice?.option?.proficiencyLabel || choice?.option?.label || choice?.value)
       .filter(Boolean)
       .map((label) => lowercaseFirst(label)));
@@ -7695,6 +7756,30 @@ function hydrateRaceCatalog(catalog = {}) {
       });
     });
 
+    (state.selectedFightingStyles || []).forEach((selection) => {
+      const owner = classEntries.find((entry) => String(selection?.slotKey || "").startsWith(`${entry.uid}:`));
+      const style = selection?.styleId;
+      const sourceClassId = style === "guerreiro-abencoado" ? "clerigo" : style === "guerreiro-druidico" ? "druida" : "";
+      if (!owner || !sourceClassId) return;
+      const allowedSpellIds = SPELL_LIST
+        .filter((spell) => Number(spell?.nivel || 0) === 0 && (spell.normalizedClasses || []).includes(sourceClassId))
+        .map((spell) => spell.id);
+      sources.push(buildSubclassSpellSource({
+        state,
+        entry: owner,
+        sourceKeySuffix: `fighting-style-${style}`,
+        featureLabel: FIGHTING_STYLE_DEFINITIONS[style]?.label || "Estilo de Luta",
+        sourceClassId,
+        ability: style === "guerreiro-abencoado" ? "car" : "sab",
+        cantripLimit: 2,
+        spellLimit: 0,
+        maxSpellLevel: 0,
+        allowedSpellIds,
+        showInPicker: true,
+        selectionLabel: `Truques de ${sourceClassId === "clerigo" ? "Clérigo" : "Druida"}`,
+      }));
+    });
+
     return sources;
   }
 
@@ -8795,7 +8880,7 @@ function hydrateRaceCatalog(catalog = {}) {
       }
 
       if (entry.subclassData?.id === "guerreiro-campeao" && entry.level >= 10) {
-        const grant = buildFightingStyleGrant(`${entry.uid}:champion-style:10`, `${entry.subclassData.nome}: Estilo de Combate Adicional`, entry.classData?.escolhas?.estilosLuta || []);
+        const grant = buildFightingStyleGrant(`${entry.uid}:champion-style:10`, `${entry.subclassData.nome}: Estilo de Luta Adicional`, entry.classData?.escolhas?.estilosLuta || []);
         if (grant) grants.push(grant);
       }
     });
@@ -12980,9 +13065,27 @@ function hydrateRaceCatalog(catalog = {}) {
       ? Math.max(0, Number(attackOptions.rageDamageBonus) || 0)
       : 0;
     const divineStrikeDamageDice = Math.max(0, Number(attackOptions.divineStrikeDamageDice) || 0);
-    const damageLabel = formatWeaponDamage(weapon, abilityMod);
+    const properties = new Set(weapon.propriedades || []);
+    const duelingDamageBonus = activeStyles.has("duelismo") && attackOptions.singleWeaponEquipped
+      && weapon.tipo === "corpo-a-corpo" && !properties.has("twoHanded") ? 2 : 0;
+    const thrownDamageBonus = activeStyles.has("armas-arremesso")
+      && weapon.tipo === "distancia" && properties.has("thrown") ? 2 : 0;
+    const offHandDamageBonus = activeStyles.has("duas-armas") && attackOptions.offHand && properties.has("light")
+      ? abilityMod
+      : 0;
+    const flatStyleDamageBonus = duelingDamageBonus + thrownDamageBonus + offHandDamageBonus;
+    const damageLabel = formatWeaponDamage(weapon, abilityMod + flatStyleDamageBonus);
     const damageNotes = [];
     if (rageDamageBonus) damageNotes.push(`dano +${rageDamageBonus} em Fúria`);
+    if (activeStyles.has("armas-grandes") && (properties.has("twoHanded") || properties.has("versatile"))) {
+      damageNotes.push("Armas Grandes: se empunhada com duas mãos, pode rerrolar os dados de dano que mostrarem 1 ou 2");
+    }
+    if (activeStyles.has("combate-desarmado") && weapon.id === "golpe-desarmado") {
+      damageNotes.push("pode causar 1d4 contundente a uma criatura agarrada no início do seu turno");
+    }
+    if (attackOptions.criticalRange && attackOptions.criticalRange !== "20") {
+      damageNotes.push(`crítico em ${attackOptions.criticalRange}`);
+    }
     if (divineStrikeDamageDice) {
       damageNotes.push(`Ataque Divino +${divineStrikeDamageDice}d8 do mesmo tipo da arma (1 vez por turno)`);
     }
@@ -13176,8 +13279,13 @@ function hydrateRaceCatalog(catalog = {}) {
       ? [`Conjuração Potente: adicione ${fmtSigned(mods.sab || 0)} ao dano dos truques de clérigo selecionados (${formatList(clericCantrips)}).`]
       : [];
     const infusionState = state?.artificerInfusionState || collectArtificerInfusionSelectionState(resolvedClassEntries);
+    const championLevel = Math.max(0, ...(resolvedClassEntries || [])
+      .filter((entry) => entry?.subclassData?.id === "guerreiro-campeao")
+      .map((entry) => Number(entry.level || 0)));
+    const criticalRange = championLevel >= 15 ? "18–20" : championLevel >= 3 ? "19–20" : "20";
+    const weapons = equipmentLoadout.weapons || [];
     const lines = (equipmentLoadout.weapons || [])
-      .map((weapon) => buildWeaponAttackEntry(
+      .map((weapon, weaponIndex) => buildWeaponAttackEntry(
         weapon,
         mods,
         pb,
@@ -13188,10 +13296,28 @@ function hydrateRaceCatalog(catalog = {}) {
           isMagical: isWeaponMagicalFromActiveArtificerInfusion(weapon, infusionState),
           rageDamageBonus,
           divineStrikeDamageDice,
+          singleWeaponEquipped: weapons.length === 1,
+          offHand: weaponIndex === 1 && weapons.length > 1
+            && (weapons[0]?.propriedades || []).includes("light")
+            && (weapons[1]?.propriedades || []).includes("light"),
+          criticalRange,
         }
       ))
       .filter(Boolean)
-      .slice(0, 3);
+      .slice(0, activeStyles.has("combate-desarmado") ? 2 : 3);
+
+    if (activeStyles.has("combate-desarmado")) {
+      const hasShield = (equipmentLoadout.armors || []).some((armor) => armor?.categoria === "escudo");
+      const unarmedDie = weapons.length === 0 && !hasShield ? "1d8" : "1d6";
+      const unarmedEntry = buildWeaponAttackEntry({
+        id: "golpe-desarmado",
+        nome: "Golpe Desarmado",
+        tipo: "corpo-a-corpo",
+        propriedades: [],
+        dano: { dado: unarmedDie, tipo: "concussao" },
+      }, mods, pb, true, activeStyles, { criticalRange });
+      if (lines.length < 3) lines.push(unarmedEntry);
+    }
 
     return {
       resumo: buildAttackAndSpellSummary(lines, spellPageData, spellContext, state.units?.distance, featureNotes),
@@ -16259,6 +16385,9 @@ function buildSpellChecklistMarkup(spells, source, sourceMap = new Map(), duplic
       ...((state?.background?.idiomasFixos || []).map(formatLanguageLabel)),
       ...Array.from(collectFeatFixedLanguageIds(state?.selectedFeats)).map(formatLanguageLabel),
       ...((state?.selectedLanguages || []).map((entry) => entry?.label || formatLanguageLabel(entry?.languageId))),
+      ...((state?.selectedSubclassProficiencyChoices || [])
+        .filter((choice) => (choice?.grants || []).includes("language"))
+        .map((choice) => formatLanguageLabel(choice.option?.languageId || ""))),
     ]);
   }
 
@@ -16278,6 +16407,10 @@ function buildSpellChecklistMarkup(spells, source, sourceMap = new Map(), duplic
 
   function buildClassFeatureSectionLines(state, entry) {
     const lines = [];
+
+    if (entry.classId === "guerreiro") {
+      lines.push(`Ataques na ação Atacar: ${getExtraAttackCountForEntry(entry)} por ação.`);
+    }
 
     const classFeatureLines = collectClassFeatureLines(entry);
     if (classFeatureLines.length) {

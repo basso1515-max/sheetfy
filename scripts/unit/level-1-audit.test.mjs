@@ -194,7 +194,7 @@ test("matriz 2024 declara exatamente os recursos de classe e subclasse de nivel 
 test("texto de nivel 1 fica normalizado e alinhado aos resumos", () => {
   assert.match(getFeature(CLASSES_5E.bruxo, "Patrono Sobrenatural").descricao, /patrono/i);
   assert.match(getFeature(CLASSES_5E.feiticeiro, "Origem Feiticeira").descricao, /linhagem|manifestação/i);
-  assert.match(getFeature(CLASSES_5E.guerreiro, "Retomar Fôlego").descricao, /pontos de vida/i);
+  assert.match(getFeature(CLASSES_5E.guerreiro, "Retomar Fôlego").descricao, /PV.*1d10.*nível de Guerreiro/i);
   assert.match(getFeature(CLASSES_5E.paladino, "Cura pelas Mãos").detalhes.join(" "), /nível de paladino × 5/i);
   assert.doesNotMatch(JSON.stringify(EXPECTED_5E_CLASS_FEATURES_LEVEL_1), /Second Wind|Lay on Hands|Sorcerosa|Patrocínio do Patrono/);
 
@@ -218,7 +218,7 @@ test("seletores de nivel 1 ficam estruturados fora de checagens soltas", () => {
   Object.values(CLASS_FEATS_2024).forEach((levels) => assert.ok(!levels.includes(LEVEL_1)));
 
   const fighterStyles = CLASSES_5E.guerreiro.escolhas.estilosLuta;
-  assert.equal(fighterStyles.length, 11);
+  assert.equal(fighterStyles.length, 13);
   assert.ok(fighterStyles.every((styleId) => FIGHTING_STYLE_DEFINITIONS[styleId]));
   assert.ok(FIGHTING_STYLE_DEFINITIONS.arquearia);
   assert.equal(getDefinition(FEATURE_CHOICE_DEFINITIONS_5E.classes.patrulheiro, "favored-enemy").picksByLevel[LEVEL_1], 1);

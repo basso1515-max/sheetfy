@@ -70,7 +70,7 @@ const EXPECTED_5E_CLASS_FEATURES_LEVEL_13 = {
   clerigo: [],
   druida: [],
   feiticeiro: [],
-  guerreiro: [],
+  guerreiro: ["Indomável (2 usos)"],
   ladino: [],
   mago: [],
   monge: [],

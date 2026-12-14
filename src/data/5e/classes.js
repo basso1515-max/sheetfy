@@ -752,7 +752,7 @@ export const CLASSES = {
       { grupo: "D", descr: "(a) pacote do explorador OU (b) pacote do masmorrista", armas: [] }
     ],
     escolhas: {
-      estilosLuta: ["arcane-warrior","arquearia","luta-as-cegas","defesa","duelismo","armas-grandes","interceptacao","protecao","armas-arremesso","duas-armas","combate-desarmado"],
+      estilosLuta: ["arquearia","luta-as-cegas","defesa","duelismo","armas-grandes","interceptacao","protecao","armas-arremesso","duas-armas","combate-desarmado","tecnica-superior","guerreiro-abencoado","guerreiro-druidico"],
       talentosSugestao: ["agarrador"]
     },
     features: {
@@ -764,26 +764,30 @@ export const CLASSES = {
         },
         {
           nome: "Retomar Fôlego",
-          descricao: "Recupera pontos de vida como ação bônus.",
-          detalhes: ["Usos: 1 por descanso curto."]
+          descricao: "Como ação bônus no seu turno, recupera PV iguais a 1d10 + seu nível de Guerreiro.",
+          detalhes: ["Usos: 1. Recupera o uso ao terminar um descanso curto ou longo."]
         }
       ],
       2: [
         {
           nome: "Surto de Ação",
-          descricao: "Ganha uma ação adicional no turno.",
-          detalhes: ["Usos: 1 por descanso curto; 2 no nível 17."]
+          descricao: "No seu turno, pode realizar uma ação adicional além da sua ação normal e possível ação bônus.",
+          detalhes: ["Usos: 1. Recupera o uso ao terminar um descanso curto ou longo.", "No nv 17, passa a 2 usos por descanso (só 1 por turno)."]
         }
       ],
       5: [EXTRA_ATTACK_LEVEL_5],
+      11: [{ nome: "Ataque Extra (2)", descricao: "Pode atacar três vezes ao usar a ação de Ataque.", detalhes: [] }],
       9: [
         {
           nome: "Indomável",
-          descricao: "Pode repetir uma salvaguarda falha e usar o novo resultado.",
-          detalhes: [
-            "Recupera o uso ao terminar um descanso longo; ganha usos adicionais em níveis mais altos."
-          ]
+          descricao: "Pode repetir um teste de resistência fracassado e deve usar o novo resultado.",
+          detalhes: ["Usos: 1 no nv 9, 2 no nv 13, 3 no nv 17. Recupera os usos ao terminar um descanso longo."]
         }
+      ],
+      13: [{ nome: "Indomável (2 usos)", descricao: "Pode repetir um teste de resistência fracassado e deve usar o novo resultado.", detalhes: ["Usos: 2. Recupera os usos ao terminar um descanso longo."] }],
+      17: [
+        { nome: "Surto de Ação (2 usos)", descricao: "No seu turno, pode realizar uma ação adicional além da sua ação normal e possível ação bônus.", detalhes: ["Usos: 2 por descanso curto ou longo; só pode usar 1 por turno.", "Indomável passa a 3 usos neste nível."] },
+        { nome: "Indomável (3 usos)", descricao: "Pode repetir um teste de resistência fracassado e deve usar o novo resultado.", detalhes: ["Usos: 3. Recupera os usos ao terminar um descanso longo."] }
       ],
       20: [
         {

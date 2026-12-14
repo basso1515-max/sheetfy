@@ -85,6 +85,24 @@ export const FIGHTING_STYLE_DEFINITIONS = {
     description: "+1 na CA enquanto estiver usando armadura.",
     application: "Automático no cálculo de CA quando uma armadura está equipada.",
   },
+  "tecnica-superior": {
+    id: "tecnica-superior", label: "Técnica Superior", group: "Tático",
+    summary: "Aprende uma manobra e ganha um dado de superioridade d6.",
+    description: "Aprende uma manobra da lista do Mestre de Batalha e ganha um dado de superioridade d6. CD = 8 + bônus de proficiência + Força ou Destreza.",
+    application: "Escolha a manobra nas opções do Mestre de Batalha; o dado é recuperado em descanso curto ou longo.",
+  },
+  "guerreiro-abencoado": {
+    id: "guerreiro-abencoado", label: "Guerreiro Abençoado", group: "Mágico",
+    summary: "Aprende dois truques de Clérigo usando Carisma.",
+    description: "Aprende dois truques da lista de Clérigo usando Carisma; pode substituir um ao ganhar nível de Guerreiro.",
+    application: "Truques registrados no resumo da ficha.",
+  },
+  "guerreiro-druidico": {
+    id: "guerreiro-druidico", label: "Guerreiro Druídico", group: "Mágico",
+    summary: "Aprende dois truques de Druida usando Sabedoria.",
+    description: "Aprende dois truques da lista de Druida usando Sabedoria; pode substituir um ao ganhar nível de Guerreiro.",
+    application: "Truques registrados no resumo da ficha.",
+  },
   duelismo: {
     id: "duelismo",
     label: "Duelismo",
@@ -108,14 +126,6 @@ export const FIGHTING_STYLE_DEFINITIONS = {
     summary: "Com escudo, usa a reação para proteger um aliado adjacente.",
     description: "Com escudo, use sua reação para impor desvantagem ao ataque contra um aliado adjacente.",
     application: "Registrado no resumo; exige escudo e uso da reação.",
-  },
-  "arcane-warrior": {
-    id: "arcane-warrior",
-    label: "Guerreiro Arcano",
-    group: "Mágico",
-    summary: "Aprende dois truques de Mago e pode trocar um deles ao ganhar um nível.",
-    description: "Aprende dois truques de Mago à sua escolha. Inteligência, Sabedoria ou Carisma é o atributo de conjuração para eles. Sempre que ganha um nível, pode substituir um dos truques por outro truque de Mago.",
-    application: "Registrado no resumo; escolha os truques e o atributo de conjuração durante o jogo.",
   },
   "luta-as-cegas": {
     id: "luta-as-cegas",

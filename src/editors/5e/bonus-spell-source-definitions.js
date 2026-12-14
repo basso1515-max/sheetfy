@@ -1,5 +1,20 @@
 export function createBonusSpellSourceDefinitions5e({ getSpellIdsByPredicate = () => [] } = {}) {
   const SUBCLASS_BONUS_PICKER_SOURCE_DEFINITIONS = {
+    "guerreiro-arqueiro-arcano": [
+      {
+        sourceKeySuffix: "arcane-archer-lore-cantrip",
+        featureLabel: "Conhecimento do Arqueiro Arcano",
+        minClassLevel: 3,
+        sourceClassId: null,
+        ability: "int",
+        cantripLimit: 1,
+        spellLimit: 0,
+        maxSpellLevel: 0,
+        showInPicker: true,
+        allowedSpellIds: () => ["prestidigitacao", "oficio-druidico"],
+        selectionLabel: "Truque de Arqueiro Arcano",
+      },
+    ],
     "bardo-conhecimento": [
       {
         sourceKeySuffix: "lore-magical-secrets",

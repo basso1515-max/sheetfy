@@ -515,6 +515,30 @@ export const KENSEI_WEAPON_PICKS_BY_LEVEL = [
   3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5,
 ];
 export const SUBCLASS_PROFICIENCY_CHOICE_DEFINITIONS = {
+  "guerreiro-cavaleiro": [
+    {
+      id: "knight-bonus-proficiency",
+      minLevel: 3,
+      featureLabel: "Proficiência Adicional",
+      selectionLabel: "Perícia ou idioma",
+      help: "Escolha uma perícia da lista do Cavaleiro ou um idioma.",
+      required: true,
+      optionSet: "knight-bonus-proficiency",
+      grants: ["skill"],
+    },
+  ],
+  "guerreiro-samurai": [
+    {
+      id: "samurai-bonus-proficiency",
+      minLevel: 3,
+      featureLabel: "Proficiência Adicional",
+      selectionLabel: "Perícia ou idioma",
+      help: "Escolha uma perícia da lista do Samurai ou um idioma.",
+      required: true,
+      optionSet: "samurai-bonus-proficiency",
+      grants: ["skill"],
+    },
+  ],
   "guerreiro-mestre-de-batalha": [
     {
       id: "student-of-war-artisan-tool",

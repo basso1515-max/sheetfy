@@ -63,7 +63,7 @@ const EXPECTED_5E_CLASS_FEATURES_LEVEL_17 = {
   clerigo: ["Destruir Mortos-Vivos (ND 4)"],
   druida: [],
   feiticeiro: [],
-  guerreiro: [],
+  guerreiro: ["Surto de Ação (2 usos)", "Indomável (3 usos)"],
   ladino: [],
   mago: [],
   monge: [],

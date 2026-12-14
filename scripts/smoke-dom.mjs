@@ -645,10 +645,10 @@ const smokePages = [
           { className: "Guerreiro", subclassId: "guerreiro-arqueiro-arcano", expected: "Tiro Constante" },
           { className: "Guerreiro", subclassId: "guerreiro-campeao", expected: "Crítico Superior" },
           { className: "Guerreiro", subclassId: "guerreiro-cavaleiro", expected: "Investida Feroz" },
-          { className: "Guerreiro", subclassId: "guerreiro-cavaleiro-arcano", expected: "Investida Arcana" },
-          { className: "Guerreiro", subclassId: "guerreiro-cavaleiro-do-eco", expected: "Eco Aprimorado" },
-          { className: "Guerreiro", subclassId: "guerreiro-cavaleiro-runico", expected: "Maestria Rúnica" },
-          { className: "Guerreiro", subclassId: "guerreiro-guerreiro-psiquico", expected: "Golpe Telecinético" },
+          { className: "Guerreiro", subclassId: "guerreiro-cavaleiro-arcano", expected: "Carga Arcana" },
+          { className: "Guerreiro", subclassId: "guerreiro-cavaleiro-do-eco", expected: "Recuperar Potencial" },
+          { className: "Guerreiro", subclassId: "guerreiro-cavaleiro-runico", expected: "Mestre das Runas" },
+          { className: "Guerreiro", subclassId: "guerreiro-guerreiro-psiquico", expected: "Baluarte de Força" },
           { className: "Guerreiro", subclassId: "guerreiro-mestre-de-batalha", expected: "Implacável" },
           { className: "Guerreiro", subclassId: "guerreiro-porta-estandarte", expected: "Baluarte" },
           { className: "Guerreiro", subclassId: "guerreiro-samurai", expected: "Golpe Rápido" },
@@ -770,13 +770,13 @@ const smokePages = [
           { className: "Feiticeiro", subclassId: "feiticeiro-draconico", expected: "Presença Dracônica" },
           { className: "Feiticeiro", subclassId: "feiticeiro-magia-selvagem", expected: "Surto Supremo" },
           { className: "Feiticeiro", subclassId: "feiticeiro-mente-aberrante", expected: "Mente Suprema" },
-          { className: "Guerreiro", subclassId: "guerreiro-arqueiro-arcano", expected: "Tiro Aprimorado Superior" },
+          { className: "Guerreiro", subclassId: "guerreiro-arqueiro-arcano", expected: "Tiro Arcano Aprimorado" },
           { className: "Guerreiro", subclassId: "guerreiro-campeao", expected: "Sobrevivente" },
           { className: "Guerreiro", subclassId: "guerreiro-cavaleiro", expected: "Defensor Vigilante" },
           { className: "Guerreiro", subclassId: "guerreiro-cavaleiro-arcano", expected: "Magia de Guerra Aprimorada" },
-          { className: "Guerreiro", subclassId: "guerreiro-cavaleiro-do-eco", expected: "Legião de Ecos" },
-          { className: "Guerreiro", subclassId: "guerreiro-cavaleiro-runico", expected: "Forma do Colosso" },
-          { className: "Guerreiro", subclassId: "guerreiro-guerreiro-psiquico", expected: "Mestre Psíquico" },
+          { className: "Guerreiro", subclassId: "guerreiro-cavaleiro-do-eco", expected: "Legião de Um" },
+          { className: "Guerreiro", subclassId: "guerreiro-cavaleiro-runico", expected: "Colosso Rúnico" },
+          { className: "Guerreiro", subclassId: "guerreiro-guerreiro-psiquico", expected: "Mestre Telecinético" },
           { className: "Guerreiro", subclassId: "guerreiro-mestre-de-batalha", expected: "Superioridade Suprema" },
           { className: "Guerreiro", subclassId: "guerreiro-porta-estandarte", expected: "Surto Inspirador Aprimorado" },
           { className: "Guerreiro", subclassId: "guerreiro-samurai", expected: "Força Antes da Morte" },
@@ -912,8 +912,8 @@ const smokePages = [
 
         setClassLevel("Guerreiro", 15);
         const fighterStyleIds = new Set(Array.from(fightingStyleSelects()[0]?.options || []).map((option) => option.value).filter(Boolean));
-        const expectedFighterStyleIds = ["arcane-warrior", "arquearia", "luta-as-cegas", "defesa", "duelismo", "armas-grandes", "interceptacao", "protecao", "armas-arremesso", "duas-armas", "combate-desarmado"];
-        assert(expectedFighterStyleIds.every((styleId) => fighterStyleIds.has(styleId)) && fighterStyleIds.size === 11, "Guerreiro 5e não exibiu as 11 opções de Estilo de Luta.");
+        const expectedFighterStyleIds = ["arquearia", "luta-as-cegas", "defesa", "duelismo", "armas-grandes", "interceptacao", "protecao", "armas-arremesso", "duas-armas", "combate-desarmado", "tecnica-superior", "guerreiro-abencoado", "guerreiro-druidico"];
+        assert(expectedFighterStyleIds.every((styleId) => fighterStyleIds.has(styleId)) && fighterStyleIds.size === 13, "Guerreiro 5e não exibiu as 13 opções de Estilo de Luta.");
         setValue("#arquetipo", "guerreiro-mestre-de-batalha", ["change"]);
         assert(selectsForFeatureKind("subclass", "battle-master-maneuvers").length === 9, "Mestre de Batalha 5e não abriu 9 manobras no nível 15.");
         chooseFeatureKind("subclass", "battle-master-maneuvers", "precision-attack", 0);
