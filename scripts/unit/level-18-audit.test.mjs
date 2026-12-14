@@ -158,6 +158,8 @@ test("matriz 5e: classes e subclasses declaram exatamente os recursos de nivel 1
           ? ["Canalizar Divindade (3/rest)"]
         : cls.id === "druida"
           ? ["Corpo Atemporal", "Magias de Besta"]
+        : cls.id === "monge"
+          ? ["Corpo Vazio"]
         : [];
     assert.deepEqual(featureNamesAtLevel(cls), expected, `${cls.id} 5e recursos de classe no nivel 18`);
   });

@@ -1442,7 +1442,7 @@ export const SUBCLASSES = {
     fonte: "PHB",
     nivel: 3,
     descricao: "Um mestre da força física bruta, que aprimora sua capacidade de combate direto ao máximo.",
-    features: { 
+    features: {
       3: [
         { nome: "Crítico Aprimorado", descricao: "Seus ataques com arma causam acerto crítico com resultado 19 ou 20 no d20." },
       ],
@@ -1497,7 +1497,7 @@ export const SUBCLASSES = {
     descricao: "Um guerreiro que combina combate marcial com magia arcana, focado em abjuração e evocação.",
     features: {
       3: [
-        { nome: "Conjuração", descricao: "Você aprende magias de mago (foco em abjuração e evocação)."}, 
+        { nome: "Conjuração", descricao: "Você aprende magias de mago (foco em abjuração e evocação)."},
         { nome: "Vínculo com Arma", descricao: "Ritual de 1 hora vincula até 2 armas; a arma vinculada não pode ser desarmada (salvo se ficar incapacitado); com uma ação bônus, pode teletransportá-la de volta à mão se estiver no mesmo plano."}
       ],
       7: [
@@ -2221,16 +2221,16 @@ export const SUBCLASSES = {
     descricao: "Canaliza ki em rajadas radiantes e explosões de luz solar concentrada.",
     features: {
       3: [
-        { nome: "Raio Solar Radiante", descricao: "Substitui ataques por disparos radiantes à distância que escalam com seu dado marcial." }
+        { nome: "Raio Solar Radiante", descricao: "Novo ataque na ação Atacar: ataque mágico à distância, alcance 9 m, proficiente, soma mod. DES ao ataque e ao dano; dano radiante igual ao dado de Artes Marciais. Ao usar Atacar com esse ataque, pode gastar 1 ki para fazê-lo 2 vezes como ação bônus." }
       ],
       6: [
-        { nome: "Golpe do Arco Ardente", descricao: "Gasta ki para lançar uma onda de energia radiante em cone após atingir com seus raios." }
+        { nome: "Golpe do Arco Ardente", descricao: "Logo após a ação Atacar, gaste 2 ki para conjurar Mãos Flamejantes como ação bônus; pode gastar ki extra para elevar a magia (+1 nível por ki), com teto total de ki igual à metade do seu nível de Monge." }
       ],
       11: [
-        { nome: "Explosão Solar Ardente", descricao: "Cria uma esfera radiante explosiva que fere criaturas em área." }
+        { nome: "Explosão Solar Ardente", descricao: "Ação: orbe até 45 m, esfera de 6 m de raio; salvaguarda de CON (CD de ki) ou 2d6 de dano radiante (sem metade em sucesso). Pode gastar até +3 ki, cada um soma +2d6 (máx. 8d6). Sem custo base de ki." }
       ],
       17: [
-        { nome: "Escudo Solar", descricao: "Emite luz intensa e pune inimigos que o acertam em combate corpo a corpo." }
+        { nome: "Escudo Solar", descricao: "Emite luz forte em 9 m e luz fraca por mais 9 m (apagar/restaurar com ação bônus). Se uma criatura o acertar com ataque corpo a corpo enquanto a luz brilha, pode usar sua reação para causar dano radiante igual a 5 + mod. SAB." }
       ]
     }
   },
@@ -2243,16 +2243,16 @@ export const SUBCLASSES = {
     descricao: "Manifesta um corpo astral.",
     features: {
       3: [
-        { nome: "Braços Astrais", descricao: "Ataques com alcance aumentado." }
+        { nome: "Braços do Eu Astral", descricao: "Ação bônus + 1 ki: invoca os braços por 10 minutos. Ao invocar, cada criatura à escolha visível a até 3 m faz salvaguarda de DES (CD de ki) ou sofre dano de energia igual a 2 rolagens do dado de Artes Marciais. Enquanto ativos: pode usar mod. SAB em vez de FOR em testes e salvaguardas de FOR; golpes desarmados com os braços têm alcance +1,5 m, podem usar mod. SAB em ataque e dano e causam dano de energia." }
       ],
       6: [
-        { nome: "Semblante do Eu Astral", descricao: "Manifesta um semblante astral que aprimora visão, Intuição e Intimidação e permite falar diretamente à mente de uma criatura." }
+        { nome: "Semblante do Eu Astral", descricao: "Ação bônus (ou parte da ação bônus dos braços) + 1 ki, por 10 minutos: vê normalmente em escuridão mágica e não mágica até 36 m; vantagem em Intuição e Intimidação; pode falar só para 1 criatura visível a até 18 m." }
       ],
       11: [
-        { nome: "Corpo Astral", descricao: "Aumenta defesa e mobilidade." }
+        { nome: "Corpo do Eu Astral", descricao: "Com braços e semblante ativos, o corpo aparece: reação ao sofrer dano ácido, frio, fogo, energia, elétrico ou trovejante reduz o dano em 1d10 + mod. SAB (mín. 1); 1 vez por turno, ao acertar com os braços, causa dano extra igual ao dado de Artes Marciais." }
       ],
       17: [
-        { nome: "Forma Completa", descricao: "Avatar astral poderoso." }
+        { nome: "Eu Astral Despertado", descricao: "Ação bônus + 5 ki: invoca braços, semblante e corpo despertos por 10 minutos; +2 na CA; com Ataque Extra, pode fazer 3 ataques em vez de 2 se todos forem com os braços astrais." }
       ]
     }
   },
@@ -2265,17 +2265,18 @@ export const SUBCLASSES = {
     descricao: "Equilibra cura e dano.",
     features: {
       3: [
-        { nome: "Mão da Cura", descricao: "Cura aliados com ki." },
-        { nome: "Mão do Dano", descricao: "Causa dano adicional." }
+        { nome: "Instrumentos da Misericórdia", descricao: "Ganha proficiência em Intuição e Medicina e em kit de herbalismo; ganha uma máscara especial." },
+        { nome: "Mão da Cura", descricao: "Ação + 1 ki: toque uma criatura e restaure PV iguais ao dado de Artes Marciais + mod. SAB. Na Rajada de Golpes, pode substituir 1 golpe desarmado por Mão da Cura sem gastar o ki da cura." },
+        { nome: "Mão do Dano", descricao: "1 vez por turno, ao acertar um golpe desarmado, gaste 1 ki para causar dano necrótico extra igual ao dado de Artes Marciais + mod. SAB." }
       ],
       6: [
-        { nome: "Toque Médico", descricao: "Mão Curativa também encerra doença, Cegueira, Surdez, Paralisia, Envenenamento ou Atordoamento; Mão do Dano pode impor Envenenado até o fim do próximo turno sem salvaguarda." }
+        { nome: "Toque Médico", descricao: "Mão da Cura também encerra doença, Cegueira, Surdez, Paralisia, Envenenamento ou Atordoamento; Mão do Dano pode impor Envenenado até o fim do próximo turno sem salvaguarda." }
       ],
       11: [
-        { nome: "Fluxo Vital", descricao: "Cura e dano aprimorados." }
+        { nome: "Rajada de Cura e Dano", descricao: "Na Rajada de Golpes, pode substituir cada golpe desarmado por Mão da Cura sem gastar o ki da cura; e pode usar Mão do Dano em um golpe da Rajada sem gastar o ki dela (ainda 1 vez por turno)." }
       ],
       17: [
-        { nome: "Mestre da Misericórdia", descricao: "Cura massiva e dano elevado." }
+        { nome: "Mão da Misericórdia Suprema", descricao: "Ação: toque um cadáver morto há até 24 horas e gaste 5 ki; ele volta à vida com PV iguais a 4d10 + mod. SAB, removendo cego, surdo, paralisado, envenenado e atordoado. 1 uso por descanso longo." }
       ]
     }
   },
@@ -2283,21 +2284,21 @@ export const SUBCLASSES = {
     id: "monge-morte-ampla",
     classeBase: "monge",
     nome: "Caminho da Morte Longa",
-    fonte: "XGtE",
+    fonte: "SCAG",
     nivel: 3,
     descricao: "Estuda a morte para extrair poder, resistência e terror do instante final.",
     features: {
       3: [
-        { nome: "Toque da Morte", descricao: "Ao reduzir uma criatura próxima a 0 pontos de vida, recebe pontos de vida temporários." }
+        { nome: "Toque da Morte", descricao: "Ao reduzir uma criatura a até 1,5 m a 0 PV, ganha PV temporários iguais a mod. SAB + nível de Monge (mín. 1)." }
       ],
       6: [
-        { nome: "Hora da Ceifa", descricao: "Assusta criaturas ao seu redor com uma explosão de presença mortal." }
+        { nome: "Hora da Ceifa", descricao: "Ação: cada criatura a até 9 m que possa vê-lo faz salvaguarda de SAB (CD de ki) ou fica amedrontada de você até o fim do seu próximo turno. Sem custo de ki." }
       ],
       11: [
-        { nome: "Domínio da Morte", descricao: "Gasta ki para evitar cair a 0 pontos de vida." }
+        { nome: "Domínio da Morte", descricao: "Ao cair a 0 PV, pode gastar 1 ki (sem ação) para ficar com 1 PV em vez disso." }
       ],
       17: [
-        { nome: "Toque da Morte Longa", descricao: "Canaliza ki em uma descarga necrótica devastadora contra um alvo." }
+        { nome: "Toque da Morte Longa", descricao: "Ação: toque uma criatura a até 1,5 m e gaste de 1 a 10 ki; salvaguarda de CON (CD de ki) ou sofre 2d10 de dano necrótico por ki gasto (máx. 20d10); em sucesso, metade." }
       ]
     }
   },
@@ -2310,16 +2311,16 @@ export const SUBCLASSES = {
     descricao: "Especialista em controle corporal.",
     features: {
       3: [
-        { nome: "Técnica da Palma Aberta", descricao: "Empurra, derruba ou impede reação." }
+        { nome: "Técnica da Palma Aberta", descricao: "Ao acertar com um ataque da Rajada de Golpes, pode impor 1 efeito: salvaguarda de DES (CD de ki) ou cai no chão; salvaguarda de FOR (CD de ki) ou é empurrado até 4,5 m; ou não pode usar reações até o fim do seu próximo turno." }
       ],
       6: [
-        { nome: "Integridade Corporal", descricao: "Cura a si mesmo." }
+        { nome: "Integridade Corporal", descricao: "Ação: recupera PV igual a 3 × seu nível de Monge. 1 uso por descanso longo." }
       ],
       11: [
-        { nome: "Tranquilidade", descricao: "Ganha proteção mágica." }
+        { nome: "Tranquilidade", descricao: "Ao terminar um descanso longo, ganha o efeito de Santuário até o início do próximo descanso longo (pode terminar antes normalmente); CD = 8 + mod. SAB + proficiência." }
       ],
       17: [
-        { nome: "Palma Vibrante", descricao: "Pode eliminar inimigo instantaneamente." }
+        { nome: "Palma Vibrante", descricao: "Ao acertar um golpe desarmado, gaste 3 ki para iniciar vibrações que duram dias iguais ao seu nível de Monge; com uma ação (mesmo plano), encerra: salvaguarda de CON (CD de ki) ou o alvo cai a 0 PV; em sucesso, sofre 10d10 de dano necrótico. Só 1 criatura por vez." }
       ]
     }
   },
@@ -2332,16 +2333,16 @@ export const SUBCLASSES = {
     descricao: "Manipula sombras e furtividade.",
     features: {
       3: [
-        { nome: "Artes das Sombras", descricao: "Conjura magias de escuridão." }
+        { nome: "Artes das Sombras", descricao: "Ação + 2 ki: conjura Escuridão, Visão no Escuro, Passos sem Pegadas ou Silêncio, sem componentes materiais. Também aprende o truque Ilusão Menor." }
       ],
       6: [
-        { nome: "Passo Sombrio", descricao: "Teleporta entre sombras." }
+        { nome: "Passo Sombrio", descricao: "Em luz fraca ou escuridão, ação bônus: teleporta até 18 m para um espaço desocupado visível também em luz fraca ou escuridão; ganha vantagem no primeiro ataque corpo a corpo antes do fim do turno." }
       ],
       11: [
-        { nome: "Invisibilidade Sombria", descricao: "Fica invisível na escuridão." }
+        { nome: "Manto das Sombras", descricao: "Ação, em luz fraca ou escuridão: fica invisível até atacar, conjurar uma magia ou estar em luz forte." }
       ],
       17: [
-        { nome: "Forma Sombria", descricao: "Movimento livre e furtividade total." }
+        { nome: "Oportunista", descricao: "Quando uma criatura a até 1,5 m é atingida por um ataque de outra criatura, pode usar sua reação para fazer 1 ataque corpo a corpo contra ela." }
       ]
     }
   },
@@ -2354,16 +2355,17 @@ export const SUBCLASSES = {
     descricao: "Canaliza poder dracônico.",
     features: {
       3: [
-        { nome: "Sopro Dracônico", descricao: "Ataque em área elemental." }
+        { nome: "Discípulo Dracônico", descricao: "Ao causar dano com golpe desarmado, pode mudar o tipo para ácido, frio, fogo, elétrico ou veneno. Ao falhar em Intimidação ou Persuasão, pode usar sua reação para rolar de novo (se isso transformar a falha em sucesso, só de novo após descanso longo). Aprende Dracônico ou outro idioma à escolha." },
+        { nome: "Sopro do Dragão", descricao: "Ao usar Atacar, pode substituir 1 ataque por uma exalação em cone de 6 m ou linha de 9 × 1,5 m, de ácido, frio, fogo, elétrico ou veneno; salvaguarda de DES (CD de ki) ou dano igual a 2 rolagens do dado de Artes Marciais (3 rolagens a partir do nv 11), metade em sucesso. Usos = bônus de proficiência por descanso longo; sem usos, pode gastar 2 ki por uso extra." }
       ],
       6: [
-        { nome: "Asas Dracônicas", descricao: "Ganha mobilidade aérea." }
+        { nome: "Asas Desdobradas", descricao: "Ao usar Passo do Vento, pode abrir asas espectrais até o fim do turno, com deslocamento de voo igual ao deslocamento terrestre. Usos = bônus de proficiência por descanso longo." }
       ],
       11: [
-        { nome: "Forma Dracônica", descricao: "Aumenta resistência e dano." }
+        { nome: "Aspecto da Serpe", descricao: "Ação bônus: aura de 3 m por 1 minuto, escolhendo 1 efeito: Presença Amedrontadora (ao criar e como ação bônus nos turnos seguintes, 1 criatura na aura faz salvaguarda de SAB, CD de ki, ou fica amedrontada de você por 1 minuto, repetindo no fim de cada turno dela) ou Resistência (você e aliados na aura têm resistência a 1 tipo escolhido entre ácido, frio, fogo, elétrico e veneno). 1 uso por descanso longo; usos extras custam 3 ki cada." }
       ],
       17: [
-        { nome: "Presença Dracônica", descricao: "Assusta inimigos." }
+        { nome: "Aspecto Ascendente", descricao: "Ao usar Sopro do Dragão, gaste 1 ki para ampliar para cone de 18 m ou linha de 27 × 1,5 m e dano de 4 rolagens do dado de Artes Marciais. Percepção às cegas em 3 m. Ao ativar Aspecto da Serpe, qualquer número de criaturas visíveis na aura faz salvaguarda de DES (CD de ki) ou sofre 3d10 de ácido, frio, fogo, elétrico ou veneno (à escolha)." }
       ]
     }
   },
@@ -2376,16 +2378,20 @@ export const SUBCLASSES = {
     descricao: "Especialista em armas.",
     features: {
       3: [
-        { nome: "Armas do Kensei", descricao: "Ganha armas especiais." }
+        { nome: "Armas do Kensei", descricao: "Registre as armas escolhidas pelo Caminho do Kensei no seletor de proficiências." },
+        { nome: "Caminho do Kensei", descricao: "Escolha 2 tipos de arma (1 corpo a corpo e 1 à distância), simples ou marciais sem as propriedades pesada nem especial (arco longo é exceção válida); ganha proficiência e elas contam como armas de monge. +1 tipo nos nv 6, 11 e 17 (total 5)." },
+        { nome: "Parada Ágil", descricao: "Se fizer um golpe desarmado como parte da ação Atacar segurando uma arma kensei corpo a corpo, ganha +2 na CA até o início do próximo turno (enquanto segurar a arma e não estiver incapacitado)." },
+        { nome: "Tiro do Kensei", descricao: "Ação bônus: até o fim do turno, alvos atingidos por seus ataques à distância com arma kensei sofrem +1d4 de dano do tipo da arma. Sem custo de ki." },
+        { nome: "Caminho do Pincel", descricao: "Ganha proficiência em suprimentos de calígrafo ou de pintor." }
       ],
       6: [
         { nome: "Um com a Lâmina", descricao: "Armas do Kensei contam como mágicas e, uma vez por turno, pode gastar 1 Ki para causar dano adicional igual ao dado de Artes Marciais." }
       ],
       11: [
-        { nome: "Afiar Lâmina", descricao: "Aumenta dano com ki." }
+        { nome: "Afiar Lâmina", descricao: "Ação bônus: gaste até 3 ki em uma arma kensei tocada; ela ganha bônus em ataque e dano igual ao ki gasto (+1 a +3) por 1 minuto ou até usar de novo." }
       ],
       17: [
-        { nome: "Precisão Mortal", descricao: "Melhora acertos." }
+        { nome: "Precisão Infalível", descricao: "Se errar um ataque com arma de monge no seu turno, pode rolar de novo; 1 vez por turno." }
       ]
     }
   },
@@ -2399,16 +2405,16 @@ export const SUBCLASSES = {
     features: {
       3: [
         { nome: "Proficiências Extras", descricao: "Ganha proficiência em Atuação e com ferramentas relacionadas a bebidas." },
-        { nome: "Técnica do Bêbado", descricao: "Após Rajada de Golpes, recebe Desengajar e deslocamento extra sem custo adicional." }
+        { nome: "Técnica do Bêbado", descricao: "Ao usar Rajada de Golpes, ganha o benefício de Desengajar e +3 m de deslocamento até o fim do turno." }
       ],
       6: [
-        { nome: "Balanço Cambaleante", descricao: "Levanta-se com pouco movimento e redireciona ataques errados contra outro alvo." }
+        { nome: "Balanço Cambaleante", descricao: "Levantar-se de caído custa só 1,5 m de movimento. Quando uma criatura erra um ataque corpo a corpo contra você, pode gastar 1 ki como reação para fazer o ataque acertar outra criatura à sua escolha (exceto o atacante) visível a até 1,5 m de você." }
       ],
       11: [
-        { nome: "Sorte do Bêbado", descricao: "Gasta ki para cancelar desvantagem em ataques, testes ou resistências." }
+        { nome: "Sorte do Bêbado", descricao: "Em teste de atributo, ataque ou salvaguarda com desvantagem, gaste 2 ki para cancelar a desvantagem daquela rolagem." }
       ],
       17: [
-        { nome: "Frenesi Intoxicante", descricao: "Ao usar Rajada de Golpes, pode espalhar ataques adicionais entre várias criaturas próximas." }
+        { nome: "Frenesi Intoxicante", descricao: "A Rajada de Golpes pode fazer até 3 ataques adicionais (total 5), desde que cada ataque da Rajada mire uma criatura diferente neste turno." }
       ]
     }
   },
@@ -2421,14 +2427,12 @@ export const SUBCLASSES = {
     descricao: "Manipula elementos naturais.",
     features: {
       3: [
-        { nome: "Disciplinas Elementais", descricao: "Aprende técnicas baseadas em elementos." }
+        { nome: "Discípulo dos Elementos", descricao: "Conhece Sintonia Elemental e 1 disciplina à escolha; aprende +1 disciplina nos nv 6, 11 e 17 (total 5, sendo 4 escolhidas). Ao aprender uma nova, pode substituir 1 disciplina conhecida.", detalhes: ["Disciplinas que conjuram magias não usam componentes materiais. A partir do nv 5, pode gastar ki extra para elevar a magia (+1 nível por ki extra); teto de ki total por magia: 3 (nv 5-8), 4 (nv 9-12), 5 (nv 13-16), 6 (nv 17-20)."] },
+        { nome: "Sintonia Elemental", descricao: "Ação, sem custo: efeitos menores a até 9 m — criar faísca, vento, névoa ou rumor; acender ou apagar vela, tocha ou fogueira pequena; esfriar ou esquentar até 0,5 kg de material por 1 hora; moldar até um cubo de 30 cm de terra, fogo, água ou névoa por 1 minuto." }
       ],
-      11: [
-        { nome: "Controle Elemental", descricao: "Melhora técnicas." }
-      ],
-      17: [
-        { nome: "Mestre dos Elementos", descricao: "Domina todos elementos." }
-      ]
+      6: [{ nome: "Disciplina Elemental Adicional", descricao: "Aprende mais 1 disciplina (total 3 conhecidas, contando Sintonia Elemental)." }],
+      11: [{ nome: "Disciplina Elemental Adicional", descricao: "Aprende mais 1 disciplina (total 4 conhecidas)." }],
+      17: [{ nome: "Disciplina Elemental Adicional", descricao: "Aprende mais 1 disciplina (total 5 conhecidas)." }]
     }
   },
 

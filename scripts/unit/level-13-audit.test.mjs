@@ -73,7 +73,7 @@ const EXPECTED_5E_CLASS_FEATURES_LEVEL_13 = {
   guerreiro: ["Indomável (2 usos)"],
   ladino: [],
   mago: [],
-  monge: [],
+  monge: ["Língua do Sol e da Lua"],
   paladino: [],
   patrulheiro: [],
 };

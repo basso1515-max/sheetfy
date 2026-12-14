@@ -145,9 +145,10 @@ const EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_6 = {
   "monge-morte-ampla": ["Hora da Ceifa"],
   "monge-palma-aberta": ["Integridade Corporal"],
   "monge-sombras": ["Passo Sombrio"],
-  "monge-dragao": ["Asas Dracônicas"],
+  "monge-dragao": ["Asas Desdobradas"],
   "monge-kensei": ["Um com a Lâmina"],
   "monge-mestre-bebado": ["Balanço Cambaleante"],
+  "monge-quatro-elementos": ["Disciplina Elemental Adicional"],
 };
 
 const EXPECTED_2024_CLASS_FEATURES_LEVEL_6 = {
@@ -248,7 +249,7 @@ test("matriz 5e declara exatamente os recursos de classe e subclasse de nivel 6"
   assert.equal(records(CLASSES_5E).length, 13);
   assert.equal(records(SUBCLASSES_5E).length, 118);
   assert.equal(countRecordsWithFeatures(CLASSES_5E), 5);
-  assert.equal(countRecordsWithFeatures(SUBCLASSES_5E), 77);
+  assert.equal(countRecordsWithFeatures(SUBCLASSES_5E), 78);
 });
 
 test("matriz 2024 declara exatamente os recursos de classe e subclasse de nivel 6", () => {

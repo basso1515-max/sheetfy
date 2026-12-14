@@ -1958,6 +1958,15 @@ export const PALADIN_OATH_GRANTED_SPELL_SOURCE_DEFINITIONS = Object.fromEntries(
 );
 
 export const SUBCLASS_GRANTED_SPELL_SOURCE_DEFINITIONS = {
+  "monge-sombras": {
+    featureLabel: "Artes das Sombras",
+    sourceClassId: "monge",
+    ability: "sab",
+    unlocks: { 3: ["ilusao-menor"] },
+    cantripLimit: 1,
+    spellLimit: 0,
+    maxSpellLevel: 0,
+  },
   "bardo-glamour": {
     featureLabel: "Manto da Majestade",
     sourceClassId: "bardo",

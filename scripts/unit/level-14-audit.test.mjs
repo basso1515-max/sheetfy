@@ -66,7 +66,7 @@ const EXPECTED_5E_CLASS_FEATURES_LEVEL_14 = {
   guerreiro: [],
   ladino: [],
   mago: [],
-  monge: [],
+  monge: ["Alma de Diamante"],
   paladino: [],
   patrulheiro: [],
 };

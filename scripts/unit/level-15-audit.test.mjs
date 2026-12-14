@@ -65,7 +65,7 @@ const EXPECTED_5E_CLASS_FEATURES_LEVEL_15 = {
   guerreiro: [],
   ladino: [],
   mago: [],
-  monge: [],
+  monge: ["Corpo Atemporal"],
   paladino: [],
   patrulheiro: [],
 };

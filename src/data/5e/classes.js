@@ -972,32 +972,38 @@ export const CLASSES = {
       1: [
         {
           nome: "Defesa sem Armadura",
-          descricao: "Sua CA sem armadura usa Destreza e Sabedoria.",
+          descricao: "Sem armadura e sem escudo, sua CA = 10 + mod. DES + mod. SAB.",
           detalhes: []
         },
         {
           nome: "Artes Marciais",
-          descricao: "Usa Destreza em ataques desarmados e armas de monge, além de um dado marcial que cresce com o nível.",
+          descricao: "Sem armadura nem escudo, desarmado ou só com armas de monge (espadas curtas e armas simples corpo a corpo sem as propriedades duas mãos/pesada): pode usar DES em vez de FOR no ataque e no dano de golpes desarmados e armas de monge; pode rolar o dado de Artes Marciais no lugar do dano normal (1d4 nos nv 1-4, 1d6 nos nv 5-10, 1d8 nos nv 11-16, 1d10 nos nv 17-20); ao usar a ação Atacar com golpe desarmado ou arma de monge, pode fazer 1 golpe desarmado como ação bônus (sem custo de ki).",
           detalhes: []
         }
       ],
       2: [
         {
           nome: "Ki",
-          descricao: "Gasta Ki para técnicas como Rajada de Golpes, Passo do Vento e Defesa Paciente.",
+          descricao: "Pontos de ki = nível de Monge. Recupera todos ao terminar um descanso curto ou longo, desde que passe pelo menos 30 minutos do descanso meditando. CD de ki = 8 + bônus de proficiência + mod. SAB.",
           detalhes: [
-            "Pontos de Ki: igual ao seu nível de monge; recuperam em descanso curto."
+            "Rajada de Golpes: logo após a ação Atacar, gaste 1 ki para fazer 2 golpes desarmados como ação bônus.",
+            "Defesa Paciente: gaste 1 ki para usar a ação Esquivar como ação bônus.",
+            "Passo do Vento: gaste 1 ki para usar Desengajar ou Disparar como ação bônus; a distância de salto dobra neste turno."
           ]
         },
         {
           nome: "Movimento sem Armadura",
-          descricao: "Seu deslocamento aumenta enquanto estiver sem armadura e sem escudo.",
+          descricao: "Sem armadura e sem escudo, seu deslocamento aumenta em +3 m (nv 2), +4,5 m (nv 6), +6 m (nv 10), +7,5 m (nv 14) e +9 m (nv 18).",
           detalhes: []
         }
       ],
+      3: [
+        feature("Aparar Projéteis", "Reação ao ser atingido por ataque com arma à distância: reduz o dano em 1d10 + mod. DES + nível de Monge.", ["Se reduzir o dano a 0, pode pegar o projétil (pequeno, 1 mão livre) e gastar 1 ki para fazer um ataque à distância com ele como parte da mesma reação: proficiente, conta como arma de monge, alcance 6/18 m."]),
+      ],
+      4: [feature("Queda Lenta", "Reação ao cair: reduz o dano de queda em 5 × nível de Monge.")],
       5: [
         EXTRA_ATTACK_LEVEL_5,
-        feature("Golpe Atordoante", "Ao acertar corpo a corpo, gasta 1 ponto de Ki; em falha de Constituição, o alvo fica Atordoado até o fim do seu próximo turno.")
+        feature("Golpe Atordoante", "Ao acertar um ataque corpo a corpo com arma (inclui golpe desarmado), pode gastar 1 ponto de Ki: o alvo faz salvaguarda de Constituição contra sua CD de ki (8 + proficiência + SAB) ou fica Atordoado até o fim do seu próximo turno.")
       ],
       6: [
         {
@@ -1032,6 +1038,10 @@ export const CLASSES = {
           detalhes: []
         }
       ],
+      13: [feature("Língua do Sol e da Lua", "Entende todos os idiomas falados; qualquer criatura que entenda um idioma entende você.")],
+      14: [feature("Alma de Diamante", "Ganha proficiência em todas as salvaguardas.", ["Ao falhar em uma salvaguarda, pode gastar 1 ki para rolar de novo e usar o segundo resultado."])],
+      15: [feature("Corpo Atemporal", "Não sofre fragilidade da velhice nem pode ser envelhecido magicamente (ainda morre de velhice); não precisa de comida nem água.")],
+      18: [feature("Corpo Vazio", "Ação + 4 ki: fica invisível por 1 minuto e ganha resistência a todo dano, exceto dano de energia (force).", ["Ou gaste 8 ki para conjurar Projeção Astral sem componentes materiais, sem levar outras criaturas."])],
       20: [
         {
           nome: "Eu Perfeito",

@@ -96,15 +96,15 @@ const EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_17 = {
   "ladino-mentor": ["Alma da Enganação"],
   "ladino-trapaceiro-arcano": ["Ladrão de Magia"],
   "monge-alma-solar": ["Escudo Solar"],
-  "monge-forma-astral": ["Forma Completa"],
-  "monge-misericordia": ["Mestre da Misericórdia"],
+  "monge-forma-astral": ["Eu Astral Despertado"],
+  "monge-misericordia": ["Mão da Misericórdia Suprema"],
   "monge-morte-ampla": ["Toque da Morte Longa"],
   "monge-palma-aberta": ["Palma Vibrante"],
-  "monge-sombras": ["Forma Sombria"],
-  "monge-dragao": ["Presença Dracônica"],
-  "monge-kensei": ["Precisão Mortal"],
+  "monge-sombras": ["Oportunista"],
+  "monge-dragao": ["Aspecto Ascendente"],
+  "monge-kensei": ["Precisão Infalível"],
   "monge-mestre-bebado": ["Frenesi Intoxicante"],
-  "monge-quatro-elementos": ["Mestre dos Elementos"],
+  "monge-quatro-elementos": ["Disciplina Elemental Adicional"],
 };
 
 const EXPECTED_2024_CLASS_FEATURES_LEVEL_17 = {
@@ -298,7 +298,7 @@ test("selecoes e desbloqueios de nivel 17 propagam para fontes automaticas", () 
   assert.equal(getDefinition(FEATURE_CHOICE_DEFINITIONS_5E.subclasses["monge-quatro-elementos"], "elemental-disciplines").picksByLevel[LEVEL_17], 4);
   assert.deepEqual(
     FOUR_ELEMENTS_DISCIPLINES_5E.filter((discipline) => discipline.minClassLevel === LEVEL_17).map((discipline) => discipline.value),
-    ["breath-of-winter", "river-of-hungry-flame", "wave-of-rolling-earth"]
+    ["eternal-mountain-defense", "breath-of-winter", "river-of-hungry-flame", "wave-of-rolling-earth"]
   );
 
   const metamagic2024 = getDefinition(FEATURE_CHOICE_DEFINITIONS_2024.classes.feiticeiro, "metamagic");

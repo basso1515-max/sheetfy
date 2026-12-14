@@ -9,7 +9,7 @@ const pageBudgets = [
   {
     name: "5e",
     html: "5e.html",
-    maxInitialJsBytes: 1_610_000, // Inclui regras completas e seletores do Guerreiro 5e.
+    maxInitialJsBytes: 1_620_000, // Inclui regras completas, seletores do Guerreiro e características detalhadas do Monge 5e.
     maxInitialCssBytes: 240_000,
     forbiddenInitialFiles: [
       "assets/vendor/pdf-lib-1.17.1.min.js",

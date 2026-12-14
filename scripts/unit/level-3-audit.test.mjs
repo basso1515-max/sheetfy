@@ -87,6 +87,7 @@ const EXPECTED_5E_CLASS_FEATURES_LEVEL_3 = {
   barbaro: ["Conhecimento Primal"],
   bardo: ["Expertise"],
   bruxo: ["Dádiva do Pacto"],
+  monge: ["Aparar Projéteis"],
   paladino: ["Saúde Divina", "Juramento"],
 };
 
@@ -132,15 +133,15 @@ const EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_3 = {
   "ladino-mentor": ["Mestre da Intriga", "Mestre da Tática"],
   "ladino-trapaceiro-arcano": ["Conjuração", "Mão Mágica Aprimorada"],
   "monge-alma-solar": ["Raio Solar Radiante"],
-  "monge-forma-astral": ["Braços Astrais"],
-  "monge-misericordia": ["Mão da Cura", "Mão do Dano"],
+  "monge-forma-astral": ["Braços do Eu Astral"],
+  "monge-misericordia": ["Instrumentos da Misericórdia", "Mão da Cura", "Mão do Dano"],
   "monge-morte-ampla": ["Toque da Morte"],
   "monge-palma-aberta": ["Técnica da Palma Aberta"],
   "monge-sombras": ["Artes das Sombras"],
-  "monge-dragao": ["Sopro Dracônico"],
-  "monge-kensei": ["Armas do Kensei"],
+  "monge-dragao": ["Discípulo Dracônico", "Sopro do Dragão"],
+  "monge-kensei": ["Armas do Kensei", "Caminho do Kensei", "Parada Ágil", "Tiro do Kensei", "Caminho do Pincel"],
   "monge-mestre-bebado": ["Proficiências Extras", "Técnica do Bêbado"],
-  "monge-quatro-elementos": ["Disciplinas Elementais"],
+  "monge-quatro-elementos": ["Discípulo dos Elementos", "Sintonia Elemental"],
   "paladino-conquista": ["Magias de Juramento", "Canalizar Divindade"],
   "paladino-coroa": ["Magias de Juramento", "Canalizar Divindade"],
   "paladino-devocao": ["Magias de Juramento", "Canalizar Divindade"],
@@ -307,7 +308,7 @@ test("matriz 5e declara exatamente os recursos de classe e subclasse de nivel 3"
   assertFeatureMatrix(SUBCLASSES_5E, EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_3, "5e nivel 3");
   assert.equal(records(CLASSES_5E).length, 13, "classes 5e auditadas");
   assert.equal(records(SUBCLASSES_5E).length, 118, "subclasses 5e auditadas");
-  assert.equal(countRecordsWithFeatures(CLASSES_5E), 5, "classes 5e com recurso textual no nivel 3");
+  assert.equal(countRecordsWithFeatures(CLASSES_5E), 6, "classes 5e com recurso textual no nivel 3");
   assert.equal(countRecordsWithFeatures(SUBCLASSES_5E), 67, "subclasses 5e com recurso textual no nivel 3");
 });
 
@@ -325,7 +326,7 @@ test("texto de nivel 3 fica alinhado aos resumos e a validacao estrutural", () =
   assert.match(getFeature(CLASSES_5E.paladino, "Juramento").descricao, /juramento.*magias adicionais/i);
   assert.match(getFeature(SUBCLASSES_5E["artifice-armeiro"], "Modelo de Armadura").descricao, /proteção.*infiltração/i);
   assert.match(getFeature(SUBCLASSES_5E["guerreiro-mestre-de-batalha"], "Superioridade em Combate").descricao, /manobras/i);
-  assert.match(getFeature(SUBCLASSES_5E["monge-kensei"], "Armas do Kensei").descricao, /armas/i);
+  assert.match(getFeature(SUBCLASSES_5E["monge-kensei"], "Caminho do Kensei").descricao, /armas/i);
 
   Object.keys(PALADIN_OATH_GRANTED_SPELL_IDS_5E).forEach((subclassId) => {
     const feature = getFeature(SUBCLASSES_5E[subclassId], "Magias de Juramento");

@@ -2335,6 +2335,12 @@ function hydrateRaceCatalog(catalog = {}) {
             fixedSkills.add("atuacao");
           }
           break;
+        case "monge-misericordia":
+          if (entry.level >= 3) {
+            fixedSkills.add("intuicao");
+            fixedSkills.add("medicina");
+          }
+          break;
         default:
           break;
       }
@@ -11932,6 +11938,12 @@ function hydrateRaceCatalog(catalog = {}) {
         case "monge-mestre-bebado":
           if (entry.level >= 3) labels.push("suprimentos de cervejeiro");
           break;
+        case "monge-misericordia":
+          if (entry.level >= 3) labels.push("kit de herbalismo");
+          break;
+        case "monge-kensei":
+          if (entry.level >= 3) labels.push("suprimentos de calígrafo ou de pintor");
+          break;
         default:
           break;
       }
@@ -13031,8 +13043,18 @@ function hydrateRaceCatalog(catalog = {}) {
     );
   }
 
+  function isMonkWeapon(weapon, classEntries = [], kenseiWeaponIds = new Set()) {
+    if (!weapon || weapon.tipo !== "corpo-a-corpo") return false;
+    const properties = new Set(weapon.propriedades || []);
+    if (properties.has("twoHanded") || properties.has("heavy") || properties.has("duas-maos") || properties.has("pesada")) return false;
+    if (weapon.id === "espada-curta" || weapon.datasetKey === "espada-curta" || kenseiWeaponIds.has(weapon.id || weapon.datasetKey)) return true;
+    const isSimple = weapon.categoria === "simples" || weapon.grupo === "simples" || weapon.tipoArma === "simples";
+    return Boolean(isSimple && (classEntries || []).some((entry) => entry?.classId === "monge"));
+  }
+
   function getWeaponAttackAbilityKey(weapon, mods, options = {}) {
     if (options.battleSmith && options.isMagical) return "int";
+    if (options.monkWeapon && options.monkDexterity) return "des";
     const properties = new Set(weapon?.propriedades || []);
     if (weapon?.tipo === "distancia" && !properties.has("finesse")) return "des";
     if (properties.has("finesse")) return (mods.des || 0) >= (mods.for || 0) ? "des" : "for";
@@ -13074,7 +13096,10 @@ function hydrateRaceCatalog(catalog = {}) {
       ? abilityMod
       : 0;
     const flatStyleDamageBonus = duelingDamageBonus + thrownDamageBonus + offHandDamageBonus;
-    const damageLabel = formatWeaponDamage(weapon, abilityMod + flatStyleDamageBonus);
+    const martialDie = attackOptions.monkMartialDie || "";
+    const damageLabel = martialDie
+      ? `${martialDie}${fmtSigned(abilityMod + flatStyleDamageBonus)} ${getDamageTypeLabel(weapon.dano?.tipo || "concussao")}`
+      : formatWeaponDamage(weapon, abilityMod + flatStyleDamageBonus);
     const damageNotes = [];
     if (rageDamageBonus) damageNotes.push(`dano +${rageDamageBonus} em Fúria`);
     if (activeStyles.has("armas-grandes") && (properties.has("twoHanded") || properties.has("versatile"))) {
@@ -13082,6 +13107,9 @@ function hydrateRaceCatalog(catalog = {}) {
     }
     if (activeStyles.has("combate-desarmado") && weapon.id === "golpe-desarmado") {
       damageNotes.push("pode causar 1d4 contundente a uma criatura agarrada no início do seu turno");
+    }
+    if (weapon.id === "golpe-desarmado" && attackOptions.monkUnarmedMagical) {
+      damageNotes.push("conta como mágico para superar resistência e imunidade a ataques e danos não mágicos");
     }
     if (attackOptions.criticalRange && attackOptions.criticalRange !== "20") {
       damageNotes.push(`crítico em ${attackOptions.criticalRange}`);
@@ -13278,6 +13306,17 @@ function hydrateRaceCatalog(catalog = {}) {
     const featureNotes = clericCantrips.length
       ? [`Conjuração Potente: adicione ${fmtSigned(mods.sab || 0)} ao dano dos truques de clérigo selecionados (${formatList(clericCantrips)}).`]
       : [];
+    const monkEntries = (resolvedClassEntries || []).filter((entry) => entry?.classId === "monge");
+    const kenseiWeaponIds = new Set(collectSelectedSubclassProficiencyChoices()
+      .filter((choice) => choice.source?.subclassId === "monge-kensei")
+      .map((choice) => choice.value));
+    const monkLevel = Math.max(0, ...monkEntries.map((entry) => Number(entry.level || 0)));
+    const monkDie = monkLevel >= 17 ? "1d10" : monkLevel >= 11 ? "1d8" : monkLevel >= 5 ? "1d6" : monkLevel >= 1 ? "1d4" : "";
+    const monkArmorFree = !(equipmentLoadout.armors || []).some((armor) => armor?.categoria !== "escudo");
+    const monkShieldFree = !(equipmentLoadout.armors || []).some((armor) => armor?.categoria === "escudo");
+    const monkUnarmored = monkArmorFree && monkShieldFree;
+    const kiDc = 8 + pb + Number(mods.sab || 0);
+    if (monkLevel) featureNotes.push(`Monge: ${monkLevel} pontos de ki; CD de ki ${kiDc}.`);
     const infusionState = state?.artificerInfusionState || collectArtificerInfusionSelectionState(resolvedClassEntries);
     const championLevel = Math.max(0, ...(resolvedClassEntries || [])
       .filter((entry) => entry?.subclassData?.id === "guerreiro-campeao")
@@ -13293,6 +13332,9 @@ function hydrateRaceCatalog(catalog = {}) {
         activeStyles,
         {
           battleSmith,
+          monkDexterity: monkUnarmored && monkLevel > 0,
+          monkMartialDie: monkUnarmored && monkLevel > 0 && isMonkWeapon(weapon, resolvedClassEntries, kenseiWeaponIds) ? monkDie : "",
+          monkWeapon: isMonkWeapon(weapon, resolvedClassEntries, kenseiWeaponIds),
           isMagical: isWeaponMagicalFromActiveArtificerInfusion(weapon, infusionState),
           rageDamageBonus,
           divineStrikeDamageDice,
@@ -13306,17 +13348,24 @@ function hydrateRaceCatalog(catalog = {}) {
       .filter(Boolean)
       .slice(0, activeStyles.has("combate-desarmado") ? 2 : 3);
 
-    if (activeStyles.has("combate-desarmado")) {
-      const hasShield = (equipmentLoadout.armors || []).some((armor) => armor?.categoria === "escudo");
-      const unarmedDie = weapons.length === 0 && !hasShield ? "1d8" : "1d6";
+    if (monkLevel || activeStyles.has("combate-desarmado")) {
+      const unarmedDie = monkLevel && monkUnarmored ? monkDie : activeStyles.has("combate-desarmado") && weapons.length === 0 && monkShieldFree ? "1d8" : "1d4";
       const unarmedEntry = buildWeaponAttackEntry({
         id: "golpe-desarmado",
         nome: "Golpe Desarmado",
         tipo: "corpo-a-corpo",
         propriedades: [],
         dano: { dado: unarmedDie, tipo: "concussao" },
-      }, mods, pb, true, activeStyles, { criticalRange });
-      if (lines.length < 3) lines.push(unarmedEntry);
+      }, mods, pb, true, activeStyles, { criticalRange, monkMartialDie: monkLevel && monkUnarmored ? monkDie : "", monkUnarmedMagical: monkLevel >= 6 });
+      if (lines.length < 4) lines.push(unarmedEntry);
+    }
+    if (monkLevel && monkEntries.some((entry) => entry?.subclassData?.id === "monge-alma-solar" && Number(entry.level || 0) >= 3)) {
+      lines.push({
+        nome: "Raio Solar Radiante",
+        bonusAtaque: fmtSigned((mods.des || 0) + pb),
+        danoTipo: `${monkDie}${fmtSigned(mods.des || 0)} radiante; mágico, alcance 9 m`,
+        weapon: { tipo: "distancia", propriedades: [], alcance: { normal: 9, maximo: 9 } },
+      });
     }
 
     return {
@@ -16192,6 +16241,9 @@ function buildSpellChecklistMarkup(spells, source, sourceMap = new Map(), duplic
 
     const primaryEntry = resolvedClassEntries[0] || null;
     const saveProfs = new Set(primaryEntry?.classData?.salvaguardas || []);
+    if (resolvedClassEntries.some((entry) => entry?.classId === "monge" && Number(entry.level || 0) >= 14)) {
+      ABILITIES.forEach((ability) => saveProfs.add(ability.key));
+    }
     collectFeatSavingThrowProficiencyKeys(state?.selectedFeats, state?.selectedFeatDetails).forEach((key) => saveProfs.add(key));
 
     const salvaguardas = {};

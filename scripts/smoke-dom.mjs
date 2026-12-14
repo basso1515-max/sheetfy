@@ -740,15 +740,15 @@ const smokePages = [
           { className: "Ladino", subclassId: "ladino-mentor", expected: "Alma da Enganação" },
           { className: "Ladino", subclassId: "ladino-trapaceiro-arcano", expected: "Ladrão de Magia" },
           { className: "Monge", subclassId: "monge-alma-solar", expected: "Escudo Solar" },
-          { className: "Monge", subclassId: "monge-forma-astral", expected: "Forma Completa" },
-          { className: "Monge", subclassId: "monge-misericordia", expected: "Mestre da Misericórdia" },
+          { className: "Monge", subclassId: "monge-forma-astral", expected: "Eu Astral Despertado" },
+          { className: "Monge", subclassId: "monge-misericordia", expected: "Mão da Misericórdia Suprema" },
           { className: "Monge", subclassId: "monge-morte-ampla", expected: "Toque da Morte Longa" },
           { className: "Monge", subclassId: "monge-palma-aberta", expected: "Palma Vibrante" },
-          { className: "Monge", subclassId: "monge-sombras", expected: "Forma Sombria" },
-          { className: "Monge", subclassId: "monge-dragao", expected: "Presença Dracônica" },
-          { className: "Monge", subclassId: "monge-kensei", expected: "Precisão Mortal" },
+          { className: "Monge", subclassId: "monge-sombras", expected: "Oportunista" },
+          { className: "Monge", subclassId: "monge-dragao", expected: "Aspecto Ascendente" },
+          { className: "Monge", subclassId: "monge-kensei", expected: "Precisão Infalível" },
           { className: "Monge", subclassId: "monge-mestre-bebado", expected: "Frenesi Intoxicante" },
-          { className: "Monge", subclassId: "monge-quatro-elementos", expected: "Mestre dos Elementos" },
+          { className: "Monge", subclassId: "monge-quatro-elementos", expected: "Disciplina Elemental Adicional" },
         ];
         for (const expectation of level17SubclassExpectations5e) {
           setClassLevel(expectation.className, 17);

@@ -128,11 +128,11 @@ function assertSpellRuleAtLevel(ruleSet, classId, expected) {
 }
 
 test("matriz 5e: nivel 4 inclui Aprimoramento de Forma Selvagem", () => {
-  assertFeatureMatrix(CLASSES_5E, { druida: ["Aprimoramento de Forma Selvagem"] }, "5e nivel 4");
+  assertFeatureMatrix(CLASSES_5E, { druida: ["Aprimoramento de Forma Selvagem"], monge: ["Queda Lenta"] }, "5e nivel 4");
   assertFeatureMatrix(SUBCLASSES_5E, {}, "5e nivel 4");
   assert.equal(records(CLASSES_5E).length, 13, "classes 5e auditadas");
   assert.equal(records(SUBCLASSES_5E).length, 118, "subclasses 5e auditadas");
-  assert.equal(countRecordsWithFeatures(CLASSES_5E), 1, "classes 5e com texto no nivel 4");
+  assert.equal(countRecordsWithFeatures(CLASSES_5E), 2, "classes 5e com texto no nivel 4");
   assert.equal(countRecordsWithFeatures(SUBCLASSES_5E), 0, "subclasses 5e com texto no nivel 4");
 });
 
