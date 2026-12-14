@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 import { CLASSES as CLASSES_5E, META_CLASSES as CLASSES_5E_META } from "../../src/data/5e/classes.js";
 import { SUBCLASSES as SUBCLASSES_5E } from "../../src/data/5e/subclasses.js";
+import { DRUID_CLASS_FEATURE_DETAILS_5E } from "../../src/data/5e/druid-feature-details.js";
 import { CLASSES as CLASSES_2024 } from "../../src/data/5.5e/classes.js";
 import { SUBCLASSES as SUBCLASSES_2024 } from "../../src/data/5.5e/subclasses.js";
 import { TALENTOS as FEATS_2024 } from "../../src/data/5.5e/talentos.js";
@@ -204,9 +205,9 @@ test("fluxos oficiais de nivel 8 ficam estruturados fora do smoke DOM", () => {
   assert.deepEqual(CLASS_FEAT_OPTION_LEVELS.ladino, [4, 8, 10, 12, 16, 19]);
   assert.deepEqual(DEFAULT_CLASS_FEAT_OPTION_LEVELS, [4, 8, 12, 16, 19]);
 
-  const wildShape = getFeature(CLASSES_5E.druida, 2, "Forma Selvagem");
-  assert.match(wildShape.detalhes.join("\n"), /não pode conjurar magias/);
-  assert.match(wildShape.detalhes.join("\n"), /não quebra concentração/);
+  const wildShapeDetails = DRUID_CLASS_FEATURE_DETAILS_5E[2][0].detalhes.join("\n");
+  assert.match(wildShapeDetails, /não pode conjurar magias/);
+  assert.match(wildShapeDetails, /não quebra concentração/);
   assert.match(getFeature(CLASSES_5E.druida, LEVEL_8, "Aprimoramento de Forma Selvagem").descricao, /ND 1/);
   assert.match(getFeature(CLASSES_5E.patrulheiro, LEVEL_8, "Passo da Terra").descricao, /terreno difícil/);
 

@@ -636,14 +636,11 @@ export const CLASSES = {
       ],
       2: [
         {
-          nome: "Forma Selvagem",
-          descricao: "Assume formas animais e ganha capacidades físicas temporárias.",
-          detalhes: [
-            "Enquanto estiver na forma, você assume as estatísticas do animal, exceto seu tipo de criatura, proficiências e características de personalidade.",
-            "Usos: 2 por descanso curto.",
-            "Você não pode conjurar magias enquanto estiver transformado, mas a transformação não quebra concentração em magia já conjurada."
-          ]
+          nome: "Forma Selvagem"
         }
+      ],
+      4: [
+        { nome: "Aprimoramento de Forma Selvagem" }
       ],
       8: [
         {
@@ -654,12 +651,12 @@ export const CLASSES = {
           ]
         }
       ],
+      18: [
+        { nome: "Corpo Atemporal" },
+        { nome: "Magias de Besta" }
+      ],
       20: [
-        {
-          nome: "Arquidruida",
-          descricao: "Pode usar Forma Selvagem sem limite e conjurar muitas magias de druida ignorando componentes verbais, somáticos e materiais sem custo consumido.",
-          detalhes: []
-        }
+        { nome: "Arquidruida" }
       ]
     },
     subclasses: [

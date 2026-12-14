@@ -60,6 +60,13 @@ export const DRUID_SUBCLASS_GRANTED_SPELL_IDS_5E = {
     7: ["aura-da-vida", "escudo-de-fogo"],
     9: ["golpe-de-chama", "curar-ferimentos-em-massa"],
   },
+  "druida-esporos": {
+    2: ["toque-gelido"],
+    3: ["cegueira-surdez", "descanso-tranquilo"],
+    5: ["animar-mortos", "forma-gasosa"],
+    7: ["praga", "confusao"],
+    9: ["nevoa-mortal", "contagio"],
+  },
 };
 
 export const PALADIN_OATH_GRANTED_SPELL_IDS_5E = {

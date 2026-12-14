@@ -7262,6 +7262,7 @@ function hydrateRaceCatalog(catalog = {}) {
     seedSpellIds = [],
     selectionLabel = "Magias concedidas",
     showInPicker = false,
+    alwaysPrepared = false,
   } = {}) {
     allowedSpellIds = resolveSpellIdList(allowedSpellIds);
     bonusSpellIds = resolveSpellIdList(bonusSpellIds);
@@ -7331,6 +7332,7 @@ function hydrateRaceCatalog(catalog = {}) {
       grantedSpellIds: dedupeStringList(grantedSpellIds),
       seedSpellIds: dedupeStringList(seedSpellIds),
       showInPicker,
+      alwaysPrepared: Boolean(alwaysPrepared),
     };
   }
 
@@ -7642,6 +7644,8 @@ function hydrateRaceCatalog(catalog = {}) {
             sourceClassId: "druida",
             ability: "sab",
             grantedSpellIds,
+            alwaysPrepared: true,
+            showInPicker: true,
           }));
         }
       }
@@ -7673,6 +7677,8 @@ function hydrateRaceCatalog(catalog = {}) {
             featureLabel: grantedDefinition.featureLabel,
             sourceClassId: grantedDefinition.sourceClassId,
             ability: grantedDefinition.ability,
+            alwaysPrepared: grantedDefinition.alwaysPrepared,
+            showInPicker: grantedDefinition.showInPicker,
             grantedSpellIds,
           }));
         }
@@ -14176,11 +14182,11 @@ function getSelectedSubclassData() {
       const sourceLabel = source?.classLabel || labelFromSlug(sourceKey);
       (selection.cantrips || []).forEach((id) => {
         const spell = SPELL_BY_ID.get(id);
-        if (spell) entries.push({ sourceKey, sourceLabel, spell, isDomainSpell: isAlwaysPreparedDomainSpell(source, spell, sourceMap) });
+        if (spell) entries.push({ sourceKey, sourceLabel, spell, alwaysPreparedBadge: getAlwaysPreparedSpellBadgeLabel(source, spell, sourceMap) });
       });
       (selection.spells || []).forEach((id) => {
         const spell = SPELL_BY_ID.get(id);
-        if (spell) entries.push({ sourceKey, sourceLabel, spell, isDomainSpell: isAlwaysPreparedDomainSpell(source, spell, sourceMap) });
+        if (spell) entries.push({ sourceKey, sourceLabel, spell, alwaysPreparedBadge: getAlwaysPreparedSpellBadgeLabel(source, spell, sourceMap) });
       });
     });
 
@@ -14198,6 +14204,13 @@ function getSelectedSubclassData() {
       && candidate.grantedSpellIds.includes(spell?.id);
 
     return isDomainGrant(source) || Array.from(sourceMap.values()).some(isDomainGrant);
+  }
+
+  let druidAlwaysPreparedSpellBadgeLabel = () => "";
+
+  function getAlwaysPreparedSpellBadgeLabel(source, spell, sourceMap = new Map()) {
+    if (isAlwaysPreparedDomainSpell(source, spell, sourceMap)) return "Magia de Domínio • Sempre preparada";
+    return druidAlwaysPreparedSpellBadgeLabel(source, spell, sourceMap);
   }
 
   function getSpellcastingDisplaySources(context, selectedEntries = []) {
@@ -15180,9 +15193,7 @@ function buildSpellChecklistItemMarkup(spell, source, kind, sourceMap = new Map(
   const restrictionNote = spell.restriction?.category === "flex"
     ? `<span class="spell-source-badge">Escolha livre</span>`
     : "";
-  const domainSpellNote = isAlwaysPreparedDomainSpell(source, spell, sourceMap)
-    ? `<span class="spell-source-badge">Magia de Domínio • Sempre preparada</span>`
-    : "";
+  const alwaysPreparedBadge = getAlwaysPreparedSpellBadgeLabel(source, spell, sourceMap);
   const selectedHere = isSpellSelected(source.sourceKey, spell.id, kind);
   const sourceKeysForDuplicateCheck = duplicateSourceKeys.length
     ? duplicateSourceKeys
@@ -15220,7 +15231,7 @@ function buildSpellChecklistItemMarkup(spell, source, kind, sourceMap = new Map(
           <strong>${escapeHtml(spell.nome)}</strong>
           <small>${escapeHtml(schoolLabelFromKey(spell.normalizedSchool))} • ${escapeHtml(SPELL_LEVEL_LABELS[spell.nivel] || `${spell.nivel}º círculo`)}</small>
           ${restrictionNote}
-          ${domainSpellNote}
+          ${alwaysPreparedBadge ? `<span class="spell-source-badge">${escapeHtml(alwaysPreparedBadge)}</span>` : ""}
           ${duplicateNote}
         </span>
       </label>
@@ -15507,7 +15518,7 @@ function buildSpellChecklistMarkup(spells, source, sourceMap = new Map(), duplic
                 ? entries
                   .slice()
                   .sort((a, b) => a.spell.nome.localeCompare(b.spell.nome, "pt-BR"))
-                  .map(({ spell, sourceLabel, isDomainSpell }) => `
+                  .map(({ spell, sourceLabel, alwaysPreparedBadge }) => `
                     <div
                       class="magic-level-spell"
                       data-spell-id="${escapeHtml(spell.id)}"
@@ -15515,7 +15526,7 @@ function buildSpellChecklistMarkup(spells, source, sourceMap = new Map(), duplic
                     >
                       <strong>${escapeHtml(spell.nome)}</strong>
                       <span>${escapeHtml(sourceLabel)}</span>
-                      ${isDomainSpell ? `<span class="spell-source-badge">Magia de Domínio • Sempre preparada</span>` : ""}
+                      ${alwaysPreparedBadge ? `<span class="spell-source-badge">${escapeHtml(alwaysPreparedBadge)}</span>` : ""}
                     </div>
                   `).join("")
                 : `<p class="magic-level-empty">${escapeHtml(level === 0 ? "Nenhum truque selecionado ainda." : "Nenhuma magia selecionada neste círculo.")}</p>`}
@@ -15541,13 +15552,13 @@ function buildSpellChecklistMarkup(spells, source, sourceMap = new Map(), duplic
           <span class="spellbook-level-count">${escapeHtml(`${entries.length} ${entries.length === 1 ? "seleção" : "seleções"}`)}</span>
         </h4>
         <div class="spellbook-list">
-          ${entries.map(({ spell, sourceLabel, isDomainSpell }) => `
+          ${entries.map(({ spell, sourceLabel, alwaysPreparedBadge }) => `
             <article
               class="spellbook-entry"
               data-spell-id="${escapeHtml(spell.id)}"
               data-source-label="${escapeHtml(sourceLabel)}"
             >
-              <strong>${escapeHtml(spell.nome)}<span class="spell-source-badge">${escapeHtml(sourceLabel)}</span>${isDomainSpell ? `<span class="spell-source-badge">Magia de Domínio • Sempre preparada</span>` : ""}</strong>
+              <strong>${escapeHtml(spell.nome)}<span class="spell-source-badge">${escapeHtml(sourceLabel)}</span>${alwaysPreparedBadge ? `<span class="spell-source-badge">${escapeHtml(alwaysPreparedBadge)}</span>` : ""}</strong>
               <div class="spellbook-meta">${escapeHtml(schoolLabelFromKey(spell.normalizedSchool))} • ${escapeHtml(spell.tempoConjuracao || "-")} • ${escapeHtml(spell.duracao || "-")}</div>
               <div class="spellbook-entry-body">${escapeHtml(spell.resumo || spell.descricao || "-")}</div>
             </article>
@@ -15993,6 +16004,19 @@ function buildSpellChecklistMarkup(spells, source, sourceMap = new Map(), duplic
 
   function getResolvedClassEntries(state) {
     return (state.classEntries || []).filter((entry) => entry?.classData && entry.level > 0);
+  }
+
+  let druidFeatureDetailsRequested = false;
+
+  function loadDruidFeatureDetails(state) {
+    if (druidFeatureDetailsRequested || !state.classEntries?.some((entry) => entry?.classId === "druida")) return;
+    druidFeatureDetailsRequested = true;
+    import("../../data/5e/druid-feature-details.js").then((details) => {
+      details.applyDruidFeatureDetails5e(CLASSES, SUBCLASSES);
+      druidAlwaysPreparedSpellBadgeLabel = details.getDruidAlwaysPreparedSpellBadgeLabel;
+      renderMagicSection();
+      atualizarPreview();
+    }).catch((error) => console.error("Não foi possível carregar os detalhes do Druida:", error));
   }
 
   function formatHitDicePool(entries) {
@@ -17923,6 +17947,7 @@ function buildSpellChecklistMarkup(spells, source, sourceMap = new Map(), duplic
     }
     renderHitPointRollControls();
     const state = collectState();
+    loadDruidFeatureDetails(state);
     const ficha = computeFicha(state);
     syncAutoNumericField(el.hpMax, ficha.derivado?.hpMaxAuto || ficha.texto.hpMax);
     syncAutoNumericField(el.deslocamento, ficha.derivado?.deslocamentoAutoInput || "");

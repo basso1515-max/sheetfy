@@ -1899,13 +1899,25 @@ export const DRUID_SUBCLASS_GRANTED_SPELL_SOURCE_DEFINITIONS = {
     featureLabel: "Mapa Estelar",
     sourceClassId: "druida",
     ability: "sab",
+    alwaysPrepared: true,
+    showInPicker: true,
     unlocks: DRUID_SUBCLASS_GRANTED_SPELL_IDS_5E["druida-estrelas"],
   },
   "druida-fogo-selvagem": {
     featureLabel: "Magias do Círculo",
     sourceClassId: "druida",
     ability: "sab",
+    alwaysPrepared: true,
+    showInPicker: true,
     unlocks: DRUID_SUBCLASS_GRANTED_SPELL_IDS_5E["druida-fogo-selvagem"],
+  },
+  "druida-esporos": {
+    featureLabel: "Magias de Círculo",
+    sourceClassId: "druida",
+    ability: "sab",
+    alwaysPrepared: true,
+    showInPicker: true,
+    unlocks: DRUID_SUBCLASS_GRANTED_SPELL_IDS_5E["druida-esporos"],
   },
 };
 

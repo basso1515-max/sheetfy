@@ -28,6 +28,21 @@ export function createBonusSpellSourceDefinitions5e({ getSpellIdsByPredicate = (
         selectionLabel: "Truques bônus",
       },
     ],
+    "druida-terra": [
+      {
+        sourceKeySuffix: "land-additional-cantrip",
+        featureLabel: "Truque Adicional",
+        minClassLevel: 2,
+        sourceClassId: "druida",
+        ability: "sab",
+        cantripLimit: 1,
+        spellLimit: 0,
+        maxSpellLevel: 0,
+        showInPicker: true,
+        allowedSpellIds: () => getSpellIdsByPredicate((spell) => Number(spell.nivel || 0) === 0 && spell.normalizedClasses.includes("druida")),
+        selectionLabel: "Truque druídico",
+      },
+    ],
     "clerigo-morte": [
       {
         sourceKeySuffix: "death-necromancy-cantrip",

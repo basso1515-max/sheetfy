@@ -1073,16 +1073,17 @@ export const SUBCLASSES = {
     descricao: "Mestres da Forma Selvagem em combate.",
     features: {
       2: [
-        { nome: "Forma de Combate", descricao: "Transforma-se em criaturas mais fortes." }
+        { nome: "Formas do Círculo" },
+        { nome: "Forma de Combate" }
       ],
       6: [
         { nome: "Golpe Primal", descricao: "Ataques em Forma Selvagem contam como mágicos para superar resistência e imunidade a ataques e danos não mágicos." }
       ],
       10: [
-        { nome: "Forma Elemental", descricao: "Transforma-se em elemental." }
+        { nome: "Forma Elemental" }
       ],
       14: [
-        { nome: "Mil Formas", descricao: "Pode alterar aparência livremente." }
+        { nome: "Mil Formas" }
       ]
     }
   },
@@ -1095,17 +1096,18 @@ export const SUBCLASSES = {
     descricao: "Conectado aos biomas naturais.",
     features: {
       2: [
-        { nome: "Truque Adicional", descricao: "Aprende um truque adicional de druida." },
-        { nome: "Recuperação Natural", descricao: "Durante um descanso curto, recupera espaços de magia com nível somado até metade do nível de druida, arredondado para cima." }
+        { nome: "Truque Adicional" },
+        { nome: "Magias de Círculo" },
+        { nome: "Recuperação Natural" }
       ],
       6: [
-        { nome: "Passo da Terra", descricao: "Ignora terreno difícil." }
+        { nome: "Passo da Terra" }
       ],
       10: [
-        { nome: "Camuflagem Natural", descricao: "Difícil de detectar na natureza." }
+        { nome: "Proteção da Natureza" }
       ],
       14: [
-        { nome: "Corpo da Natureza", descricao: "Imunidade a veneno e doenças." }
+        { nome: "Santuário da Natureza" }
       ]
     }
   },
@@ -1118,55 +1120,19 @@ export const SUBCLASSES = {
     descricao: "Canaliza poder cósmico e constelações.",
     features: {
       2: [
-        { nome: "Mapa Estelar", descricao: "Ganha um foco mágico e magias adicionais." },
-        {
-          nome: "Forma Estelar",
-          descricao: "Assume uma forma astral ligada às constelações.",
-          detalhes: [
-            "Dura até 1 minuto ou até ser desativada.",
-            "Você pode mudar a constelação ativa com uma ação bônus."
-          ],
-          subfeatures: [
-            {
-              nome: "Forma Arqueiro",
-              descricao: "Foco em dano.",
-              detalhes: [
-                "Como ação bônus, dispara uma flecha luminosa que causa 1d8 + seu modificador de Sabedoria de dano radiante."
-              ]
-            },
-            {
-              nome: "Forma Cálice",
-              descricao: "Foco em suporte.",
-              detalhes: [
-                "Ao conjurar uma magia de cura com espaço de magia, cura outro alvo em 1d8 + seu modificador de Sabedoria."
-              ]
-            },
-            {
-              nome: "Forma Dragão",
-              descricao: "Foco em defesa e concentração.",
-              detalhes: [
-                "Em testes de Constituição para manter concentração, Inteligência ou Sabedoria, resultados de 9 ou menos no d20 contam como 10."
-              ]
-            }
-          ]
-        }
+        { nome: "Mapa Estelar" },
+        { nome: "Forma Estelar" }
       ],
       6: [
         {
-          nome: "Presságio Cósmico",
-          descricao: "Após um descanso longo, recebe um presságio de Bem-estar ou Aflição.",
-          detalhes: [
-            "Role 1d6 para determinar o presságio.",
-            "Par: Bem-estar; conceda 1d6 a uma rolagem de um aliado, uma vez.",
-            "Ímpar: Aflição; imponha -1d6 a uma rolagem de um inimigo, uma vez."
-          ]
+          nome: "Presságio Cósmico"
         }
       ],
       10: [
-        { nome: "Constelações Brilhantes", descricao: "Melhora forma estelar." }
+        { nome: "Constelações Brilhantes" }
       ],
       14: [
-        { nome: "Corpo Estelar", descricao: "Resistência e voo." }
+        { nome: "Pleno de Estrelas" }
       ]
     }
   },
@@ -1179,16 +1145,16 @@ export const SUBCLASSES = {
     descricao: "Controla destruição e renovação pelo fogo.",
     features: {
       2: [
-        { nome: "Espírito Selvagem", descricao: "Invoca espírito de fogo." }
+        { nome: "Espírito Selvagem" }
       ],
       6: [
         { nome: "Vínculo Aprimorado", descricao: "Enquanto o espírito de fogo estiver invocado, soma 1d8 a uma rolagem de dano de fogo ou cura de suas magias; magias de alcance diferente de pessoal podem se originar em você ou no espírito." }
       ],
       10: [
-        { nome: "Transporte Ardente", descricao: "Teleporte com fogo." }
+        { nome: "Chamas Cauterizantes" }
       ],
       14: [
-        { nome: "Renascer das Cinzas", descricao: "Explosão ao cair." }
+        { nome: "Renascimento Ardente" }
       ]
     }
   },
@@ -1201,16 +1167,17 @@ export const SUBCLASSES = {
     descricao: "Protege e invoca espíritos animais.",
     features: {
       2: [
-        { nome: "Totem Espiritual", descricao: "Invoca espírito que concede bônus." }
+        { nome: "Fala da Floresta" },
+        { nome: "Totem Espiritual" }
       ],
       6: [
-        { nome: "Invocador Poderoso", descricao: "Fortalece criaturas invocadas." }
+        { nome: "Invocador Poderoso" }
       ],
       10: [
-        { nome: "Espírito Guardião", descricao: "Cura aliados invocados." }
+        { nome: "Espírito Guardião" }
       ],
       14: [
-        { nome: "Invocação Suprema", descricao: "Invoca criaturas mais fortes." }
+        { nome: "Invocação Fiel" }
       ]
     }
   },
@@ -1223,17 +1190,18 @@ export const SUBCLASSES = {
     descricao: "Controla fungos e decomposição.",
     features: {
       2: [
-        { nome: "Halo de Esporos", descricao: "Causa dano ao redor." },
-        { nome: "Forma Simbiótica", descricao: "Ganha PV temporários e dano extra." }
+        { nome: "Magias de Círculo" },
+        { nome: "Halo de Esporos" },
+        { nome: "Forma Simbiótica" }
       ],
       6: [
         { nome: "Infestação Fúngica", descricao: "Usa a reação para animar por 1 hora, como zumbi de 1 PV, uma besta ou humanoide Pequeno ou Médio que morra a até 3 metros; usos iguais a Sabedoria por descanso longo." }
       ],
       10: [
-        { nome: "Esporos Expandido", descricao: "Aumenta alcance dos esporos." }
+        { nome: "Esporos em Expansão" }
       ],
       14: [
-        { nome: "Corpo Fúngico", descricao: "Imunidade a condições." }
+        { nome: "Corpo Fúngico" }
       ]
     }
   },
@@ -1246,16 +1214,16 @@ export const SUBCLASSES = {
     descricao: "Ligado ao plano feérico e sonhos.",
     features: {
       2: [
-        { nome: "Bálsamo da Corte de Verão", descricao: "Cura aliados à distância." }
+        { nome: "Bálsamo da Corte de Verão" }
       ],
       6: [
         { nome: "Refúgio de Luar e Sombra", descricao: "Durante um descanso curto ou longo, cria uma esfera protetora de 9 metros que concede +5 em Furtividade e Percepção e oculta do exterior a luz de chamas abertas." }
       ],
       10: [
-        { nome: "Proteção dos Sonhos", descricao: "Protege durante descanso." }
+        { nome: "Caminhos Ocultos" }
       ],
       14: [
-        { nome: "Caminho dos Sonhos", descricao: "Viaja entre planos." }
+        { nome: "Andarilho dos Sonhos" }
       ]
     }
   },

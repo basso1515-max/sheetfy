@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 import { CLASSES as CLASSES_5E, META_CLASSES as CLASSES_5E_META } from "../../src/data/5e/classes.js";
 import { SUBCLASSES as SUBCLASSES_5E } from "../../src/data/5e/subclasses.js";
+import { DRUID_SUBCLASS_FEATURE_DETAILS_5E } from "../../src/data/5e/druid-feature-details.js";
 import { CLASSES as CLASSES_2024 } from "../../src/data/5.5e/classes.js";
 import { FEATURE_SUMMARIES_2024 } from "../../src/data/5.5e/feature-summaries.js";
 import { SUBCLASSES as SUBCLASSES_2024 } from "../../src/data/5.5e/subclasses.js";
@@ -106,13 +107,13 @@ const EXPECTED_5E_SUBCLASS_FEATURES_LEVEL_2 = {
   "clerigo-sepultura": ["Caminho para a Sepultura"],
   "clerigo-tempestade": ["Ira Destrutiva"],
   "clerigo-vida": ["Preservar Vida"],
-  "druida-esporos": ["Halo de Esporos", "Forma Simbiótica"],
+  "druida-esporos": ["Magias de Círculo", "Halo de Esporos", "Forma Simbiótica"],
   "druida-estrelas": ["Mapa Estelar", "Forma Estelar"],
   "druida-fogo-selvagem": ["Espírito Selvagem"],
-  "druida-lua": ["Forma de Combate"],
-  "druida-pastor": ["Totem Espiritual"],
+  "druida-lua": ["Formas do Círculo", "Forma de Combate"],
+  "druida-pastor": ["Fala da Floresta", "Totem Espiritual"],
   "druida-sonhos": ["Bálsamo da Corte de Verão"],
-  "druida-terra": ["Truque Adicional", "Recuperação Natural"],
+  "druida-terra": ["Truque Adicional", "Magias de Círculo", "Recuperação Natural"],
   "mago-abjuracao": ["Proteção Arcana"],
   "mago-adivinhacao": ["Presságio"],
   "mago-conjuracao": ["Conjuração Menor"],
@@ -224,8 +225,8 @@ test("texto de nivel 2 fica alinhado aos resumos e fora de checagens soltas", ()
   assert.match(getFeature(CLASSES_5E.clerigo, "Canalizar Divindade").detalhes.join(" "), /Expulsar Mortos-Vivos/);
   assert.match(getFeature(CLASSES_5E.guerreiro, "Surto de Ação").descricao, /ação adicional/);
   assert.match(getFeature(CLASSES_5E.ladino, "Ação Ardilosa").descricao, /Correr, Desengajar ou Esconder/);
-  assert.match(getFeature(SUBCLASSES_5E["druida-terra"], "Truque Adicional").descricao, /truque adicional/i);
-  assert.match(getFeature(SUBCLASSES_5E["druida-terra"], "Recuperação Natural").descricao, /metade do nível de druida/i);
+  assert.match(DRUID_SUBCLASS_FEATURE_DETAILS_5E["druida-terra"][2].find((feature) => feature.nome === "Truque Adicional").descricao, /truque adicional/i);
+  assert.match(DRUID_SUBCLASS_FEATURE_DETAILS_5E["druida-terra"][2].find((feature) => feature.nome === "Recuperação Natural").descricao, /metade do nível de druida/i);
   assert.match(getFeature(SUBCLASSES_5E["mago-lamina-cantante"], "Treinamento em Guerra e Canção").descricao, /armadura leve/i);
   assert.match(getFeature(SUBCLASSES_5E["mago-lamina-cantante"], "Canção da Lâmina").descricao, /concentração/i);
 
