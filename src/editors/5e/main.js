@@ -13044,10 +13044,13 @@ function hydrateRaceCatalog(catalog = {}) {
   }
 
   function isMonkWeapon(weapon, classEntries = [], kenseiWeaponIds = new Set()) {
-    if (!weapon || weapon.tipo !== "corpo-a-corpo") return false;
+    if (!weapon) return false;
     const properties = new Set(weapon.propriedades || []);
-    if (properties.has("twoHanded") || properties.has("heavy") || properties.has("duas-maos") || properties.has("pesada")) return false;
-    if (weapon.id === "espada-curta" || weapon.datasetKey === "espada-curta" || kenseiWeaponIds.has(weapon.id || weapon.datasetKey)) return true;
+    if (properties.has("heavy") || properties.has("pesada")) return false;
+    if (kenseiWeaponIds.has(weapon.id || weapon.datasetKey)) return true;
+    if (weapon.tipo !== "corpo-a-corpo") return false;
+    if (properties.has("twoHanded") || properties.has("duas-maos")) return false;
+    if (weapon.id === "espada-curta" || weapon.datasetKey === "espada-curta") return true;
     const isSimple = weapon.categoria === "simples" || weapon.grupo === "simples" || weapon.tipoArma === "simples";
     return Boolean(isSimple && (classEntries || []).some((entry) => entry?.classId === "monge"));
   }
@@ -13097,7 +13100,12 @@ function hydrateRaceCatalog(catalog = {}) {
       : 0;
     const flatStyleDamageBonus = duelingDamageBonus + thrownDamageBonus + offHandDamageBonus;
     const martialDie = attackOptions.monkMartialDie || "";
-    const damageLabel = martialDie
+    const dieAverage = (die) => {
+      const match = String(die || "").match(/^(\d+)d(\d+)$/);
+      return match ? Number(match[1]) * (Number(match[2]) + 1) / 2 : 0;
+    };
+    const useMartialDie = martialDie && dieAverage(martialDie) > dieAverage(weapon.dano?.dado);
+    const damageLabel = useMartialDie
       ? `${martialDie}${fmtSigned(abilityMod + flatStyleDamageBonus)} ${getDamageTypeLabel(weapon.dano?.tipo || "concussao")}`
       : formatWeaponDamage(weapon, abilityMod + flatStyleDamageBonus);
     const damageNotes = [];
@@ -13193,7 +13201,7 @@ function hydrateRaceCatalog(catalog = {}) {
   }
 
   function buildSpellcastingCombatSummary(spellPageData, spellContext, featureNotes = []) {
-    if (!spellContext?.sources?.length) return [];
+    if (!spellContext?.sources?.length) return (Array.isArray(featureNotes) ? featureNotes.filter(Boolean) : []);
 
     const lines = [];
     const overviewParts = [
@@ -13356,7 +13364,7 @@ function hydrateRaceCatalog(catalog = {}) {
         tipo: "corpo-a-corpo",
         propriedades: [],
         dano: { dado: unarmedDie, tipo: "concussao" },
-      }, mods, pb, true, activeStyles, { criticalRange, monkMartialDie: monkLevel && monkUnarmored ? monkDie : "", monkUnarmedMagical: monkLevel >= 6 });
+      }, mods, pb, true, activeStyles, { criticalRange, monkWeapon: monkLevel > 0, monkDexterity: monkLevel > 0 && monkUnarmored, monkMartialDie: monkLevel && monkUnarmored ? monkDie : "", monkUnarmedMagical: monkLevel >= 6 });
       if (lines.length < 4) lines.push(unarmedEntry);
     }
     if (monkLevel && monkEntries.some((entry) => entry?.subclassData?.id === "monge-alma-solar" && Number(entry.level || 0) >= 3)) {

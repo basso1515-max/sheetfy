@@ -20,6 +20,7 @@
 - Clérigo D&D 5e (2014): progressão de Canalizar Divindade e Destruir Mortos-Vivos, magias e descrições dos 14 domínios, escolhas de perícia da Natureza e Ordem, proficiência com ferramentas de ferreiro, rótulos de magias sempre preparadas e notas de dano de Ataque Divino/Conjuração Potente corrigidos. Verificado no editor local e por `npm test` com teto local de 15 s na regressão de randomização; uma execução com o padrão de 12 s teve um cenário 218 ms acima do limite.
 - Druida D&D 5e (2014): Forma Selvagem, recursos de classe e descrições das subclasses corrigidos; truque extra, magias concedidas e rótulos de magias sempre preparadas integrados ao editor. Verificado no editor 5e local e por `npm test`.
 - Monge D&D 5e (2014): características de classe e subclasses revisadas, técnicas e progressão dos Quatro Elementos detalhadas, proficiências da Misericórdia automatizadas e ataques/salvaguardas de Monge integrados à ficha. Verificado no smoke do editor e por `npm test`.
+- Ajustes finos pós-auditoria (2026-12-14): Golpe Desarmado do Monge usa DES; dado marcial só substitui o dado da arma quando maior; arma kensei à distância recebe dado marcial; nota de pontos/CD de ki aparece mesmo sem conjuração; Espírito Incansável do Samurai referencia Espírito de Luta; truque concedido do Druida recebe selo "Sempre preparada". Verificado por `npm run check` e `test:unit` (240/241; única falha é dependência `@upstash/redis` ausente no ambiente de validação).
 
 ## Em andamento
 

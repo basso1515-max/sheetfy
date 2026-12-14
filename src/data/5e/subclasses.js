@@ -1702,7 +1702,7 @@ export const SUBCLASSES = {
       7: [
         { nome: "Cortesão Elegante", descricao: "Soma o mod. Sab a testes de Carisma (Persuasão); ganha proficiência em resistência de Sabedoria (ou Int ou Car, se já tiver)." },
       ],
-      10: [{ nome: "Espírito Incansável", descricao: "Recupera uso de Espírito Lutador ao rolar iniciativa." },
+      10: [{ nome: "Espírito Incansável", descricao: "Recupera uso de Espírito de Luta ao rolar iniciativa." },
       ],
       15: [
         { nome: "Golpe Rápido", descricao: "1 vez por turno, ao fazer a ação de Ataque com vantagem em uma jogada contra um alvo, pode abrir mão da vantagem para fazer 1 ataque extra contra o mesmo alvo." },

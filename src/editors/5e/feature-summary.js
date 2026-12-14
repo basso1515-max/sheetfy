@@ -1075,7 +1075,7 @@ export function compactSubclassFeatureSummary(feature, entry = null) {
       return "Adiciona Sabedoria aos testes sociais.";
     case "guerreiro-samurai:espirito incansavel":
     case "guerreiro-samurai:espírito incansável":
-      return "Recupera uso de Espírito Lutador ao iniciar combate.";
+      return "Recupera uso de Espírito de Luta ao rolar iniciativa.";
     case "guerreiro-samurai:golpe rapido":
     case "guerreiro-samurai:golpe rápido":
       return "Troca vantagem por um ataque adicional.";

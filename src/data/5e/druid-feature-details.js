@@ -364,7 +364,6 @@ export function applyDruidFeatureDetails5e(classes, subclasses) {
 }
 
 export function getDruidAlwaysPreparedSpellBadgeLabel(source, spell, sourceMap = new Map()) {
-  if (Number(spell?.nivel || 0) <= 0) return "";
   const isGrantedAlwaysPrepared = (candidate) => candidate?.entry?.classId === "druida"
     && candidate?.alwaysPrepared === true
     && candidate.grantedSpellIds?.includes(spell?.id);
